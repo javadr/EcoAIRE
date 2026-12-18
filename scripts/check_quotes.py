@@ -1,7 +1,7 @@
 """Check that every quote in data/studies.json appears on the cited page of its paper.
 
-The papers are read from data/raw/papers/<paper-id>.pdf (not in the repo; download
-them via the DOIs in data/studies.json). Needs `pdftotext` (poppler-utils).
+The papers are read from data/raw/papers/<paper-id>.pdf (open access, tracked
+in the repo; `make verify` checks them against data/raw/SHA256SUMS). Needs `pdftotext` (poppler-utils).
 
 Usage:
   python3 scripts/check_quotes.py                       # check all quotes

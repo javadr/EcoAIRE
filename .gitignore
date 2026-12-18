@@ -19,7 +19,6 @@ node_modules/
 .claude/settings.local.json
 CLAUDE.md
 
-# Scratch and downloaded full-text PDFs (cite via DOI; don't redistribute)
+# Scratch (the open-access paper PDFs in data/raw/papers/ ARE tracked)
 tmp/
 scratch/
-data/raw/papers/
