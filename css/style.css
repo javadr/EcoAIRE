@@ -357,6 +357,15 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .definition-box h3 { margin-bottom: .35rem; font-size: var(--t17); }
 .definition-box p { margin-bottom: .5rem; font-size: var(--t15); }
 
+.outcome-split { margin-top: 2rem; }
+.outcome-split h3 { font-size: var(--t20); }
+.outcome-split .intro { margin-bottom: .75rem; }
+.outcomes th[scope="row"] { font-weight: 500; }
+.outcomes .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ours-tag .monogram { width: 1.35rem; height: 1.35rem; font-size: .6875rem; margin-left: .3rem; vertical-align: 1px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.copy-fallback { font: var(--t15) var(--mono); min-height: 2.9rem; padding: 0 .75rem; border-radius: 12px; border: 1px solid var(--rule); background: var(--fill); color: var(--ink); width: 100%; }
+
 /* ---- Source panel: side sheet; bottom sheet on phones ------------------------------- */
 .panel {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 40;

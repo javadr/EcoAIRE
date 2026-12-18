@@ -38,7 +38,7 @@ export function renderContext(root, rows, studies, state, onState) {
       "Every annotated row of the Hi-Knowledge invasional meltdown sheet, placed by the experts' verdict and their evidence weight ",
       h("span.formula", {}, "(method × √species × interaction × level)"),
       ". Grey dots are other studies; A, B and C are ours."),
-    filters, summary, chartBox, tip, tableView(shown, ours));
+    filters, summary, chartBox, tip, outcomeTable(shown, ours), tableView(shown, ours));
 
   // Draw at the box's real width, and again whenever that width changes (layout, rotation, resize).
   let drawnW = 0;
@@ -121,6 +121,36 @@ function drawContext(box, tip, shown, ours) {
     svg.append(g);
   }
   box.replaceChildren(svg);
+}
+
+// Verdict counts by what each study measured. The sheet often lists several outcomes ("Resource/ Dispersal");
+// a row counts under its first one, which the caption says. Counts only: no rates, no test.
+const firstOutcome = (o) => o.split("/")[0].trim().replace(/^Abundance$/, "Abundance and or Density");
+
+function outcomeTable(shown, ours) {
+  const counts = new Map();
+  for (const r of shown) {
+    const o = firstOutcome(r.outcome);
+    if (!counts.has(o)) counts.set(o, { total: 0, Supported: 0, Undecided: 0, Questioned: 0, ours: [] });
+    const c = counts.get(o);
+    c.total++; c[r.verdict]++;
+    if (ours.has(r.row)) c.ours.push(ours.get(r.row));
+  }
+  const rows = [...counts].sort((a, b) => b[1].total - a[1].total);
+  return h("section.outcome-split", { "aria-labelledby": "outcome-title" },
+    h("h3", { id: "outcome-title" }, "Does the verdict depend on what was measured?"),
+    h("p.intro", {}, "The same rows, counted by the outcome the experts coded. A study with several outcomes counts under its first. ",
+      "These are descriptive counts with no statistical test, and the groups are small."),
+    h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Verdict by outcome table (scrolls sideways)" },
+      h("table.outcomes", {},
+        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "First coded outcome"),
+          VERDICTS.map((v) => h("th.num", { scope: "col" }, v)), h("th.num", { scope: "col" }, "Rows"))),
+        h("tbody", {}, rows.map(([o, c]) => h("tr", {},
+          h("th", { scope: "row" }, o, c.ours.map((st) =>
+            h("span.ours-tag", { "data-study": st.id, title: st.short }, " ", h("span.monogram", { "aria-hidden": "true" }, st.label),
+              h("span.visually-hidden", {}, ` (${st.short}, one of our three)`)))),
+          VERDICTS.map((v) => h("td.num", {}, String(c[v]))),
+          h("td.num", {}, String(c.total))))))));
 }
 
 function tableView(shown, ours) {

@@ -115,13 +115,30 @@ function showPanel(id) {
       h("a.button", { href: pdfHref(paper, loc.page), target: "_blank", rel: "noopener" }, `Open PDF at Page ${loc.page}`),
       item.url && h("a.button.secondary", { href: item.url, target: "_blank", rel: "noopener" },
         loc.figure ? `View ${loc.figure}` : loc.table ? `View ${loc.table}` : "View Online"),
-      h("a.button.secondary", { href: doiHref(st.doi), target: "_blank", rel: "noopener" }, "Open Article")),
+      h("a.button.secondary", { href: doiHref(st.doi), target: "_blank", rel: "noopener" }, "Open Article"),
+      copyLinkButton()),
     h("p.note", {}, "Verbatim quote, checked against this page of the PDF. Section names are ours."),
   );
   const wasHidden = panel.hidden;
   panel.hidden = false;
   document.body.classList.add("sheet-open");
   if (wasHidden) panel.querySelector(".panel-close").focus();
+}
+
+// The hash already holds the open item, so the current URL is a link to this exact quote.
+function copyLinkButton() {
+  const status = h("span.visually-hidden", { role: "status" });
+  const btn = h("button.button.secondary", { type: "button", onclick: async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.firstChild.textContent = "Link Copied";
+      status.textContent = "Link to this quote copied";
+    } catch {
+      // No clipboard (insecure context, denied permission): show the link so it can be copied by hand.
+      btn.replaceWith(h("input.copy-fallback", { value: location.href, readonly: true, "aria-label": "Link to this quote", onfocus: (e) => e.target.select() }));
+    }
+  } }, "Copy Link to This Quote", status);
+  return btn;
 }
 
 function closePanel() {
