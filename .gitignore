@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Excel/Office lock and temp files (the real sheets in data/raw/ ARE tracked)
+~$*
+.~lock.*#
+
+# Python / Node (local tooling only; the app itself has no build)
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Claude Code local settings (may hold secrets/paths) and project memory file
+.claude/settings.local.json
+CLAUDE.md
+
+# Scratch and downloaded full-text PDFs (cite via DOI; don't redistribute)
+tmp/
+scratch/
+data/raw/papers/
