@@ -16,7 +16,9 @@ const O_GROUPS = {
   response: "What is measured",
   design: "Design",
 };
-const FACET_ICON = { A: "clipboard-check", H: "lightbulb", O: "flask-conical", C: "map-pin", E: "list-checks", K: "users", R: "ruler" };
+// Critical appraisal groups; basis "ours" marks our own reading or arithmetic, "reported" what the paper states.
+const Q_GROUPS = { design: "Design and replication", analysis: "Statistical analysis", reporting: "Reporting checks", validity: "Validity" };
+const FACET_ICON = { Q: "binoculars", A: "clipboard-check", H: "lightbulb", O: "flask-conical", C: "map-pin", E: "list-checks", K: "users", R: "ruler" };
 const VERDICT = { supports: "Supports", neutral: "Neutral", contradicts: "Contradicts" };
 const VERDICT_ICON = { supports: "circle-check", neutral: "circle-minus", contradicts: "circle-x" };
 // Single-word tab labels (HIG tab-bars: "Use single words whenever possible").
@@ -218,8 +220,8 @@ function renderPaper(root, studies, hik, state) {
     ...body);
 
   // Section list: every section with its item count, so the substance is visible before scrolling.
-  const nItems = { H: st.H.length, O: Object.values(st.O).flat().length, C: st.C.length, E: st.E.items.length, K: null, R: D.data.rubric.dimensions.length };
-  const sections = [["A", "Assessment", null], ...FACETS.map(([k, n]) => [k, n, nItems[k]]), ["K", "Hi-K experts", null], ["R", "Rubric", nItems.R]];
+  const nItems = { H: st.H.length, O: Object.values(st.O).flat().length, C: st.C.length, E: st.E.items.length, Q: st.appraisal.length, K: null, R: D.data.rubric.dimensions.length };
+  const sections = [["A", "Assessment", null], ...FACETS.map(([k, n]) => [k, n, nItems[k]]), ["Q", "Appraisal", nItems.Q], ["K", "Hi-K experts", null], ["R", "Rubric", nItems.R]];
   const toc = h("nav.paper-toc", { "aria-label": "Sections" }, h("ul", {}, sections.map(([k, n, count]) =>
     h("li", {}, h("a", { href: `#paper-${k}`, "data-section": k,
       onclick: (e) => { e.preventDefault(); document.getElementById(`paper-${k}`).scrollIntoView({ block: "start" }); } },
@@ -245,6 +247,16 @@ function renderPaper(root, studies, hik, state) {
       h("div.paper-sections", {},
         assessment(st, hik),
         ...FACETS.map(([k, n, q]) => section(k, n, q, k === "E" ? itemList(st.E.items, st.id, st) : facetBody(st, k))),
+        section("Q", "Critical appraisal", "How far do design, statistics and reporting carry the conclusion?",
+          h("p.facet-note", {}, "Each point cites the passage it rests on. ", h("span.basis", { "data-basis": "ours" }, "Ours"), " marks our own reading or recomputation; the rest restates what the paper reports."),
+          Object.entries(Q_GROUPS).map(([g, label]) => {
+            const list = st.appraisal.filter((q) => q.aspect === g);
+            return list.length && [h("h4.group", {}, label), h("ul.items", {}, list.map((q) => {
+              const li = itemEl(q, st.id, st);
+              if (q.basis === "ours") li.prepend(h("span.basis", { "data-basis": "ours" }, "Ours"), " ");
+              return li;
+            }))];
+          })),
         section("K", "Hi-K experts", "How the expert sheet codes it", hikBlock(st, hik)),
         section("R", "Rubric", "What this study takes “meltdown” to mean",
           h("dl.paper-rubric", {}, D.data.rubric.dimensions.map((dim) =>

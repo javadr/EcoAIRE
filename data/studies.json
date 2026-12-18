@@ -237,6 +237,65 @@
      }
     ]
    },
+   "appraisal": [
+    {
+     "id": "A-Q1",
+     "aspect": "design",
+     "basis": "ours",
+     "text": "Experimental unit: one aquarium with one goby per 3-h trial. Replication is unbalanced: without shelter 11 single-species vs 22 mixed trials; with shelter 49 single-species G. pulex trials and, by the error df, 22 mixed (11 + 22 + 49 + 22 = 104 trials, minus 4 = Table 3's 100 df; our arithmetic). How trials were allocated to treatments (randomisation) and whether counts were blinded are not reported.",
+     "quote": "Predation experimental trials consisted of 11 (single species trial) or 22 (mixed species trial) replicates without substratum, respectively.",
+     "loc": {"page": 3, "section": "Methods: Predation experiments"}
+    },
+    {
+     "id": "A-Q2",
+     "aspect": "design",
+     "basis": "ours",
+     "text": "The proposed mechanism (the invader pushing G. pulex out of shelter into open water) was not observed directly: swimming behaviour was recorded only in single-species tanks, with five replicates per species.",
+     "quote": "this experiment was not conducted for a mixed species setup",
+     "loc": {"page": 4, "section": "Methods: Amphipod swimming behaviour"}
+    },
+    {
+     "id": "A-Q3",
+     "aspect": "analysis",
+     "basis": "reported",
+     "text": "Percentage consumed was analysed with a factorial ANOVA on aligned-rank-transformed data (trial type × substratum), fitted separately for each prey species, followed by one-way ANOVAs with and without substratum.",
+     "quote": "Since the data was skewed, rank transformation of the data was used to overcome violation of ANOVA assumptions.",
+     "loc": {"page": 5, "section": "Methods: Data analysis"}
+    },
+    {
+     "id": "A-Q4",
+     "aspect": "analysis",
+     "basis": "ours",
+     "text": "Tests are each at α = 0.05; only the control-mortality comparisons are Bonferroni-corrected. With n = 5 tanks, the smallest exact two-sided p of a Wilcoxon signed-rank test is 0.0625, so the reported swimming result (p = 0.042) relies on the normal approximation (our arithmetic).",
+     "quote": "Significance was accepted at p < 0.05.",
+     "loc": {"page": 5, "section": "Methods: Data analysis"}
+    },
+    {
+     "id": "A-Q5",
+     "aspect": "reporting",
+     "basis": "ours",
+     "text": "The text reports p = 0.03 for the trial × substratum interaction, while Table 3 gives p = 0.016. Recomputing from F(1,100) = 6.03 gives p ≈ 0.016, so the table is right (our recomputation). The conclusion is unchanged.",
+     "quote": "a significant interaction between the factors substratum and trial was evident (F(1,100) = 6.03, p = 0.03)",
+     "loc": {"page": 6, "section": "Results", "table": "Table 3"},
+     "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/tables/3"
+    },
+    {
+     "id": "A-Q6",
+     "aspect": "reporting",
+     "basis": "ours",
+     "text": "In the size-class trials a difference is called significant at p = 0.16. F(1,10) = 8.44 gives p ≈ 0.016 (our recomputation), so this is probably a typo for 0.016.",
+     "quote": "regardless if substratum was absent (F(1,10) = 8.44, p = 0.16, effect size 0.46)",
+     "loc": {"page": 8, "section": "Results: Size effects"}
+    },
+    {
+     "id": "A-Q7",
+     "aspect": "validity",
+     "basis": "ours",
+     "text": "Internal validity: the main threat is the substitutive design (A-C6). External validity: starved fish, size classes picked for maximum effect (A-C5) and 3-h trials all give an upper-bound estimate of predation pressure, not a field rate.",
+     "quote": "Gobies were not fed 24 h prior to the experiments.",
+     "loc": {"page": 4, "section": "Methods: Predation experiments"}
+    }
+   ],
    "rubric": {
     "facilitated": "Impact on a native species: higher predation on G. pulex",
     "measured_on": "Native prey",
@@ -408,6 +467,66 @@
      }
     ]
    },
+   "appraisal": [
+    {
+     "id": "B-Q1",
+     "aspect": "design",
+     "basis": "ours",
+     "text": "Completely randomised 2 × 2 factorial. The experimental unit is a 3-m shoreline plot, n = 4 per treatment. Plots at least 50 m apart limit spatial non-independence, but all lie in one bayou, so the site itself is not replicated.",
+     "quote": "all plots had to be at least 50 meters apart",
+     "loc": {"page": 2, "section": "Methods: Initial setup"}
+    },
+    {
+     "id": "B-Q2",
+     "aspect": "design",
+     "basis": "ours",
+     "text": "Establishment is measured as the new hyacinth removed from plots where it was kept out. This captures arrival and anchoring in cleared plots, not survival to reproduction. Control plots were left untouched and no sham-disturbance treatment is described, so removal effects may include disturbance from repeated hand removal.",
+     "quote": "the amount of new hyacinth removed in those plots",
+     "loc": {"page": 4, "section": "Results", "figure": "Fig. 1"},
+     "url": "https://doi.org/10.1371/journal.pone.0048444.g001"
+    },
+    {
+     "id": "B-Q3",
+     "aspect": "analysis",
+     "basis": "ours",
+     "text": "Repeated-measures ANCOVA on square-root-transformed area (m²), with initial abundance as covariate, then adjusted-means contrasts and Cohen's d. Table 1 fits treatment as one four-level factor (df = 3), so the two removals' interaction is not tested as such.",
+     "quote": "Data were square-root transformed to more closely fit the assumptions of ANCOVA, such as normality.",
+     "loc": {"page": 3, "section": "Methods: Analysis of data", "table": "Table 1"}
+    },
+    {
+     "id": "B-Q4",
+     "aspect": "analysis",
+     "basis": "ours",
+     "text": "Precision: with four plots per group, approximate 95% CIs for d (large-sample formula, our computation) are wide: +3.76 [1.5, 6.1], −2.70 [−4.6, −0.8], −2.53 [−4.4, −0.7], +0.64 [−0.8, 2.1]. The directions of the three large effects hold, but their sizes are poorly estimated; the paper reports no intervals.",
+     "quote": "We calculated effect sizes using Cohen's d",
+     "loc": {"page": 3, "section": "Methods: Analysis of data"}
+    },
+    {
+     "id": "B-Q5",
+     "aspect": "reporting",
+     "basis": "ours",
+     "text": "Some Table 1 p-values do not match their F and df: hyacinth treatment F(3,11) = 16.39 gives p ≈ 0.0002, not 0.0310; water lettuce initial abundance F(1,11) = 1.16 gives p ≈ 0.30, not 0.6972 (our recomputation). Alligatorweed treatment (F = 5.45, p = 0.0153) matches. No significance call changes.",
+     "quote": "Treatment 3 16.39 0.0310 5.45 0.0153",
+     "loc": {"page": 6, "section": "Results", "table": "Table 1"},
+     "url": "https://doi.org/10.1371/journal.pone.0048444.t001"
+    },
+    {
+     "id": "B-Q6",
+     "aspect": "validity",
+     "basis": "ours",
+     "text": "The only community-level signal, native plant abundance (treatment × time, p = 0.04), was interpreted from visual inspection of one sampling period, without contrast tests. This is the level at which the authors' own definition of meltdown applies (B-H3).",
+     "quote": "Visual inspection of the data suggested that high abundances of natives in hyacinth removal and control plots",
+     "loc": {"page": 4, "section": "Results: Other groups", "table": "Table 1"}
+    },
+    {
+     "id": "B-Q7",
+     "aspect": "validity",
+     "basis": "ours",
+     "text": "Survey: across 104 points the two invaders co-occur no more often than chance, which gives no landscape-scale sign of facilitated arrival. The positive abundance correlation (B-E3) is observational and conditional on co-occurrence.",
+     "quote": "The presences of water hyacinth and alligatorweed were independent (chi-square = 0.42, 1 df, p = 0.52).",
+     "loc": {"page": 4, "section": "Results: Natural abundance survey"}
+    }
+   ],
    "rubric": {
     "facilitated": "Establishment and growth of the other invader",
     "measured_on": "Invaders (natives recorded but not the focus)",
@@ -568,6 +687,59 @@
      }
     ]
    },
+   "appraisal": [
+    {
+     "id": "C-Q1",
+     "aspect": "design",
+     "basis": "ours",
+     "text": "Observational comparison: no invader was manipulated. Zebra vs quagga dominance is compared across seven waterbodies, two quagga-dominated (lakes Erie and Ontario) and five zebra-dominated (Lake St. Clair, the Detroit River and three small inland lakes; Table 1). Dominance is therefore confounded with lake identity, size and history.",
+     "quote": "zebra mussels constituted 90% of Dreissena spp. in Lake St. Clair and the Detroit River",
+     "loc": {"page": 4, "section": "Methods: Study area and survey methods", "table": "Table 1"},
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t001"
+    },
+    {
+     "id": "C-Q2",
+     "aspect": "design",
+     "basis": "reported",
+     "text": "Very unequal samples: 1,914 and 1,493 unionids from lakes Erie and Ontario vs 27 to 109 from the Detroit River and inland lakes (Table 1). The attached-mass (D/U) measure was taken on at most the first 10–15 specimens of each species.",
+     "quote": "but for no more than the first 10-15 specimens of each species",
+     "loc": {"page": 5, "section": "Methods: Study area and survey methods", "table": "Table 1"},
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t001"
+    },
+    {
+     "id": "C-Q3",
+     "aspect": "analysis",
+     "basis": "ours",
+     "text": "Zebra- vs quagga-dominated contrasts use two-sided t-tests on logit-transformed location means. Since the location, not the individual mussel, is the unit, the 4,329 mussels do not translate into 4,329 independent replicates. Skewed attachment counts are summarised by medians.",
+     "quote": "using two-sided t-tests on logit-transformed means calculated per each location",
+     "loc": {"page": 6, "section": "Methods: Data analysis"}
+    },
+    {
+     "id": "C-Q4",
+     "aspect": "analysis",
+     "basis": "ours",
+     "text": "The before/after contrast (Friedman ANOVA blocked by unionid species, Table 3) compares today's data with 1990–1993 data from nearby, not identical, sites, with no unchanged control waterbody. Any change over time is therefore also explained by the decline in overall dreissenid density (C-C4).",
+     "quote": "we compared current data with those collected from nearby sites in western Lake Erie in 1990",
+     "loc": {"page": 6, "section": "Methods: Data analysis", "table": "Table 3"},
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "C-Q5",
+     "aspect": "reporting",
+     "basis": "reported",
+     "text": "The dominant dreissenid explains infestation better than host taxonomy (two-way ANOSIM: dominant species R = 0.644, P = 0.002; unionid tribe R = −0.075, P = 0.66). The PDF text renders '=' as '5' and '−' as '2'.",
+     "quote": "there was a significant effect of dominant Dreissena species",
+     "loc": {"page": 9, "section": "Results"}
+    },
+    {
+     "id": "C-Q6",
+     "aspect": "validity",
+     "basis": "ours",
+     "text": "Strongest piece: where both congeners co-occur, 90% of infested unionids carry more zebra than quagga mussels (paired t-test, P < 0.001). This within-host comparison is not confounded by lake. Since zebra mussels make up only 5% and 1% of dreissenids in lakes Erie and Ontario (Table 1), it suggests a per-capita difference in fouling (our inference). It is a trait difference, not a test of interaction between the invaders.",
+     "quote": "most of the infested unionids (90%) had more zebra than quagga mussels attached to their shells",
+     "loc": {"page": 8, "section": "Results", "table": "Table 2"}
+    }
+   ],
    "rubric": {
     "facilitated": "Nothing facilitated: the second invader replaces the first; the combined impact on natives is assessed",
     "measured_on": "Native mussels (infestation)",

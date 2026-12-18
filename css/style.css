@@ -619,3 +619,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .panel:not([hidden]) { animation-name: sheet-up; }
   @keyframes sheet-up { from { transform: translateY(2rem); opacity: 0; } }
 }
+
+/* Critical appraisal: "Ours" tags our own reading or recomputation (text label, not colour alone). */
+.facet-note { font-size: var(--t15); color: var(--muted); max-width: 44rem; margin-bottom: .75rem; }
+.basis { display: inline-block; font-size: var(--t13); font-weight: 600; padding: 0 .4rem; border-radius: 6px; border: 1px solid var(--muted); color: var(--ink); vertical-align: .05em; }

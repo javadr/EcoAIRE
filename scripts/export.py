@@ -5,7 +5,7 @@
                   table). Uses schema.org terms plus a small local vocabulary (`im:`).
                   This mirrors ORKG's paper/contribution/property structure; it is not
                   an ORKG import file.
-  studies.csv     one row per extracted item (all 58 quotes), for spreadsheets.
+  studies.csv     one row per extracted item (every quote), for spreadsheets.
 
 Output is deterministic, so `make reproduce` can diff it against the committed copy.
 Usage: python3 scripts/export.py
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/export"
-FACETS = {"H": "hypothesis", "O": "operationalization", "C": "context", "E": "evidence"}
+FACETS = {"H": "hypothesis", "O": "operationalization", "C": "context", "E": "evidence", "Q": "appraisal"}
 
 CONTEXT = {
     "@vocab": "https://schema.org/",
@@ -38,6 +38,8 @@ def facet_items(study):
         yield "C", None, it
     for it in study["E"]["items"]:
         yield "E", None, it
+    for it in study["appraisal"]:
+        yield "Q", it["aspect"], it
 
 
 def pdf_link(paper, page):
