@@ -1,0 +1,645 @@
+{
+ "meta": {
+  "description": "H-O-C-E extraction for one Hi-Knowledge hypothesis across three freshwater studies. Every item has a paraphrase (text), a verbatim quote, and its location in the paper; loc.page is the page number of the published PDF.",
+  "facets": {
+   "H": "Hypothesis: what does the study claim?",
+   "O": "Operationalization: how is it tested, with which variables and measures?",
+   "C": "Context: which ecological or experimental conditions matter?",
+   "E": "Evidence: does it support, contradict, or stay neutral on the hypothesis?"
+  },
+  "checked_by": "scripts/check_quotes.py",
+  "hik_rows": "data/hik_im.json (row numbers of the Hi-Knowledge Excel sheet)"
+ },
+ "hypothesis": {
+  "id": "IM",
+  "name": "Invasional meltdown hypothesis",
+  "definition": "The presence of non-native species in an ecosystem facilitates invasion by additional species, increasing their likelihood of survival or ecological impact.",
+  "definition_source": {
+   "label": "Hi-Knowledge, Invasion biology hypothesis network",
+   "url": "https://v2020.hi-knowledge.org/invasion-biology/",
+   "file": "data/raw/hik-network.json"
+  },
+  "origin": {
+   "citation": "Simberloff D, Von Holle B (1999) Positive interactions of nonindigenous species: invasional meltdown? Biological Invasions 1: 21–32.",
+   "doi": "10.1023/A:1010086329619"
+  },
+  "readings": [
+   {
+    "id": "survival",
+    "label": "Facilitated establishment",
+    "text": "One invader raises the chance that another invader establishes, survives or grows."
+   },
+   {
+    "id": "impact",
+    "label": "Amplified impact",
+    "text": "Several invaders together harm the native community more than each would alone (superadditive impact)."
+   }
+  ],
+  "items": [
+   {
+    "id": "X-1",
+    "paper": "wundrow2012",
+    "text": "Strict reading used by study B: a meltdown is not any facilitation, but net positive interactions that accelerate the replacement of native communities.",
+    "quote": "An invasional meltdown is defined by positive interactions between invasive species in which the net effect of interactions leads to an accelerating replacement of native communities",
+    "loc": {"page": 1, "section": "Introduction"}
+   },
+   {
+    "id": "X-2",
+    "paper": "burlakova2014",
+    "text": "Impact reading used by study C: meltdown is the superadditive end of a scale whose opposite is invasional interference.",
+    "quote": "additive, superadditive (''invasional meltdown''), or subadditive (''invasional interference'')",
+    "loc": {"page": 14, "section": "Conclusions"}
+   }
+  ]
+ },
+ "rubric": {
+  "status": "DRAFT proposed by the assistant; to be reviewed, edited and owned by the author before Phase 3.",
+  "dimensions": [
+   {"id": "facilitated", "label": "What is facilitated", "question": "What does the presence of the second invader make more likely?"},
+   {"id": "measured_on", "label": "Measured on", "question": "Whose performance is the response variable measured on: invaders or natives?"},
+   {"id": "mechanism", "label": "Mechanism", "question": "Which process links the two invaders?"},
+   {"id": "level", "label": "Ecological level", "question": "Individual, population or community?"},
+   {"id": "timescale", "label": "Time scale", "question": "Over what time span is the interaction observed?"},
+   {"id": "direction", "label": "Direction tested", "question": "Is the interaction tested one-way, both ways, or as a sequence over time?"},
+   {"id": "meltdown_bar", "label": "What counts as meltdown", "question": "What would the authors need to see to call it an invasional meltdown?"}
+  ]
+ },
+ "studies": [
+  {
+   "id": "beggel2016",
+   "label": "A",
+   "short": "Beggel et al. 2016",
+   "title": "Synergistic impacts by an invasive amphipod and an invasive fish explain native gammarid extinction",
+   "authors": "Beggel S, Brandner J, Cerwenka AF, Geist J",
+   "year": 2016,
+   "journal": "BMC Ecology 16: 32",
+   "doi": "10.1186/s12898-016-0088-6",
+   "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6",
+   "license": "CC BY 4.0",
+   "hik_row": 207,
+   "system": "Upper Danube, Germany: invasive amphipod Dikerogammarus villosus and invasive round goby Neogobius melanostomus; native amphipod Gammarus pulex",
+   "setting": "Laboratory experiment",
+   "H": [
+    {
+     "id": "A-H1",
+     "text": "Working hypothesis: the invasive amphipod raises the risk that the native amphipod is eaten by the invasive goby.",
+     "quote": "D. villosus can increase the relative predation risk of G. pulex by interference competition and a more effective predator avoidance due to the sympatric origin with N. melanostomus",
+     "loc": {"page": 2, "section": "Background"}
+    },
+    {
+     "id": "A-H2",
+     "text": "Invasional meltdown is framed as the synergistic effect of several invaders that speeds up native biodiversity loss.",
+     "quote": "Since synergistic effects of multiple invasive species can potentially accelerate biodiversity loss and may enforce further homogenization of biological communities, the term “invasional meltdown” has been proposed for such interaction on an ecosystem scale",
+     "loc": {"page": 2, "section": "Background"}
+    },
+    {
+     "id": "A-H3",
+     "text": "Stated goal: quantify the combined effect of the two invaders on a native species.",
+     "quote": "to test how potential interactions affect predation by N. melanostomus, as synergistic impact in native species displacement",
+     "loc": {"page": 2, "section": "Background"}
+    }
+   ],
+   "O": {
+    "facilitation_measure": [
+     {
+      "id": "A-O1",
+      "text": "The second invader is varied by adding it: native G. pulex alone versus mixed with invasive D. villosus, each with one round goby.",
+      "quote": "Aquaria were stocked with 40 individuals of the same amphipod species (single species trial) or 20 each from both species (mixed species trial).",
+      "loc": {"page": 3, "section": "Methods: Predation experiments"}
+     }
+    ],
+    "response": [
+     {
+      "id": "A-O2",
+      "text": "Response: percentage of each amphipod species eaten per trial, prey selectivity (Manly's α, electivity ε) and the fish's stomach fullness.",
+      "quote": "Selectivity of goby predation was evaluated using Manly’s selectivity index α",
+      "loc": {"page": 4, "section": "Methods: Data analysis"}
+     },
+     {
+      "id": "A-O3",
+      "text": "Behaviour: number of amphipods swimming in open water, 15 min without and 15 min with a goby.",
+      "quote": "A photograph was taken every minute to enable standardised counting of amphipods swimming freely in the water column.",
+      "loc": {"page": 4, "section": "Methods: Amphipod swimming behaviour"}
+     }
+    ],
+    "design": [
+     {
+      "id": "A-O4",
+      "text": "Flow-through laboratory aquaria; factorial design crossing trial type (single or mixed species) with shelter (pebble substratum present or absent).",
+      "quote": "The test setup consisted of 14 aquaria (40 × 25 × 25 cm) individually supplied with a constant water flow(-through) of 0.8 L min-1.",
+      "loc": {"page": 3, "section": "Methods: Test conditions"}
+     },
+     {
+      "id": "A-O5",
+      "text": "Each predation trial lasted three hours.",
+      "quote": "Test duration of each trial was 3 h.",
+      "loc": {"page": 4, "section": "Methods: Predation experiments"}
+     }
+    ]
+   },
+   "C": [
+    {
+     "id": "A-C1",
+     "text": "Real invasion sequence in the upper Danube: D. villosus arrived first, the round goby about a decade later.",
+     "quote": "About one decade after the introduction of D. villosus, the round goby Neogobius melanostomus (Pallas 1814) arrived in the German section of the Danube River in 2004",
+     "loc": {"page": 2, "section": "Background"}
+    },
+    {
+     "id": "A-C2",
+     "text": "The native prey had already vanished from the main river; test animals came from a tributary and had never met either invader.",
+     "quote": "Since no G. pulex were found in the main channel of the Danube River in recent years, we collected them from a small headwater tributary of the Danube River system",
+     "loc": {"page": 2, "section": "Methods: Test species"}
+    },
+    {
+     "id": "A-C3",
+     "text": "Shelter availability changes the outcome; the authors link this to bank reinforcement in modified rivers.",
+     "quote": "Since substrate structures are often heavily modified in natural habitats for bank erosion protection, this may directly affect predation risk of native gammarids, particularly in anthropogenically modified habitat structures.",
+     "loc": {"page": 9, "section": "Discussion"}
+    },
+    {
+     "id": "A-C4",
+     "text": "The authors acknowledge that short lab trials reveal a mechanism, not the invasion process itself.",
+     "quote": "Invasional processes in general cannot be captured within a short time-frame",
+     "loc": {"page": 2, "section": "Background"}
+    },
+    {
+     "id": "A-C5",
+     "text": "Fish and prey sizes were chosen to maximise the expected predation effect.",
+     "quote": "in our experiments N. melanostomus and amphipods were size-selected with expected maximum impact",
+     "loc": {"page": 10, "section": "Discussion"}
+    }
+   ],
+   "E": {
+    "verdict": "supports",
+    "summary": "The invasive amphipod makes the native amphipod more vulnerable to the invasive fish, but only when shelter is available. The authors read this as in line with invasional meltdown.",
+    "items": [
+     {
+      "id": "A-E1",
+      "text": "Main finding: the native amphipod is eaten more when the invasive amphipod is present.",
+      "quote": "the presence of D. villosus significantly increased the vulnerability of G. pulex to fish predation",
+      "loc": {"page": 1, "section": "Abstract"}
+     },
+     {
+      "id": "A-E2",
+      "text": "With shelter present, about three times more native amphipods were eaten in mixed trials than in single-species trials.",
+      "quote": "Gobies consumed 8.6 ± 12.8 (mean ± SD) percent of G. pulex in single trials and 27.3 ± 18.2 percent of G. pulex when held together with D. villosus.",
+      "loc": {"page": 6, "section": "Results", "figure": "Fig. 2b", "table": "Table 3"},
+      "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
+     },
+     {
+      "id": "A-E3",
+      "text": "Without shelter the effect was not significant: the synergy depends on habitat structure.",
+      "quote": "without substratum, no statistically significant difference was evident between single and mixed trials",
+      "loc": {"page": 6, "section": "Results", "figure": "Fig. 2a"},
+      "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
+     },
+     {
+      "id": "A-E4",
+      "text": "The goby clearly prefers the native amphipod as prey.",
+      "quote": "Selectivity analyses using Manly’s alpha confirmed a clear preference for G. pulex as prey item in mixed species trials",
+      "loc": {"page": 8, "section": "Results", "figure": "Fig. 4"},
+      "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/4"
+     },
+     {
+      "id": "A-E5",
+      "text": "Predation between the two amphipods was ruled out as the explanation.",
+      "quote": "no significant asymmetric mutual predation between both amphipod species could be confirmed within the short experimental duration",
+      "loc": {"page": 9, "section": "Discussion"}
+     },
+     {
+      "id": "A-E6",
+      "text": "Extrapolation beyond the experiment: that D. villosus facilitates the goby's spread is inferred, not measured.",
+      "quote": "Previous invasions of D. villosus thus likely facilitate the rapid range expansion of N. melanostomus, in turn increasing predation on autochthonous amphipods.",
+      "loc": {"page": 11, "section": "Conclusions"}
+     },
+     {
+      "id": "A-E7",
+      "text": "The authors' own verdict on the hypothesis.",
+      "quote": "The results of this study are thus in line with processes described as “invasional meltdown” on the scale of ecosystems.",
+      "loc": {"page": 11, "section": "Conclusions"}
+     }
+    ]
+   },
+   "rubric": {
+    "facilitated": "Impact on a native species: higher predation on G. pulex",
+    "measured_on": "Native prey",
+    "mechanism": "Behavioural interference by D. villosus plus selective predation by the goby; depends on shelter",
+    "level": "Individual (feeding trials)",
+    "timescale": "Hours (3-h trials)",
+    "direction": "One way: effect of D. villosus on goby predation; the reverse is inferred",
+    "meltdown_bar": "A synergistic effect on a native species, read as in line with ecosystem-scale meltdown"
+   },
+   "hik_agreement": {
+    "agree": "yes",
+    "note": "Supported fits the authors' framing. Caveat: the facilitation of the goby's establishment and spread is inferred, not tested."
+   }
+  },
+  {
+   "id": "wundrow2012",
+   "label": "B",
+   "short": "Wundrow et al. 2012",
+   "title": "Facilitation and competition among invasive plants: a field experiment with alligatorweed and water hyacinth",
+   "authors": "Wundrow EJ, Carrillo J, Gabler CA, Horn KC, Siemann E",
+   "year": 2012,
+   "journal": "PLoS ONE 7(10): e48444",
+   "doi": "10.1371/journal.pone.0048444",
+   "url": "https://doi.org/10.1371/journal.pone.0048444",
+   "license": "CC BY",
+   "hik_row": 119,
+   "system": "Armand Bayou, Texas, USA: rooted alligatorweed (Alternanthera philoxeroides) and floating water hyacinth (Eichhornia crassipes) with water lettuce (Pistia stratiotes)",
+   "setting": "Field removal experiment",
+   "H": [
+    {
+     "id": "B-H1",
+     "text": "Open question: does one invader make further invasions more likely, less likely, or neither?",
+     "quote": "We used this system to investigate whether presence of one exotic species made subsequent invasions by other exotic species more likely, less likely, or if it had no effect.",
+     "loc": {"page": 1, "section": "Abstract"}
+    },
+    {
+     "id": "B-H2",
+     "text": "Proposed mechanism: floating plants get trapped in rooted alligatorweed mats, which anchor them.",
+     "quote": "Alligatorweed may facilitate water hyacinth and water lettuce invasion (simple facilitation) when the floating plants are driven by wind or currents into alligatorweed mats where they become entangled.",
+     "loc": {"page": 2, "section": "Introduction"}
+    },
+    {
+     "id": "B-H3",
+     "text": "Sets a high bar: facilitation only counts as meltdown when it acts at the community level.",
+     "quote": "These types of facilitation are population processes and are not referred to as a meltdown until they become community level processes.",
+     "loc": {"page": 1, "section": "Introduction"}
+    }
+   ],
+   "O": {
+    "facilitation_measure": [
+     {
+      "id": "B-O1",
+      "text": "The second invader is varied by removal: rooted alligatorweed and/or floating hyacinth and lettuce removed by hand in a 2 × 2 factorial design.",
+      "quote": "We assigned each of the sixteen plots to two treatments in a completely randomized, factorial design.",
+      "loc": {"page": 2, "section": "Methods: Initial setup"}
+     }
+    ],
+    "response": [
+     {
+      "id": "B-O2",
+      "text": "Response split into establishment (new patches) and growth (expansion of existing patches).",
+      "quote": "We analyzed the establishment of new patches and expansion of existing patches separately to anticipate the possibility that interactions may have different effects on each process.",
+      "loc": {"page": 2, "section": "Introduction"}
+     },
+     {
+      "id": "B-O3",
+      "text": "Measured as area of each cover class (visual percent cover times mat area); effects reported as Cohen's d.",
+      "quote": "we visually estimated the percent cover of alligatorweed, water hyacinth, water lettuce, native plant species (recorded by species when identifiable), and open water.",
+      "loc": {"page": 3, "section": "Methods: Data collection"}
+     }
+    ],
+    "design": [
+     {
+      "id": "B-O4",
+      "text": "Sixteen plots of 3 m shoreline each, set up in September 2007 and surveyed every 7 to 10 days.",
+      "quote": "In September 2007, we established sixteen plots that consisted of three meters of shoreline",
+      "loc": {"page": 2, "section": "Methods: Initial setup"}
+     },
+     {
+      "id": "B-O5",
+      "text": "Plus an observational survey (October 2008) correlating the two invaders' abundances along the shore.",
+      "quote": "We haphazardly selected 104 points along the shores in the same general area as the study plots.",
+      "loc": {"page": 3, "section": "Methods: Natural abundance survey"}
+     }
+    ]
+   },
+   "C": [
+    {
+     "id": "B-C1",
+     "text": "Upper tidal reach of a subsided, heavily invaded bayou with strong water-level swings.",
+     "quote": "Today, the water level fluctuates more than a meter within a month due to tides, rainfall, and prevailing winds",
+     "loc": {"page": 2, "section": "Methods: Study site"}
+    },
+    {
+     "id": "B-C2",
+     "text": "All three plants are South American and also co-occur in their native range.",
+     "quote": "Moreover, all three co-occur in the native range as well",
+     "loc": {"page": 2, "section": "Introduction"}
+    },
+    {
+     "id": "B-C3",
+     "text": "The authors stress that their results are local.",
+     "quote": "Though our results are at a very local scale",
+     "loc": {"page": 7, "section": "Discussion"}
+    },
+    {
+     "id": "B-C4",
+     "text": "Local facilitation need not mean more invasion overall: hyacinth may simply move between patches.",
+     "quote": "the increase in hyacinth in local patches with alligatorweed may be offset by lower invasion intensity elsewhere.",
+     "loc": {"page": 7, "section": "Discussion"}
+    },
+    {
+     "id": "B-C5",
+     "text": "One species per functional group, so species effects and group effects cannot be separated.",
+     "quote": "we do not have replication within functional groups",
+     "loc": {"page": 7, "section": "Discussion"}
+    }
+   ],
+   "E": {
+    "verdict": "neutral",
+    "summary": "Mixed: alligatorweed has a net positive effect on hyacinth (simple facilitation), while hyacinth suppresses alligatorweed (competition). The authors conclude this is not an invasional meltdown.",
+    "items": [
+     {
+      "id": "B-E1",
+      "text": "Alligatorweed hinders hyacinth establishment (d = −2.70) but boosts its patch growth (d = +3.76), a net positive effect. The PDF text renders −2.70 as \"22.70\".",
+      "quote": "Establishment of water hyacinth was lower in plots with alligatorweed (Table 1, Fig. 1A, 2A) but the growth of water hyacinth patches was greater in plots where alligatorweed was present",
+      "loc": {"page": 3, "section": "Results", "figure": "Fig. 1A–B, 2", "table": "Table 1"},
+      "url": "https://doi.org/10.1371/journal.pone.0048444.g002"
+     },
+     {
+      "id": "B-E2",
+      "text": "In the reverse direction, hyacinth suppresses alligatorweed growth (d = −2.53): competition, not facilitation.",
+      "quote": "the growth of alligatorweed patches was significantly lower when water hyacinth was present",
+      "loc": {"page": 4, "section": "Results", "figure": "Fig. 1D, 2B", "table": "Table 1"},
+      "url": "https://doi.org/10.1371/journal.pone.0048444.g002"
+     },
+     {
+      "id": "B-E3",
+      "text": "In the field survey the two invaders co-occur positively, the pattern often taken as a sign of meltdown.",
+      "quote": "Their abundances were significantly, positively correlated in plots in which both species occurred (r = +0.389, p = 0.0009, 69 of 104 plots).",
+      "loc": {"page": 4, "section": "Results", "figure": "Fig. 3"},
+      "url": "https://doi.org/10.1371/journal.pone.0048444.g003"
+     },
+     {
+      "id": "B-E4",
+      "text": "No mutual, strong facilitation was found.",
+      "quote": "However, we did not find mutual, strong facilitation consistent with invasional meltdown",
+      "loc": {"page": 5, "section": "Discussion"}
+     },
+     {
+      "id": "B-E5",
+      "text": "The authors' own verdict on the hypothesis.",
+      "quote": "This implies simple facilitation and competition, respectively, between the invasive plant species that is not suggestive of an invasional meltdown",
+      "loc": {"page": 7, "section": "Discussion"}
+     }
+    ]
+   },
+   "rubric": {
+    "facilitated": "Establishment and growth of the other invader",
+    "measured_on": "Invaders (natives recorded but not the focus)",
+    "mechanism": "Physical anchoring by rooted mats (helps hyacinth) versus shading by tall floating plants (hurts alligatorweed)",
+    "level": "Population (patches in plots)",
+    "timescale": "Months (plots from Sept 2007; survey Oct 2008)",
+    "direction": "Both ways, by removing each group: asymmetric result",
+    "meltdown_bar": "Mutual, strong, community-level facilitation; one-way facilitation is only 'simple facilitation'"
+   },
+   "hik_agreement": {
+    "agree": "partly",
+    "note": "Undecided fits the mixed result, but the authors explicitly reject meltdown. Under the strict reading this is evidence against; under the survival reading, one direction supports it."
+   }
+  },
+  {
+   "id": "burlakova2014",
+   "label": "C",
+   "short": "Burlakova et al. 2014",
+   "title": "Competitive replacement of invasive congeners may relax impact on native species: interactions among zebra, quagga, and native unionid mussels",
+   "authors": "Burlakova LE, Tulumello BL, Karatayev AY, Krebs RA, Schloesser DW, Paterson WL, Griffith TA, Scott MW, Crail T, Zanatta DT",
+   "year": 2014,
+   "journal": "PLoS ONE 9(12): e114926",
+   "doi": "10.1371/journal.pone.0114926",
+   "url": "https://doi.org/10.1371/journal.pone.0114926",
+   "license": "CC0",
+   "hik_row": 156,
+   "system": "Lower Great Lakes region, USA/Canada: zebra mussel (Dreissena polymorpha) replaced by quagga mussel (D. rostriformis bugensis); native unionid mussels as hosts",
+   "setting": "Field survey",
+   "H": [
+    {
+     "id": "C-H1",
+     "text": "Reads invasional meltdown as a chain: better survival of invaders leads to greater impact on the native community.",
+     "quote": "Positive interactions among invaders that may enhance their probability of survival and thus cause a greater impact on the recipient community [1] received much attention in invasion biology.",
+     "loc": {"page": 2, "section": "Introduction"}
+    },
+    {
+     "id": "C-H2",
+     "text": "Frames the study around the opposite idea, invasional interference.",
+     "quote": "the opposite phenomenon when two invaders impact each other negatively (''invasional interference'') and thus reduce invasion success and potentially the overall effect on the native ecosystem, has been overlooked",
+     "loc": {"page": 2, "section": "Introduction"}
+    },
+    {
+     "id": "C-H3",
+     "text": "The formal hypotheses do not mention meltdown: they compare how strongly each invader affects the natives.",
+     "quote": "(1) dreissenid species differ in their intensity of unionid infestation, and (2) unionid species, depending on taxonomy or life history, differ in their resistance to dreissenid infestation.",
+     "loc": {"page": 3, "section": "Introduction"}
+    }
+   ],
+   "O": {
+    "facilitation_measure": [
+     {
+      "id": "C-O1",
+      "text": "No manipulation: which invader dominates is compared across waterbodies and against data from 1990–1993 (space-for-time plus before/after).",
+      "quote": "compared among three groups: (1) 1990-1993 data from western Lake Erie (at that time dominated by the zebra mussel) and the Detroit River, (2) 2011- 2012 data from lakes Erie and Ontario dominated by the quagga mussel",
+      "loc": {"page": 7, "section": "Methods: Data analysis", "table": "Table 3"},
+      "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+     }
+    ],
+    "response": [
+     {
+      "id": "C-O2",
+      "text": "Impact measured as infestation of native mussels: percentage infested, signs of past infestation, and the mass of attached mussels relative to the host (D/U ratio).",
+      "quote": "calculated the ratio of the Dreissena spp. wet weight from the host unionid weight (D/U)",
+      "loc": {"page": 6, "section": "Methods: Data analysis"}
+     },
+     {
+      "id": "C-O3",
+      "text": "Infestation is used as a proxy for impact (mortality), justified by earlier work.",
+      "quote": "the strong link between the level of infestation and mortality suggests that infestation intensity directly relates to the impact",
+      "loc": {"page": 2, "section": "Introduction"}
+     }
+    ],
+    "design": [
+     {
+      "id": "C-O4",
+      "text": "Field survey 2011–2012 at 198 sites in lakes Erie, Ontario and St. Clair, the Detroit River and three inland Michigan lakes.",
+      "quote": "A total of 4329 individual unionids of 26 species were collected from nearshore waters in the lower Great Lakes region.",
+      "loc": {"page": 8, "section": "Results"}
+     },
+     {
+      "id": "C-O5",
+      "text": "Standardised search effort per site.",
+      "quote": "0.5 ha surveyed for two person hours of search time",
+      "loc": {"page": 4, "section": "Methods: Study area and survey methods", "figure": "Fig. 1"},
+      "url": "https://doi.org/10.1371/journal.pone.0114926.g001"
+     }
+    ]
+   },
+   "C": [
+    {
+     "id": "C-C1",
+     "text": "The quagga mussel replaced the zebra mussel as the dominant species from the early 2000s.",
+     "quote": "The lower Great Lakes, initially dominated by zebra mussels, have become dominated by quagga mussels since early 2000s",
+     "loc": {"page": 3, "section": "Introduction"}
+    },
+    {
+     "id": "C-C2",
+     "text": "Native mussels were already declining before the invasion, so other drivers matter too.",
+     "quote": "A strong decline in diversity and abundance of unionids was already detected in lakes Erie and St. Clair before Dreissena invasion",
+     "loc": {"page": 2, "section": "Introduction"}
+    },
+    {
+     "id": "C-C3",
+     "text": "Survivor bias: only native mussels that persisted in nearshore refuges could be sampled.",
+     "quote": "we tested these hypotheses on the species that have largely survived the Dreissena invasion by being adapted to the specific habitats of coastal nearshore areas we surveyed.",
+     "loc": {"page": 14, "section": "Discussion"}
+    },
+    {
+     "id": "C-C4",
+     "text": "Confound: overall dreissenid density has also fallen.",
+     "quote": "We note that the overall dreissenid densities in these waterbodies have likely declined over the past decade",
+     "loc": {"page": 12, "section": "Discussion"}
+    },
+    {
+     "id": "C-C5",
+     "text": "Mechanism: the quagga mussel attaches less strongly, so it fouls native mussels less.",
+     "quote": "Quagga mussels with their lower rate of byssal thread production and attachment strength are less likely to resist dislodgment",
+     "loc": {"page": 3, "section": "Introduction"}
+    }
+   ],
+   "E": {
+    "verdict": "contradicts",
+    "summary": "The second invader replaced the first and the impact on natives fell: a subadditive outcome (invasional interference), the opposite of meltdown.",
+    "items": [
+     {
+      "id": "C-E1",
+      "text": "Infestation of native mussels has dropped about tenfold since the early 1990s.",
+      "quote": "the number of dreissenids attached to unionids in the lower Great Lakes has fallen almost ten-fold since the early 1990s",
+      "loc": {"page": 1, "section": "Abstract"}
+     },
+     {
+      "id": "C-E2",
+      "text": "Where zebra mussels still dominate, the attached mass is about ten times higher than where quagga mussels dominate.",
+      "quote": "The average D/U ratio in zebra mussel dominated waterbodies was an order of magnitude higher than in quagga mussel-dominated lakes",
+      "loc": {"page": 8, "section": "Results", "figure": "Fig. 2", "table": "Table 1"},
+      "url": "https://doi.org/10.1371/journal.pone.0114926.g002"
+     },
+     {
+      "id": "C-E3",
+      "text": "The replacement of one invader by the other explains more than time since invasion does.",
+      "quote": "the effect of dreissenid species replacement on the level of unionid infestation exceeds the effect of time since dreissenid invasion",
+      "loc": {"page": 12, "section": "Discussion", "table": "Table 3"},
+      "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+     },
+     {
+      "id": "C-E4",
+      "text": "The authors' own conclusion: the second invader relaxes, rather than amplifies, the impact.",
+      "quote": "The decrease in unionid infestation that accompanied the competitive replacement of zebra with quagga mussels may result in reduced overall impact on unionid community.",
+      "loc": {"page": 14, "section": "Conclusions"}
+     },
+     {
+      "id": "C-E5",
+      "text": "Hedge: impact beyond infestation was not measured.",
+      "quote": "as infestation accounts for a large part, but not all of the impact [22], the magnitude of such effects remains to be evaluated.",
+      "loc": {"page": 14, "section": "Conclusions"}
+     }
+    ]
+   },
+   "rubric": {
+    "facilitated": "Nothing facilitated: the second invader replaces the first; the combined impact on natives is assessed",
+    "measured_on": "Native mussels (infestation)",
+    "mechanism": "Competitive replacement; the quagga mussel attaches less to native shells",
+    "level": "Population (across 26 native species)",
+    "timescale": "Decades (1990s vs 2011–2012)",
+    "direction": "Sequence over time: zebra mussel, then quagga mussel",
+    "meltdown_bar": "Superadditive impact of multiple invaders; the subadditive alternative is what they find"
+   },
+   "hik_agreement": {
+    "agree": "partly",
+    "note": "Questioned fits the subadditive outcome, but the study tests the replacement of impact between two congeners, not whether one invader helps another establish."
+   }
+  }
+ ],
+ "differences": [
+  {
+   "id": "D1",
+   "kind": "meaning",
+   "facet": "H",
+   "title": "Whose success counts?",
+   "text": "A and C read the hypothesis as amplified harm to natives (the impact reading); B reads it as one invader helping another invader establish and grow (the survival reading). The same words, two different claims.",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["A-H2", "B-H1", "C-H1"]
+  },
+  {
+   "id": "D2",
+   "kind": "meaning",
+   "facet": "H",
+   "title": "How strict is 'meltdown'?",
+   "text": "B requires mutual, community-level facilitation and so rejects meltdown despite finding one-way facilitation. A counts an individual-level synergy as 'in line with' ecosystem-scale meltdown. C treats meltdown as superadditive impact and tests its opposite.",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["X-1", "B-H3", "B-E5", "A-E7", "X-2"]
+  },
+  {
+   "id": "D3",
+   "kind": "meaning",
+   "facet": "E",
+   "title": "Which direction is tested?",
+   "text": "B tests both directions and finds asymmetry (facilitation one way, competition the other). A tests one direction and infers the other (facilitation of the goby's spread) without measuring it. C follows a replacement sequence over time.",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["B-E1", "B-E2", "A-E6", "C-C1"]
+  },
+  {
+   "id": "D4",
+   "kind": "meaning",
+   "facet": "E",
+   "title": "What is the counter-hypothesis?",
+   "text": "C names an explicit alternative, invasional interference (subadditive impact). B's alternative is competition. A states no alternative beyond ruling out predation between the amphipods.",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["C-H2", "B-E5", "A-E5"]
+  },
+  {
+   "id": "D5",
+   "kind": "measurement",
+   "facet": "O",
+   "title": "How is the second invader varied?",
+   "text": "Added in the lab (A), removed in the field (B), or compared where it naturally dominates and over time (C). Three ways of asking 'what if the other invader were absent?'.",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["A-O1", "B-O1", "C-O1"]
+  },
+  {
+   "id": "D6",
+   "kind": "measurement",
+   "facet": "O",
+   "title": "What is the response variable?",
+   "text": "Share of native prey eaten and prey selectivity (A); cover and area of invader patches (B); infestation rate and attached mass on native mussels (C).",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["A-O2", "B-O3", "C-O2"]
+  },
+  {
+   "id": "D7",
+   "kind": "measurement",
+   "facet": "C",
+   "title": "Time scale",
+   "text": "Three-hour trials (A), months of repeated plot surveys (B), and two decades of change (C).",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["A-O5", "B-O4", "C-C1"]
+  },
+  {
+   "id": "D8",
+   "kind": "measurement",
+   "facet": "C",
+   "title": "Spatial scale",
+   "text": "Fourteen aquaria (A), sixteen 3-m shoreline plots in one bayou (B), and 198 sites across seven waterbodies (C).",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["A-O4", "B-C3", "C-O4"]
+  },
+  {
+   "id": "D9",
+   "kind": "measurement",
+   "facet": "O",
+   "title": "Proxy gap",
+   "text": "Each study measures a stand-in for the real outcome: short-term predation risk for extinction (A), local patch growth for invasion intensity (B), and infestation for mortality (C). Each paper flags this gap itself.",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["A-C4", "B-C4", "C-O3", "C-E5"]
+  },
+  {
+   "id": "D10",
+   "kind": "measurement",
+   "facet": "C",
+   "title": "Results hinge on context",
+   "text": "A's effect appears only when shelter is available; B's result may depend on the plants' relative heights and is not replicated within functional groups; C's depends on which congener dominates a lake.",
+   "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
+   "refs": ["A-E3", "B-C5", "C-E2"]
+  }
+ ]
+}
