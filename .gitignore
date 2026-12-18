@@ -13,6 +13,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 .venv/
+uv.lock
 node_modules/
 
 # Claude Code local settings (may hold secrets/paths) and project memory file
