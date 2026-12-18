@@ -1,0 +1,29 @@
+{
+  "about": "Figure and table crops shown in the source panel. box = [left, top, right, bottom] as fractions of the PDF page; scripts/crop_figures.py renders them to assets/figures/. Each crop holds the whole figure or table with its caption; the PDF page stays the authoritative source.",
+  "dpi": 130,
+  "figures": [
+    {"id": "beggel2016-table3", "paper": "beggel2016", "page": 6, "label": "Table 3", "box": [0.49, 0.1, 0.92, 0.385]},
+    {"id": "beggel2016-fig2", "paper": "beggel2016", "page": 7, "label": "Fig. 2", "box": [0.07, 0.1, 0.5, 0.822]},
+    {"id": "beggel2016-fig4", "paper": "beggel2016", "page": 9, "label": "Fig. 4", "box": [0.07, 0.1, 0.95, 0.468]},
+    {"id": "wundrow2012-fig1", "paper": "wundrow2012", "page": 4, "label": "Figure 1", "box": [0.04, 0.07, 0.96, 0.656]},
+    {"id": "wundrow2012-fig2", "paper": "wundrow2012", "page": 5, "label": "Figure 2", "box": [0.04, 0.07, 0.96, 0.758]},
+    {"id": "wundrow2012-table1", "paper": "wundrow2012", "page": 6, "label": "Table 1", "box": [0.04, 0.06, 0.96, 0.318]},
+    {"id": "wundrow2012-fig3", "paper": "wundrow2012", "page": 6, "label": "Figure 3", "box": [0.04, 0.515, 0.96, 0.935]},
+    {"id": "burlakova2014-fig1", "paper": "burlakova2014", "page": 4, "label": "Fig. 1", "box": [0.05, 0.075, 0.95, 0.543]},
+    {"id": "burlakova2014-table1", "paper": "burlakova2014", "page": 5, "label": "Table 1", "box": [0.05, 0.088, 0.95, 0.577]},
+    {"id": "burlakova2014-fig2", "paper": "burlakova2014", "page": 9, "label": "Fig. 2", "box": [0.05, 0.075, 0.95, 0.513]},
+    {"id": "burlakova2014-table3", "paper": "burlakova2014", "page": 10, "label": "Table 3", "box": [0.05, 0.552, 0.95, 0.888]}
+  ],
+  "items": {
+    "A-E2": ["beggel2016-fig2", "beggel2016-table3"],
+    "A-E3": ["beggel2016-fig2"],
+    "A-E4": ["beggel2016-fig4"],
+    "B-E1": ["wundrow2012-fig1", "wundrow2012-fig2", "wundrow2012-table1"],
+    "B-E2": ["wundrow2012-fig1", "wundrow2012-fig2", "wundrow2012-table1"],
+    "B-E3": ["wundrow2012-fig3"],
+    "C-O1": ["burlakova2014-table3"],
+    "C-O5": ["burlakova2014-fig1"],
+    "C-E2": ["burlakova2014-fig2", "burlakova2014-table1"],
+    "C-E3": ["burlakova2014-table3"]
+  }
+}

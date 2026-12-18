@@ -389,6 +389,11 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .quote p { font-size: var(--t17); line-height: 1.55; }
 .quote p::before { content: "“"; }
 .quote p::after { content: "”"; }
+.crop { margin: 0 0 1rem; }
+.crop a { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); background: #fff; }
+.crop img { display: block; width: 100%; height: auto; }
+.crop figcaption { font-size: var(--t13); color: var(--muted); margin-top: .35rem; }
+@media (prefers-color-scheme: dark) { .crop img { filter: brightness(.92); } }
 .where { display: grid; gap: .3rem; font-size: var(--t15); margin: 0; }
 .where div { display: grid; grid-template-columns: 5rem 1fr; }
 .where dt { color: var(--muted); }

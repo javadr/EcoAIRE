@@ -22,9 +22,9 @@ PAPERS  := data/raw/papers/beggel2016.pdf data/raw/papers/wundrow2012.pdf \
            data/raw/papers/burlakova2014.pdf
 RAW     := $(XLSX) data/raw/hik-network.json $(PAPERS)
 
-.PHONY: all help setup fetch verify hik quotes export reproduce serve
+.PHONY: all help setup fetch verify hik quotes export figures reproduce serve
 
-all: verify hik quotes export ## verify sources, rebuild data/hik_im.json, check every quote, export
+all: verify hik quotes export figures ## verify sources, rebuild data/hik_im.json, check every quote, export, crop figures
 
 help: ## list targets
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
@@ -85,10 +85,15 @@ quotes: ## check each quote in data/studies.json is on its cited PDF page
 export: ## write data/export/studies.jsonld (ORKG-style) and studies.csv from studies.json
 	$(PY) scripts/export.py
 
+figures: ## crop the figures/tables listed in data/figures.json from the PDFs into assets/figures/ (needs pdftoppm)
+	$(PY) scripts/crop_figures.py
+
 reproduce: verify ## rebuild derived data from scratch and fail if it differs from the committed copy
 	$(PY) scripts/hik_extract.py
 	$(PY) scripts/check_quotes.py
 	$(PY) scripts/export.py
+	$(PY) scripts/crop_figures.py
+	@# PNG bytes can differ between poppler versions, so the crops are rebuilt and self-checked but not diffed.
 	git diff --exit-code -- data/hik_im.json data/export && echo "reproduced: derived data unchanged"
 
 serve: ## run the app locally at http://localhost:8000

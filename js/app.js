@@ -106,6 +106,7 @@ function showPanel(id) {
     h("p.panel-study", {}, monogram(st), h("span", {}, `${st.short} · ${item.id}`)),
     h("h2", { id: "panel-title" }, item.text),
     h("blockquote.quote", {}, h("p", {}, item.quote)),
+    ...figuresFor(item.id, st),
     h("dl.where", {},
       h("div", {}, h("dt", {}, "Page"), h("dd", {}, String(loc.page))),
       loc.section && h("div", {}, h("dt", {}, "Section"), h("dd", {}, loc.section)),
@@ -123,6 +124,18 @@ function showPanel(id) {
   panel.hidden = false;
   document.body.classList.add("sheet-open");
   if (wasHidden) panel.querySelector(".panel-close").focus();
+}
+
+// Crops of the cited figure or table (data/figures.json), each linking to its full PDF page.
+function figuresFor(id, st) {
+  const ids = D.figs.items[id] || [];
+  return ids.map((fid) => {
+    const f = D.figs.figures.find((x) => x.id === fid);
+    return h("figure.crop", {},
+      h("a", { href: pdfHref(f.paper, f.page), target: "_blank", rel: "noopener" },
+        h("img", { src: `assets/figures/${f.id}.png`, alt: `${f.label} of ${st.short}, with its caption, cropped from page ${f.page} of the PDF`, loading: "lazy" })),
+      h("figcaption", {}, `${f.label}, page ${f.page} · ${st.short}, ${st.license}`));
+  });
 }
 
 // The hash already holds the open item, so the current URL is a link to this exact quote.
@@ -402,13 +415,13 @@ function route() {
 // ---- Boot -----------------------------------------------------------------
 
 async function main() {
-  const urls = ["data/studies.json", "data/hik_im.json", "data/raw/hik-network.json"];
-  const [data, hikData, net] = await Promise.all(urls.map((u) => fetch(u).then((r) => {
+  const urls = ["data/studies.json", "data/hik_im.json", "data/raw/hik-network.json", "data/figures.json"];
+  const [data, hikData, net, figs] = await Promise.all(urls.map((u) => fetch(u).then((r) => {
     if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
     return r.json();
   })));
   const hik = new Map(hikData.rows.map((r) => [r.row, r]));
-  D = { data, studies: data.studies, hik, hikRows: hikData.rows, net };
+  D = { data, studies: data.studies, hik, hikRows: hikData.rows, net, figs };
 
   renderHypothesis(data.hypothesis, data.studies, hik);
   // Register every study item once so deep links and the Differences view work from any view.
