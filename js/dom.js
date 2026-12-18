@@ -1,5 +1,7 @@
 // Tiny DOM helpers shared by all views. Strings always become text nodes (never HTML).
 
+import { ICONS } from "./icons.js";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 function build(el, attrs, kids) {
@@ -23,6 +25,13 @@ export function h(tag, attrs, ...kids) {
 // s("circle", {cx, cy, r}) for SVG elements
 export function s(tag, attrs, ...kids) {
   return build(document.createElementNS(SVG_NS, tag), attrs, kids);
+}
+
+// icon("x") -> decorative Lucide <svg> (hidden from screen readers; always pair it with visible text or an aria-label).
+export function icon(name, cls = "icon") {
+  const svg = s("svg", { viewBox: "0 0 24 24", class: cls, "aria-hidden": "true", focusable: "false" });
+  svg.innerHTML = ICONS[name]; // trusted vendored constant
+  return svg;
 }
 
 export const doiHref = (doi) => `https://doi.org/${doi}`;

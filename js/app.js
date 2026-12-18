@@ -1,6 +1,7 @@
 // Renders data/studies.json + data/hik_im.json + data/raw/hik-network.json. No build step, no dependencies.
-// URL state lives in the hash, e.g. #view=context&fw=1  or  #view=compare&item=A-E2  (old #A-E2 still works).
-import { h, doiHref, pdfHref, locLabel } from "./dom.js";
+// URL state lives in the hash, e.g. #view=context&fw=1, #view=compare&item=A-E2, #view=paper&paper=beggel2016
+// (old #A-E2 still works).
+import { h, icon, doiHref, pdfHref, locLabel } from "./dom.js";
 import { renderContext, renderNetwork } from "./charts.js";
 
 const FACETS = [
@@ -15,8 +16,9 @@ const O_GROUPS = {
   response: "What is measured",
   design: "Design",
 };
+const FACET_ICON = { H: "lightbulb", O: "flask-conical", C: "map-pin", E: "clipboard-check", K: "users", R: "list-checks" };
 const VERDICT = { supports: "Supports", neutral: "Neutral", contradicts: "Contradicts" };
-const VERDICT_GLYPH = { supports: "▲", neutral: "●", contradicts: "▼" };
+const VERDICT_ICON = { supports: "circle-check", neutral: "circle-minus", contradicts: "circle-x" };
 // Single-word tab labels (HIG tab-bars: "Use single words whenever possible").
 const VIEWS = [
   ["compare", "Compare", "H-O-C-E side by side"],
@@ -25,28 +27,14 @@ const VIEWS = [
   ["context", "Experts", "All 208 Hi-K sheet rows"],
   ["network", "Network", "Neighbouring hypotheses"],
 ];
-// Tab icons: one visual language (2px strokes on a 24px grid), always beside a text label.
-const ICONS = {
-  compare: "M4 5h4v14H4zM10 5h4v14h-4zM16 5h4v14h-4z",
-  differences: "M5 9h14M5 15h14M15 4L9 20",
-  rubric: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
-  context: "M4 20h16M7 15h.01M10 9h.01M13 13h.01M16 6h.01M19 11h.01",
-  network: "M12 5L5 18M12 5l7 13M5 18h14M12 5h.01M5 18h.01M19 18h.01",
-};
+// Tab icons (Lucide), always beside a text label.
+const VIEW_ICON = { compare: "columns-3", differences: "git-compare-arrows", rubric: "list-checks", context: "chart-scatter", network: "network" };
+// Views reachable by URL but not in the tab bar: one page per study.
+const ROUTES = [...VIEWS.map(([v]) => v), "paper"];
 
 const items = new Map(); // item id -> {item, paper, study}
 let D; // loaded data
 let lastTrigger = null;
-
-function icon(id) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", ICONS[id]);
-  svg.append(path);
-  return svg;
-}
 
 // ---- URL state ------------------------------------------------------------
 
@@ -54,7 +42,8 @@ function readState() {
   const raw = decodeURIComponent(location.hash.slice(1));
   if (items.has(raw)) return new URLSearchParams({ view: "compare", item: raw });
   const st = new URLSearchParams(raw);
-  if (!VIEWS.some(([v]) => v === st.get("view"))) st.set("view", "compare");
+  if (!ROUTES.includes(st.get("view"))) st.set("view", "compare");
+  if (st.get("view") === "paper" && !D.studies.some((x) => x.id === st.get("paper"))) st.set("view", "compare");
   return st;
 }
 
@@ -70,10 +59,10 @@ function setState(patch, { push = false } = {}) {
 
 // ---- Small shared pieces ------------------------------------------------------
 
-const verdictMark = (v) => h("span.verdict-mark", { "data-verdict": v },
-  h("span", { "aria-hidden": "true" }, `${VERDICT_GLYPH[v]} `), VERDICT[v]);
+const verdictMark = (v) => h("span.verdict-mark", { "data-verdict": v }, icon(VERDICT_ICON[v]), VERDICT[v]);
 
 const monogram = (st) => h("span.monogram", { "aria-hidden": "true", "data-study": st.id }, st.label);
+const paperHref = (st) => `#view=paper&paper=${st.id}`;
 
 function chip(id, loc) {
   return h("button.chip", {
@@ -113,10 +102,10 @@ function showPanel(id) {
       loc.figure && h("div", {}, h("dt", {}, "Figure"), h("dd", {}, loc.figure)),
       loc.table && h("div", {}, h("dt", {}, "Table"), h("dd", {}, loc.table))),
     h("div.actions", {},
-      h("a.button", { href: pdfHref(paper, loc.page), target: "_blank", rel: "noopener" }, `Open PDF at Page ${loc.page}`),
-      item.url && h("a.button.secondary", { href: item.url, target: "_blank", rel: "noopener" },
+      h("a.button", { href: pdfHref(paper, loc.page), target: "_blank", rel: "noopener" }, icon("file-text"), `Open PDF at Page ${loc.page}`),
+      item.url && h("a.button.secondary", { href: item.url, target: "_blank", rel: "noopener" }, icon("external-link"),
         loc.figure ? `View ${loc.figure}` : loc.table ? `View ${loc.table}` : "View Online"),
-      h("a.button.secondary", { href: doiHref(st.doi), target: "_blank", rel: "noopener" }, "Open Article"),
+      h("a.button.secondary", { href: doiHref(st.doi), target: "_blank", rel: "noopener" }, icon("book-open"), "Open Article"),
       copyLinkButton()),
     h("p.note", {}, "Verbatim quote, checked against this page of the PDF. Section names are ours."),
   );
@@ -144,13 +133,13 @@ function copyLinkButton() {
   const btn = h("button.button.secondary", { type: "button", onclick: async () => {
     try {
       await navigator.clipboard.writeText(location.href);
-      btn.firstChild.textContent = "Link Copied";
+      btn.replaceChildren(icon("check"), "Link Copied", status);
       status.textContent = "Link to this quote copied";
     } catch {
       // No clipboard (insecure context, denied permission): show the link so it can be copied by hand.
       btn.replaceWith(h("input.copy-fallback", { value: location.href, readonly: true, "aria-label": "Link to this quote", onfocus: (e) => e.target.select() }));
     }
-  } }, "Copy Link to This Quote", status);
+  } }, icon("link"), "Copy Link to This Quote", status);
   return btn;
 }
 
@@ -193,14 +182,27 @@ function renderHypothesis(hyp, studies, hik) {
         h("p", {}, r.text),
         h("ul.study-list", {}, who.map((st) => {
           const row = hik.get(st.hik_row);
-          return h("li", {}, h("a.study-row", { href: `#view=compare&study=${st.id}`, "data-study": st.id },
+          return h("li", {}, h("a.study-row", { href: paperHref(st), "data-study": st.id },
             monogram(st),
             h("span.study-row-text", {},
               h("span.study-row-name", {}, st.short),
               h("span.study-row-meta", {}, `${st.setting} · `, verdictMark(st.E.verdict), " · ", h("span.nowrap", {}, `Hi-K: ${row.verdict}`))),
-            h("span.chevron", { "aria-hidden": "true" }, "›")));
+            icon("chevron-right", "icon chevron")));
         })));
     })),
+    h("section.papers", { "aria-labelledby": "papers-title" },
+      h("h2", { id: "papers-title" }, "The three papers"),
+      h("p", {}, "Open a paper for its full review: hypothesis, operationalization, context and evidence, each traced to its page."),
+      h("ul.paper-cards", {}, studies.map((st) => {
+        const reading = hyp.readings.find((r) => r.id === st.reading);
+        return h("li", {}, h("a.paper-card", { href: paperHref(st), "data-study": st.id },
+          h("span.paper-card-top", {}, monogram(st), `Study ${st.label} · ${st.setting}`),
+          h("h3", {}, st.short),
+          h("span.card-sub", {}, st.title),
+          h("span.study-meta", {},
+            reading && h("mark.reading-mark", { "data-reading": reading.id }, reading.label), verdictMark(st.E.verdict)),
+          h("span.open", {}, "Read the review", icon("chevron-right"))));
+      }))),
     h("details.how-defined", {},
       h("summary", {}, "How the studies define “meltdown” in their own words"),
       h("ul.items", {}, hyp.items.map((it) => itemEl(it, it.paper, null)))),
@@ -214,7 +216,7 @@ function studyHead(st, readings) {
   const reading = readings.find((r) => r.id === st.reading);
   return h("div.study-head", { "data-study": st.id },
     h("div.study-id", {}, monogram(st),
-      h("div", {}, h("h3", {}, st.short), h("p.setting", {}, st.setting))),
+      h("div", {}, h("h3", {}, h("a.study-link", { href: paperHref(st) }, st.short, icon("chevron-right"))), h("p.setting", {}, st.setting))),
     h("p.study-title", {}, st.title),
     h("p.study-system", {}, st.system),
     h("p.study-meta", {},
@@ -226,6 +228,69 @@ function studyHead(st, readings) {
 }
 
 const cell = (st, ...content) => h("div.cell", { "data-study": st.id }, ...content);
+
+const facetBadge = (key) => h("span.facet-badge", { "aria-hidden": "true", title: key }, icon(FACET_ICON[key]));
+
+// The items of one facet for one study; shared by Compare and the study pages.
+function facetBody(st, key) {
+  if (key === "O") return Object.entries(O_GROUPS).map(([g, label]) => [h("h4.group", {}, label), itemList(st.O[g], st.id, st)]);
+  if (key === "E") return [h("p.summary", {}, verdictMark(st.E.verdict), h("span", {}, st.E.summary)), itemList(st.E.items, st.id, st)];
+  return itemList(st[key], st.id, st);
+}
+
+// Expert annotation, joined via hik_row -> data/hik_im.json.
+function hikBlock(st, hik) {
+  const r = hik.get(st.hik_row);
+  const pairs = [["Verdict", r.verdict], ["Interaction", r.interaction], ["Level", r.level],
+    ["Outcome", r.outcome], ["Design", `${r.design}, ${r.setting}`], ["Weight", r.weight.toFixed(1)]];
+  const agree = st.hik_agreement.agree;
+  return [
+    h("dl.hik", {}, pairs.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))),
+    h("p.effect", {}, `“${r.effect}”`),
+    h("p.agree", { "data-agree": agree }, h("strong", {}, `We agree: ${agree}. `), st.hik_agreement.note),
+    h("p.src", {}, `Sheet row ${r.row} · `, h("a", { href: "#view=context" }, "See all 208 rows")),
+  ];
+}
+
+// ---- View: one study's own page (H-O-C-E as sections) ------------------------------
+
+function renderPaper(root, studies, hik, state) {
+  const i = studies.findIndex((x) => x.id === state.get("paper"));
+  const st = studies[i];
+  const { readings } = D.data.hypothesis;
+  const reading = readings.find((r) => r.id === st.reading);
+  const section = (key, title, question, ...body) => h("section.paper-facet", { id: `paper-${key}`, "aria-labelledby": `paper-${key}-t` },
+    h("header.paper-facet-head", {}, facetBadge(key),
+      h("div", {}, h("h3", { id: `paper-${key}-t` }, title), h("p.facet-q", {}, question))),
+    ...body);
+
+  root.replaceChildren(
+    h("a.back", { href: "#view=compare" }, icon("arrow-left"), "Compare"),
+    h("header.paper-head", { "data-study": st.id },
+      h("p.kicker", {}, `Study ${st.label} · ${st.setting}`),
+      h("h2.paper-title", {}, st.title),
+      h("p.paper-cite", {}, `${st.authors} (${st.year}). ${st.journal}.`),
+      h("p.paper-system", {}, icon("waves"), h("span", {}, st.system)),
+      h("p.study-meta", {},
+        reading && h("mark.reading-mark", { "data-reading": reading.id }, reading.label), verdictMark(st.E.verdict),
+        h("span.license", {}, st.license)),
+      h("p.paper-actions", {},
+        h("a.button", { href: `data/raw/papers/${st.id}.pdf`, target: "_blank", rel: "noopener" }, icon("file-text"), "PDF"),
+        h("a.button.secondary", { href: doiHref(st.doi), target: "_blank", rel: "noopener" }, icon("book-open"), "Article"))),
+    h("nav.paper-toc", { "aria-label": "On this page" }, h("ul", {},
+      [...FACETS.map(([k, n]) => [k, n]), ["K", "Hi-K experts"], ["R", "Rubric"]].map(([k, n]) =>
+        h("li", {}, h("a", { href: `#paper-${k}`, onclick: (e) => { e.preventDefault(); document.getElementById(`paper-${k}`).scrollIntoView({ block: "start" }); } },
+          icon(FACET_ICON[k]), n))))),
+    ...FACETS.map(([k, n, q]) => section(k, n, q, facetBody(st, k))),
+    section("K", "Hi-K experts", "How the expert sheet codes it", hikBlock(st, hik)),
+    section("R", "Rubric", "What this study takes “meltdown” to mean",
+      h("dl.paper-rubric", {}, D.data.rubric.dimensions.map((dim) =>
+        h("div", {}, h("dt", {}, h("span.dim-label", {}, dim.label), h("span.dim-q", {}, dim.question)), h("dd", {}, st.rubric[dim.id] || "–"))))),
+    h("nav.paper-pager", { "aria-label": "Previous and next study" },
+      i > 0 ? h("a", { href: paperHref(studies[i - 1]), rel: "prev" }, icon("chevron-left"), h("span", {}, h("small", {}, "Previous"), studies[i - 1].short)) : h("span"),
+      i < studies.length - 1 ? h("a.next", { href: paperHref(studies[i + 1]), rel: "next" }, h("span", {}, h("small", {}, "Next"), studies[i + 1].short), icon("chevron-right")) : h("span")),
+  );
+}
 
 function renderCompare(root, studies, hik, state) {
   const focus = studies.some((s) => s.id === state.get("study")) ? state.get("study") : studies[0].id;
@@ -242,34 +307,13 @@ function renderCompare(root, studies, hik, state) {
 
   for (const [key, name, question] of FACETS) {
     grid.append(h("div.rowhead", { id: `facet-${key}` },
-      h("span.facet-letter", { "aria-hidden": "true" }, key),
-      h("h3.facet-name", {}, name), h("span.facet-q", {}, question)));
-    for (const st of studies) {
-      const body = key === "O"
-        ? Object.entries(O_GROUPS).map(([g, label]) => [h("h4.group", {}, label), itemList(st.O[g], st.id, st)])
-        : key === "E"
-          ? [h("p.summary", {}, verdictMark(st.E.verdict), h("span", {}, st.E.summary)), itemList(st.E.items, st.id, st)]
-          : itemList(st[key], st.id, st);
-      grid.append(cell(st, body));
-    }
+      facetBadge(key), h("h3.facet-name", {}, name), h("span.facet-q", {}, question)));
+    for (const st of studies) grid.append(cell(st, facetBody(st, key)));
   }
 
-  // Expert annotation row, joined via hik_row -> data/hik_im.json.
   grid.append(h("div.rowhead.hik-head", {},
-    h("span.facet-letter", { "aria-hidden": "true" }, "K"),
-    h("h3.facet-name", {}, "Hi-K experts"), h("span.facet-q", {}, "How the expert sheet codes it")));
-  for (const st of studies) {
-    const r = hik.get(st.hik_row);
-    const pairs = [["Verdict", r.verdict], ["Interaction", r.interaction], ["Level", r.level],
-      ["Outcome", r.outcome], ["Design", `${r.design}, ${r.setting}`], ["Weight", r.weight.toFixed(1)]];
-    const agree = st.hik_agreement.agree;
-    grid.append(cell(st,
-      h("dl.hik", {}, pairs.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))),
-      h("p.effect", {}, `“${r.effect}”`),
-      h("p.agree", { "data-agree": agree },
-        h("strong", {}, `We agree: ${agree}. `), st.hik_agreement.note),
-      h("p.src", {}, `Sheet row ${r.row} · `, h("a", { href: "#view=context" }, "See all 208 rows"))));
-  }
+    facetBadge("K"), h("h3.facet-name", {}, "Hi-K experts"), h("span.facet-q", {}, "How the expert sheet codes it")));
+  for (const st of studies) grid.append(cell(st, hikBlock(st, hik)));
 
   root.replaceChildren(
     h("div.view-head", {},
@@ -355,12 +399,21 @@ function renderRubric(root, data) {
 
 // ---- Router ---------------------------------------------------------------------
 
+// The three papers sit in the top bar as tinted pills, apart from the view tabs, so they catch the eye.
+function renderPapersNav(currentPaper) {
+  document.getElementById("papers-nav").replaceChildren(h("span.papers-label", {}, "Papers"), h("ul", {}, D.studies.map((st) =>
+    h("li", {}, h("a.paper-pill", { href: paperHref(st), "data-study": st.id, title: st.title,
+      "aria-current": st.id === currentPaper ? "page" : null },
+      monogram(st), h("span.pill-name", {}, st.short.replace(" et al.", "")))))));
+}
+
 function renderNav(current) {
   document.getElementById("views-nav").replaceChildren(h("ul", {}, VIEWS.map(([id, label, sub]) =>
     h("li", {}, h("a", { href: `#view=${id}`, "aria-current": id === current ? "page" : null, title: sub },
-      icon(id), h("span.nav-label", {}, label))))));
+      icon(VIEW_ICON[id]), h("span.nav-label", {}, label))))));
 }
 
+const TITLE = document.title;
 let renderedView = null;
 let renderedKey = null;
 
@@ -372,14 +425,20 @@ function route() {
   const root = document.getElementById("view");
   if (key !== renderedKey) {
     if (view !== renderedView) renderNav(view);
+    renderPapersNav(view === "paper" ? st.get("paper") : null);
+    // A study page is about one paper: the hypothesis hero would only push it down.
+    document.getElementById("hypothesis").hidden = view === "paper";
     if (view === "compare") renderCompare(root, D.studies, D.hik, st);
     else if (view === "differences") renderDifferences(root, D.data, st);
     else if (view === "rubric") renderRubric(root, D.data);
     else if (view === "context") renderContext(root, D.hikRows, D.studies, st, (p) => setState(p));
     else if (view === "network") renderNetwork(root, D.net, D.data.hypothesis.id, st, (p) => setState(p));
-    root.setAttribute("aria-label", VIEWS.find(([v]) => v === view)[1]);
+    else if (view === "paper") renderPaper(root, D.studies, D.hik, st);
+    root.setAttribute("aria-label", view === "paper" ? studyOf(st.get("paper")).short : VIEWS.find(([v]) => v === view)[1]);
+    document.title = (view === "paper" ? `${studyOf(st.get("paper")).short} · ` : "") + TITLE;
     // Switching view from the tab bar: bring the view's heading to the top, keep focus sensible.
-    if (view !== renderedView && renderedView !== null) {
+    const switchedPaper = view === "paper" && renderedKey !== null && !renderedKey.includes(`paper=${st.get("paper")}`);
+    if ((view !== renderedView || switchedPaper) && renderedView !== null) {
       root.focus({ preventScroll: true });
       root.scrollIntoView({ block: "start" });
     }
