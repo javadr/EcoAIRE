@@ -80,7 +80,7 @@
     "im:studySystem": "Upper Danube, Germany: invasive amphipod Dikerogammarus villosus and invasive round goby Neogobius melanostomus; native amphipod Gammarus pulex",
     "im:setting": "Laboratory experiment",
     "im:verdict": "supports",
-    "im:verdictSummary": "The invasive amphipod makes the native amphipod more vulnerable to the invasive fish, but only when shelter is available. The authors read this as in line with invasional meltdown.",
+    "im:verdictSummary": "Conditional support: with shelter available, a larger share of native amphipods is eaten when the invasive amphipod is present; without shelter there is no effect. The substitutive design (half as many native prey in mixed trials) means a true interaction cannot be separated from a prey-density effect. The authors read this as in line with invasional meltdown.",
     "im:rubric": {
      "facilitated": "Impact on a native species: higher predation on G. pulex",
      "measured_on": "Native prey",
@@ -240,6 +240,17 @@
       "im:pdf": "data/raw/papers/beggel2016.pdf#page=10"
      },
      {
+      "@id": "im:A-C6",
+      "@type": "im:Statement",
+      "identifier": "A-C6",
+      "im:facet": "context",
+      "description": "Substitutive design: total prey was held at 40, so adding the invader halved the number of native prey. Without a 40 + 20 additive control, an interaction cannot be told apart from a density effect on the percentage eaten (our appraisal, not the authors').",
+      "im:quote": "Aquaria were stocked with 40 individuals of the same amphipod species (single species trial) or 20 each from both species (mixed species trial).",
+      "im:page": 3,
+      "im:section": "Methods: Predation experiments",
+      "im:pdf": "data/raw/papers/beggel2016.pdf#page=3"
+     },
+     {
       "@id": "im:A-E1",
       "@type": "im:Statement",
       "identifier": "A-E1",
@@ -255,7 +266,7 @@
       "@type": "im:Statement",
       "identifier": "A-E2",
       "im:facet": "evidence",
-      "description": "With shelter present, about three times more native amphipods were eaten in mixed trials than in single-species trials.",
+      "description": "With shelter present, the share of native amphipods eaten rose from 8.6% (single) to 27.3% (mixed). Mixed trials held half as many G. pulex (20 vs 40), so in numbers this is about 5.5 vs 3.4 animals (our arithmetic), and the main effect of trial type was not significant (Table 3, p = 0.112); only its interaction with shelter was.",
       "im:quote": "Gobies consumed 8.6 ± 12.8 (mean ± SD) percent of G. pulex in single trials and 27.3 ± 18.2 percent of G. pulex when held together with D. villosus.",
       "im:page": 6,
       "im:section": "Results",
@@ -269,7 +280,7 @@
       "@type": "im:Statement",
       "identifier": "A-E3",
       "im:facet": "evidence",
-      "description": "Without shelter the effect was not significant: the synergy depends on habitat structure.",
+      "description": "Without shelter the effect was not significant (37% of 40 vs 58.2% of 20, i.e. about 15 vs 12 animals by our arithmetic): the effect depends on habitat structure.",
       "im:quote": "without substratum, no statistically significant difference was evident between single and mixed trials",
       "im:page": 6,
       "im:section": "Results",
@@ -332,7 +343,7 @@
      "im:outcome": "Impact",
      "im:evidenceWeight": 8.485,
      "im:agreement": "yes",
-     "im:agreementNote": "Supported fits the authors' framing. Caveat: the facilitation of the goby's establishment and spread is inferred, not tested."
+     "im:agreementNote": "Supported fits the authors' framing. Caveats: the effect holds only with shelter and is confounded with halved native prey density; the facilitation of the goby's establishment and spread is inferred, not tested."
     }
    }
   },
@@ -358,7 +369,7 @@
      "measured_on": "Invaders (natives recorded but not the focus)",
      "mechanism": "Physical anchoring by rooted mats (helps hyacinth) versus shading by tall floating plants (hurts alligatorweed)",
      "level": "Population (patches in plots)",
-     "timescale": "Months (plots from Sept 2007; survey Oct 2008)",
+     "timescale": "Weeks (8-week removal experiment from Sept 2007; separate snapshot survey Oct 2008)",
      "direction": "Both ways, by removing each group: asymmetric result",
      "meltdown_bar": "Mutual, strong, community-level facilitation; one-way facilitation is only 'simple facilitation'"
     },
@@ -437,11 +448,23 @@
       "@type": "im:Statement",
       "identifier": "B-O4",
       "im:facet": "operationalization",
-      "description": "Sixteen plots of 3 m shoreline each, set up in September 2007 and surveyed every 7 to 10 days.",
+      "description": "Sixteen plots of 3 m shoreline each (four per treatment), set up in September 2007 and surveyed every 7 to 10 days.",
       "im:quote": "In September 2007, we established sixteen plots that consisted of three meters of shoreline",
       "im:page": 2,
       "im:section": "Methods: Initial setup",
       "im:pdf": "data/raw/papers/wundrow2012.pdf#page=2",
+      "im:group": "design"
+     },
+     {
+      "@id": "im:B-O6",
+      "@type": "im:Statement",
+      "identifier": "B-O6",
+      "im:facet": "operationalization",
+      "description": "The removal experiment ran for eight weeks (removals repeated six times). With four plots per treatment, the large Cohen's d values are imprecise; no confidence intervals are reported.",
+      "im:quote": "This removal procedure occurred six times in order to maintain the treatments throughout the course of the experiment over eight weeks.",
+      "im:page": 3,
+      "im:section": "Methods: Initial setup",
+      "im:pdf": "data/raw/papers/wundrow2012.pdf#page=3",
       "im:group": "design"
      },
      {
@@ -512,6 +535,17 @@
       "im:pdf": "data/raw/papers/wundrow2012.pdf#page=7"
      },
      {
+      "@id": "im:B-C6",
+      "@type": "im:Statement",
+      "identifier": "B-C6",
+      "im:facet": "context",
+      "description": "The outcome may depend on plant heights: the shorter water lettuce did not respond to alligatorweed.",
+      "im:quote": "the lack of a significant response of water lettuce, which is far shorter than hyacinth, to alligatorweed presence suggests that the details of each species biology are likely important",
+      "im:page": 7,
+      "im:section": "Discussion",
+      "im:pdf": "data/raw/papers/wundrow2012.pdf#page=7"
+     },
+     {
       "@id": "im:B-E1",
       "@type": "im:Statement",
       "identifier": "B-E1",
@@ -544,7 +578,7 @@
       "@type": "im:Statement",
       "identifier": "B-E3",
       "im:facet": "evidence",
-      "description": "In the field survey the two invaders co-occur positively, the pattern often taken as a sign of meltdown.",
+      "description": "In the field survey the two invaders' abundances correlate positively, the pattern often taken as a sign of meltdown. It is computed only where both occur, so it says nothing about whether one helps the other arrive.",
       "im:quote": "Their abundances were significantly, positively correlated in plots in which both species occurred (r = +0.389, p = 0.0009, 69 of 104 plots).",
       "im:page": 4,
       "im:section": "Results",
@@ -603,7 +637,7 @@
     "im:studySystem": "Lower Great Lakes region, USA/Canada: zebra mussel (Dreissena polymorpha) replaced by quagga mussel (D. rostriformis bugensis); native unionid mussels as hosts",
     "im:setting": "Field survey",
     "im:verdict": "contradicts",
-    "im:verdictSummary": "The second invader replaced the first and the impact on natives fell: a subadditive outcome (invasional interference), the opposite of meltdown.",
+    "im:verdictSummary": "The second invader replaced the first and infestation of natives fell, which the authors read as invasional interference, the opposite of meltdown. The evidence is indirect: it compares each species' impact where it dominates (a trait difference, confounded with lake identity) and before/after, alongside a general decline in dreissenid density.",
     "im:rubric": {
      "facilitated": "Nothing facilitated: the second invader replaces the first; the combined impact on natives is assessed",
      "measured_on": "Native mussels (infestation)",
@@ -966,7 +1000,7 @@
    "@id": "im:D7",
    "@type": "im:Difference",
    "name": "Time scale",
-   "description": "Three-hour trials (A), months of repeated plot surveys (B), and two decades of change (C).",
+   "description": "Three-hour trials (A), an eight-week removal experiment surveyed every 7 to 10 days (B), and two decades of change (C).",
    "im:kind": "measurement",
    "im:facet": "context",
    "im:evidence": [
@@ -974,7 +1008,7 @@
      "@id": "im:A-O5"
     },
     {
-     "@id": "im:B-O4"
+     "@id": "im:B-O6"
     },
     {
      "@id": "im:C-C1"
@@ -985,7 +1019,7 @@
    "@id": "im:D8",
    "@type": "im:Difference",
    "name": "Spatial scale",
-   "description": "Fourteen aquaria (A), sixteen 3-m shoreline plots in one bayou (B), and 198 sites across seven waterbodies (C).",
+   "description": "Lab aquaria holding 40 amphipods per 3-h trial (A), sixteen 3-m shoreline plots in one bayou (B), and 198 sites across seven waterbodies (C).",
    "im:kind": "measurement",
    "im:facet": "context",
    "im:evidence": [
@@ -1035,6 +1069,9 @@
     },
     {
      "@id": "im:B-C5"
+    },
+    {
+     "@id": "im:B-C6"
     },
     {
      "@id": "im:C-E2"

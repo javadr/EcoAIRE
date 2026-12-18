@@ -170,11 +170,17 @@
      "text": "Fish and prey sizes were chosen to maximise the expected predation effect.",
      "quote": "in our experiments N. melanostomus and amphipods were size-selected with expected maximum impact",
      "loc": {"page": 10, "section": "Discussion"}
+    },
+    {
+     "id": "A-C6",
+     "text": "Substitutive design: total prey was held at 40, so adding the invader halved the number of native prey. Without a 40 + 20 additive control, an interaction cannot be told apart from a density effect on the percentage eaten (our appraisal, not the authors').",
+     "quote": "Aquaria were stocked with 40 individuals of the same amphipod species (single species trial) or 20 each from both species (mixed species trial).",
+     "loc": {"page": 3, "section": "Methods: Predation experiments"}
     }
    ],
    "E": {
     "verdict": "supports",
-    "summary": "The invasive amphipod makes the native amphipod more vulnerable to the invasive fish, but only when shelter is available. The authors read this as in line with invasional meltdown.",
+    "summary": "Conditional support: with shelter available, a larger share of native amphipods is eaten when the invasive amphipod is present; without shelter there is no effect. The substitutive design (half as many native prey in mixed trials) means a true interaction cannot be separated from a prey-density effect. The authors read this as in line with invasional meltdown.",
     "items": [
      {
       "id": "A-E1",
@@ -184,14 +190,14 @@
      },
      {
       "id": "A-E2",
-      "text": "With shelter present, about three times more native amphipods were eaten in mixed trials than in single-species trials.",
+      "text": "With shelter present, the share of native amphipods eaten rose from 8.6% (single) to 27.3% (mixed). Mixed trials held half as many G. pulex (20 vs 40), so in numbers this is about 5.5 vs 3.4 animals (our arithmetic), and the main effect of trial type was not significant (Table 3, p = 0.112); only its interaction with shelter was.",
       "quote": "Gobies consumed 8.6 ± 12.8 (mean ± SD) percent of G. pulex in single trials and 27.3 ± 18.2 percent of G. pulex when held together with D. villosus.",
       "loc": {"page": 6, "section": "Results", "figure": "Fig. 2b", "table": "Table 3"},
       "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
      },
      {
       "id": "A-E3",
-      "text": "Without shelter the effect was not significant: the synergy depends on habitat structure.",
+      "text": "Without shelter the effect was not significant (37% of 40 vs 58.2% of 20, i.e. about 15 vs 12 animals by our arithmetic): the effect depends on habitat structure.",
       "quote": "without substratum, no statistically significant difference was evident between single and mixed trials",
       "loc": {"page": 6, "section": "Results", "figure": "Fig. 2a"},
       "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
@@ -234,7 +240,7 @@
    },
    "hik_agreement": {
     "agree": "yes",
-    "note": "Supported fits the authors' framing. Caveat: the facilitation of the goby's establishment and spread is inferred, not tested."
+    "note": "Supported fits the authors' framing. Caveats: the effect holds only with shelter and is confounded with halved native prey density; the facilitation of the goby's establishment and spread is inferred, not tested."
    }
   },
   {
@@ -298,9 +304,15 @@
     "design": [
      {
       "id": "B-O4",
-      "text": "Sixteen plots of 3 m shoreline each, set up in September 2007 and surveyed every 7 to 10 days.",
+      "text": "Sixteen plots of 3 m shoreline each (four per treatment), set up in September 2007 and surveyed every 7 to 10 days.",
       "quote": "In September 2007, we established sixteen plots that consisted of three meters of shoreline",
       "loc": {"page": 2, "section": "Methods: Initial setup"}
+     },
+     {
+      "id": "B-O6",
+      "text": "The removal experiment ran for eight weeks (removals repeated six times). With four plots per treatment, the large Cohen's d values are imprecise; no confidence intervals are reported.",
+      "quote": "This removal procedure occurred six times in order to maintain the treatments throughout the course of the experiment over eight weeks.",
+      "loc": {"page": 3, "section": "Methods: Initial setup"}
      },
      {
       "id": "B-O5",
@@ -340,6 +352,12 @@
      "text": "One species per functional group, so species effects and group effects cannot be separated.",
      "quote": "we do not have replication within functional groups",
      "loc": {"page": 7, "section": "Discussion"}
+    },
+    {
+     "id": "B-C6",
+     "text": "The outcome may depend on plant heights: the shorter water lettuce did not respond to alligatorweed.",
+     "quote": "the lack of a significant response of water lettuce, which is far shorter than hyacinth, to alligatorweed presence suggests that the details of each species biology are likely important",
+     "loc": {"page": 7, "section": "Discussion"}
     }
    ],
    "E": {
@@ -362,7 +380,7 @@
      },
      {
       "id": "B-E3",
-      "text": "In the field survey the two invaders co-occur positively, the pattern often taken as a sign of meltdown.",
+      "text": "In the field survey the two invaders' abundances correlate positively, the pattern often taken as a sign of meltdown. It is computed only where both occur, so it says nothing about whether one helps the other arrive.",
       "quote": "Their abundances were significantly, positively correlated in plots in which both species occurred (r = +0.389, p = 0.0009, 69 of 104 plots).",
       "loc": {"page": 4, "section": "Results", "figure": "Fig. 3"},
       "url": "https://doi.org/10.1371/journal.pone.0048444.g003"
@@ -386,7 +404,7 @@
     "measured_on": "Invaders (natives recorded but not the focus)",
     "mechanism": "Physical anchoring by rooted mats (helps hyacinth) versus shading by tall floating plants (hurts alligatorweed)",
     "level": "Population (patches in plots)",
-    "timescale": "Months (plots from Sept 2007; survey Oct 2008)",
+    "timescale": "Weeks (8-week removal experiment from Sept 2007; separate snapshot survey Oct 2008)",
     "direction": "Both ways, by removing each group: asymmetric result",
     "meltdown_bar": "Mutual, strong, community-level facilitation; one-way facilitation is only 'simple facilitation'"
    },
@@ -504,7 +522,7 @@
    ],
    "E": {
     "verdict": "contradicts",
-    "summary": "The second invader replaced the first and the impact on natives fell: a subadditive outcome (invasional interference), the opposite of meltdown.",
+    "summary": "The second invader replaced the first and infestation of natives fell, which the authors read as invasional interference, the opposite of meltdown. The evidence is indirect: it compares each species' impact where it dominates (a trait difference, confounded with lake identity) and before/after, alongside a general decline in dreissenid density.",
     "items": [
      {
       "id": "C-E1",
@@ -615,16 +633,16 @@
    "kind": "measurement",
    "facet": "C",
    "title": "Time scale",
-   "text": "Three-hour trials (A), months of repeated plot surveys (B), and two decades of change (C).",
+   "text": "Three-hour trials (A), an eight-week removal experiment surveyed every 7 to 10 days (B), and two decades of change (C).",
    "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
-   "refs": ["A-O5", "B-O4", "C-C1"]
+   "refs": ["A-O5", "B-O6", "C-C1"]
   },
   {
    "id": "D8",
    "kind": "measurement",
    "facet": "C",
    "title": "Spatial scale",
-   "text": "Fourteen aquaria (A), sixteen 3-m shoreline plots in one bayou (B), and 198 sites across seven waterbodies (C).",
+   "text": "Lab aquaria holding 40 amphipods per 3-h trial (A), sixteen 3-m shoreline plots in one bayou (B), and 198 sites across seven waterbodies (C).",
    "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
    "refs": ["A-O4", "B-C3", "C-O4"]
   },
@@ -644,7 +662,7 @@
    "title": "Results hinge on context",
    "text": "A's effect appears only when shelter is available; B's result may depend on the plants' relative heights and is not replicated within functional groups; C's depends on which congener dominates a lake.",
    "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
-   "refs": ["A-E3", "B-C5", "C-E2"]
+   "refs": ["A-E3", "B-C5", "B-C6", "C-E2"]
   }
  ]
 }
