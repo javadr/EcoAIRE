@@ -127,7 +127,7 @@ function tableView(shown, ours) {
   const rows = [...shown].sort((a, b) => b.weight - a.weight);
   return h("details.table-view", {},
     h("summary", {}, `Table view (${rows.length} rows, heaviest first)`),
-    h("div.table-scroll", {},
+    h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Sheet rows table (scrolls sideways)" },
       h("table", {},
         h("thead", {}, h("tr", {}, ["Row", "Study", "Verdict", "Weight", "Habitat", "Interaction", "Level", "Outcome"]
           .map((c) => h("th", { scope: "col" }, c)))),
@@ -158,7 +158,7 @@ export function renderNetwork(root, net, focusId, state, onState) {
   }));
   const name = (id) => net.nodes.find((n) => n.id === id).name.replace(/ hypothesis$/, "");
 
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "network", role: "img",
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "network", role: "group",
     "aria-label": `Hi-Knowledge hypothesis network; ${name(focusId)} is linked to ${[...nbr].map(name).join(", ")}. The list beside it gives the same links.` });
   for (const l of links) {
     const [a, b] = [pos.get(l.source), pos.get(l.target)];

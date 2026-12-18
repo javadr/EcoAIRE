@@ -155,7 +155,7 @@ function renderCompare(root, studies, hik) {
       h("span.facet-letter", {}, key), h("span.facet-name", {}, name), h("span.facet-q", {}, question)));
     for (const st of studies) {
       const body = key === "O"
-        ? Object.entries(O_GROUPS).map(([g, label]) => [h("h4.group", {}, label), itemList(st.O[g], st.id, st)])
+        ? Object.entries(O_GROUPS).map(([g, label]) => [h("h3.group", {}, label), itemList(st.O[g], st.id, st)])
         : key === "E"
           ? [h("p.verdict", {}, h("span.badge", { "data-verdict": st.E.verdict }, VERDICT[st.E.verdict])),
             h("p.summary", {}, st.E.summary), itemList(st.E.items, st.id, st)]
@@ -190,10 +190,10 @@ function renderDifferences(root, data, state) {
   data.differences.forEach((d) => counts[d.kind]++);
   const shown = data.differences.filter((d) => !kind || d.kind === kind);
 
-  const toggle = h("div.segmented", { role: "radiogroup", "aria-label": "Kind of difference" },
+  const toggle = h("div.segmented", { role: "group", "aria-label": "Show differences of kind" },
     [["", `All ${data.differences.length}`], ["meaning", `Meaning (${counts.meaning})`], ["measurement", `Measurement (${counts.measurement})`]]
       .map(([k, label]) => h("button", {
-        type: "button", role: "radio", "aria-checked": String(k === kind), "data-kind": k || "all",
+        type: "button", "aria-pressed": String(k === kind), "data-kind": k || "all",
         onclick: () => setState({ kind: k }),
       }, label)));
 
@@ -242,7 +242,7 @@ function renderRubric(root, data) {
     h("p.intro", {}, "Seven questions we ask of every study to pin down what it takes “invasional meltdown” to mean. ",
       "The rubric is our own reading, coded from the H-O-C-E items; the expert sheet has no equivalent."),
     draft && h("p.draft", { role: "note" }, `Status: ${rubric.status}`),
-    h("div.table-scroll", {},
+    h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Rubric table (scrolls sideways)" },
       h("table.rubric", {},
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Question"),
           studies.map((st) => h("th", { scope: "col", "data-study": st.id },
@@ -325,6 +325,11 @@ async function main() {
     .forEach((it) => items.set(it.id, { item: it, paper: st.id, study: st })));
 
   document.querySelector(".panel-close").addEventListener("click", closePanel);
+  // Skip link: move focus to the view without touching the hash (the hash holds the view state).
+  document.querySelector(".skip").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById("view").focus();
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
   window.addEventListener("hashchange", route);
   route();

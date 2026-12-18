@@ -63,6 +63,16 @@ code { font-size: .9em; }
 main { padding: 0 clamp(1rem, 5vw, 4rem) 3rem; }
 h2, h3 { font-family: var(--serif); }
 
+.how-to { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; font-size: .9rem; }
+.how-to li { display: block; }
+.how-to .step { margin-right: .35rem; vertical-align: 1px; }
+.how-to .step { font: 700 .8rem/1 var(--sans); color: #fff; background: var(--river); border-radius: 50%; width: 1.3rem; height: 1.3rem; display: inline-grid; place-items: center; flex: none; }
+.how-to .chip { pointer-events: none; }
+.downloads { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+.downloads a { display: inline-block; padding: .3rem .7rem; border: 1.5px solid var(--river); border-radius: 4px; text-decoration: none; font-weight: 600; }
+.downloads a:hover { background: var(--river); color: #fff; }
+.downloads small { font-weight: 400; color: inherit; opacity: .8; }
+
 /* ---- Hypothesis -------------------------------------------------------- */
 .hypothesis { max-width: 60rem; padding: 2.5rem 0 1.5rem; }
 .hypothesis h2 { margin: 0 0 1rem; font-size: 1.6rem; }
@@ -223,7 +233,7 @@ h2, h3 { font-family: var(--serif); }
 .segmented { display: inline-flex; border: 1.5px solid var(--river); border-radius: 6px; overflow: hidden; margin-bottom: 1rem; }
 .segmented button { font: 600 .9rem var(--sans); padding: .45rem .9rem; border: 0; background: var(--card); color: var(--river); cursor: pointer; }
 .segmented button + button { border-left: 1.5px solid var(--river); }
-.segmented button[aria-checked="true"] { background: var(--river); color: #fff; }
+.segmented button[aria-pressed="true"] { background: var(--river); color: #fff; }
 .diffs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .diff { background: var(--card); border: 1px solid var(--rule); border-left: 5px solid var(--k); border-radius: 4px; padding: 1rem 1.2rem; }
 .diff h3 { margin: .4rem 0 .3rem; font-size: 1.2rem; }
@@ -266,7 +276,7 @@ thead th { border-bottom: 2px solid var(--ink); font-family: var(--serif); backg
 .chart .ylab { font-size: 13px; font-weight: 600; fill: var(--ink); }
 .chart .xtitle { font-size: 12px; fill: var(--muted); }
 .dot .hit { fill: transparent; }
-.dot .mark { fill: #8f9a9c; fill-opacity: .55; stroke: var(--card); stroke-width: 1; }
+.dot .mark { fill: #7f8b8d; stroke: var(--card); stroke-width: 1.5; }
 .dot:hover .mark { fill-opacity: 1; fill: var(--ink); }
 .dot.ours .mark { fill: var(--c); fill-opacity: 1; stroke: var(--card); stroke-width: 2; }
 .dot.ours:focus { outline: none; }
@@ -293,7 +303,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .edge { stroke: var(--rule); }
 .edge.on { stroke: var(--river); }
 .node { cursor: pointer; }
-.node circle { fill: var(--card); stroke: #8f9a9c; stroke-width: 2; }
+.node circle { fill: var(--card); stroke: #7f8b8d; stroke-width: 2; }
 .node text { fill: var(--muted); }
 .node.nbr circle { stroke: var(--river); fill: var(--river-soft); }
 .node.nbr text { fill: var(--ink); font-weight: 600; }
@@ -369,8 +379,18 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
     display: block;
     margin-bottom: .4rem;
     font: 600 .8rem/1 var(--sans);
-    color: var(--c);
+    color: var(--ink);
   }
+}
+
+@media (forced-colors: active) {
+  .badge, .chip, .kind-tag, .monogram { border: 1px solid CanvasText; }
+  .item.active, .item.hl { outline: 2px solid Highlight; }
+}
+
+@media print {
+  .views-nav, .panel, .skip, .filters, .segmented, .show-in-table { display: none !important; }
+  body { background: #fff; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

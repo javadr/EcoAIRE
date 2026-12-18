@@ -22,9 +22,9 @@ PAPERS  := data/raw/papers/beggel2016.pdf data/raw/papers/wundrow2012.pdf \
            data/raw/papers/burlakova2014.pdf
 RAW     := $(XLSX) data/raw/hik-network.json $(PAPERS)
 
-.PHONY: all help setup fetch verify hik quotes reproduce serve
+.PHONY: all help setup fetch verify hik quotes export reproduce serve
 
-all: verify hik quotes ## verify sources, rebuild data/hik_im.json, check every quote
+all: verify hik quotes export ## verify sources, rebuild data/hik_im.json, check every quote, export
 
 help: ## list targets
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
@@ -82,10 +82,14 @@ data/hik_im.json: data/raw/hik-excel/Hi-K_Invasional_meltdown.xlsx scripts/hik_e
 quotes: ## check each quote in data/studies.json is on its cited PDF page
 	$(PY) scripts/check_quotes.py
 
+export: ## write data/export/studies.jsonld (ORKG-style) and studies.csv from studies.json
+	$(PY) scripts/export.py
+
 reproduce: verify ## rebuild derived data from scratch and fail if it differs from the committed copy
 	$(PY) scripts/hik_extract.py
 	$(PY) scripts/check_quotes.py
-	git diff --exit-code -- data/hik_im.json && echo "reproduced: data/hik_im.json unchanged"
+	$(PY) scripts/export.py
+	git diff --exit-code -- data/hik_im.json data/export && echo "reproduced: derived data unchanged"
 
 serve: ## run the app locally at http://localhost:8000
 	$(PY) -m http.server 8000
