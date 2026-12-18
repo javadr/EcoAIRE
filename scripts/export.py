@@ -88,6 +88,7 @@ def jsonld(data, hik):
                 "im:setting": s["setting"],
                 "im:verdict": s["E"]["verdict"],
                 "im:verdictSummary": s["E"]["summary"],
+                "im:evidenceStrength": s["E"]["strength"],
                 "im:rubric": s["rubric"],
                 "im:statements": [statement(s["id"], f, g, it) for f, g, it in facet_items(s)],
                 "im:hikAnnotation": {

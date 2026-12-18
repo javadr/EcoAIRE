@@ -16,7 +16,7 @@ const O_GROUPS = {
   response: "What is measured",
   design: "Design",
 };
-const FACET_ICON = { H: "lightbulb", O: "flask-conical", C: "map-pin", E: "clipboard-check", K: "users", R: "list-checks" };
+const FACET_ICON = { A: "clipboard-check", H: "lightbulb", O: "flask-conical", C: "map-pin", E: "list-checks", K: "users", R: "ruler" };
 const VERDICT = { supports: "Supports", neutral: "Neutral", contradicts: "Contradicts" };
 const VERDICT_ICON = { supports: "circle-check", neutral: "circle-minus", contradicts: "circle-x" };
 // Single-word tab labels (HIG tab-bars: "Use single words whenever possible").
@@ -264,32 +264,72 @@ function renderPaper(root, studies, hik, state) {
       h("div", {}, h("h3", { id: `paper-${key}-t` }, title), h("p.facet-q", {}, question))),
     ...body);
 
+  // Section list: every section with its item count, so the substance is visible before scrolling.
+  const nItems = { H: st.H.length, O: Object.values(st.O).flat().length, C: st.C.length, E: st.E.items.length, K: null, R: D.data.rubric.dimensions.length };
+  const sections = [["A", "Assessment", null], ...FACETS.map(([k, n]) => [k, n, nItems[k]]), ["K", "Hi-K experts", null], ["R", "Rubric", nItems.R]];
+  const toc = h("nav.paper-toc", { "aria-label": "Sections" }, h("ul", {}, sections.map(([k, n, count]) =>
+    h("li", {}, h("a", { href: `#paper-${k}`, "data-section": k,
+      onclick: (e) => { e.preventDefault(); document.getElementById(`paper-${k}`).scrollIntoView({ block: "start" }); } },
+      icon(FACET_ICON[k]), h("span.toc-name", {}, n), count != null && h("span.toc-count", { "aria-label": `${count} items` }, String(count)))))));
+
   root.replaceChildren(
-    h("a.back", { href: "#view=compare" }, icon("arrow-left"), "Compare"),
+    h("div.paper-links", {},
+      h("a.back", { href: "#view=compare" }, icon("arrow-left"), "Compare"),
+      h("a.back", { href: pdfHref(st.id, 1), target: "_blank", rel: "noopener" }, "Open the paper (PDF)", icon("chevron-right"))),
     h("header.paper-head", { "data-study": st.id },
       h("p.kicker", {}, `Study ${st.label} · ${st.setting}`),
       h("h2.paper-title", {}, st.title),
       h("p.paper-cite", {}, `${st.authors} (${st.year}). ${st.journal}.`),
       h("p.paper-system", {}, icon("waves"), h("span", {}, st.system)),
       h("p.study-meta", {},
-        reading && h("mark.reading-mark", { "data-reading": reading.id }, reading.label), verdictMark(st.E.verdict),
+        reading && h("mark.reading-mark", { "data-reading": reading.id }, reading.label),
         h("span.license", {}, st.license)),
       h("p.paper-actions", {},
         h("a.button", { href: `data/raw/papers/${st.id}.pdf`, target: "_blank", rel: "noopener" }, icon("file-text"), "PDF"),
         h("a.button.secondary", { href: doiHref(st.doi), target: "_blank", rel: "noopener" }, icon("book-open"), "Article"))),
-    h("nav.paper-toc", { "aria-label": "On this page" }, h("ul", {},
-      [...FACETS.map(([k, n]) => [k, n]), ["K", "Hi-K experts"], ["R", "Rubric"]].map(([k, n]) =>
-        h("li", {}, h("a", { href: `#paper-${k}`, onclick: (e) => { e.preventDefault(); document.getElementById(`paper-${k}`).scrollIntoView({ block: "start" }); } },
-          icon(FACET_ICON[k]), n))))),
-    ...FACETS.map(([k, n, q]) => section(k, n, q, facetBody(st, k))),
-    section("K", "Hi-K experts", "How the expert sheet codes it", hikBlock(st, hik)),
-    section("R", "Rubric", "What this study takes “meltdown” to mean",
-      h("dl.paper-rubric", {}, D.data.rubric.dimensions.map((dim) =>
-        h("div", {}, h("dt", {}, h("span.dim-label", {}, dim.label), h("span.dim-q", {}, dim.question)), h("dd", {}, st.rubric[dim.id] || "–"))))),
+    h("div.paper-body", {},
+      toc,
+      h("div.paper-sections", {},
+        assessment(st, hik),
+        ...FACETS.map(([k, n, q]) => section(k, n, q, k === "E" ? itemList(st.E.items, st.id, st) : facetBody(st, k))),
+        section("K", "Hi-K experts", "How the expert sheet codes it", hikBlock(st, hik)),
+        section("R", "Rubric", "What this study takes “meltdown” to mean",
+          h("dl.paper-rubric", {}, D.data.rubric.dimensions.map((dim) =>
+            h("div", {}, h("dt", {}, h("span.dim-label", {}, dim.label), h("span.dim-q", {}, dim.question)), h("dd", {}, st.rubric[dim.id] || "–"))))),
     h("nav.paper-pager", { "aria-label": "Previous and next study" },
       i > 0 ? h("a", { href: paperHref(studies[i - 1]), rel: "prev" }, icon("chevron-left"), h("span", {}, h("small", {}, "Previous"), studies[i - 1].short)) : h("span"),
-      i < studies.length - 1 ? h("a.next", { href: paperHref(studies[i + 1]), rel: "next" }, h("span", {}, h("small", {}, "Next"), studies[i + 1].short), icon("chevron-right")) : h("span")),
+      i < studies.length - 1 ? h("a.next", { href: paperHref(studies[i + 1]), rel: "next" }, h("span", {}, h("small", {}, "Next"), studies[i + 1].short), icon("chevron-right")) : h("span")))),
   );
+  trackSection(toc, root);
+}
+
+// The verdict first: our verdict and evidence strength, the summary, and the Hi-K experts' code beside it.
+function assessment(st, hik) {
+  const r = hik.get(st.hik_row);
+  const scale = D.data.meta.strength_scale;
+  return h("section.paper-facet.assessment", { id: "paper-A", "aria-labelledby": "paper-A-t", "data-study": st.id },
+    h("header.paper-facet-head", {}, facetBadge("A"),
+      h("div", {}, h("h3", { id: "paper-A-t" }, "Assessment"), h("p.facet-q", {}, "Does it support invasional meltdown, and how firmly?"))),
+    h("p.verdict-line", {}, verdictMark(st.E.verdict),
+      h("span.strength", { "data-strength": st.E.strength }, h("span.visually-hidden", {}, "Evidence strength: "), st.E.strength)),
+    h("p.strength-def", {}, h("b", {}, `${st.E.strength[0].toUpperCase()}${st.E.strength.slice(1)}: `), scale[st.E.strength], " ", h("span.src", {}, "Our appraisal.")),
+    h("p.assessment-text", {}, st.E.summary),
+    h("p.hik-line", {}, icon("users"), h("span", {}, "Hi-K experts: ", h("b", {}, r.verdict), ` · we agree: ${st.hik_agreement.agree}`)));
+}
+
+// Highlight the section being read in the section list.
+let sectionObserver;
+function trackSection(toc, root) {
+  sectionObserver?.disconnect();
+  const links = new Map([...toc.querySelectorAll("a")].map((a) => [`paper-${a.dataset.section}`, a]));
+  links.get("paper-A")?.setAttribute("aria-current", "location"); // until a section reaches the reading band
+  const visible = new Set();
+  sectionObserver = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+    const first = [...links.keys()].find((id) => visible.has(id));
+    if (first) links.forEach((a, id) => (id === first ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  root.querySelectorAll(".paper-facet").forEach((el) => sectionObserver.observe(el));
 }
 
 function renderCompare(root, studies, hik, state) {

@@ -8,6 +8,13 @@
    "E": "Evidence: does it support, contradict, or stay neutral on the hypothesis?"
   },
   "checked_by": "scripts/check_quotes.py",
+  "strength_scale": {
+   "note": "Our appraisal of how strongly each study's evidence bears on the hypothesis (not the authors' or Hi-K's).",
+   "direct": "Tested as stated, with a design that can separate the effect from its alternatives.",
+   "conditional": "The effect appears only under some tested conditions, or a design confound is not ruled out.",
+   "limited": "A direct test, but small samples or a short duration make the estimate imprecise.",
+   "indirect": "Inferred from comparisons or proxies not designed to test the hypothesis."
+  },
   "hik_rows": "data/hik_im.json (row numbers of the Hi-Knowledge Excel sheet)"
  },
  "hypothesis": {
@@ -180,6 +187,7 @@
    ],
    "E": {
     "verdict": "supports",
+    "strength": "conditional",
     "summary": "Conditional support: with shelter available, a larger share of native amphipods is eaten when the invasive amphipod is present; without shelter there is no effect. The substitutive design (half as many native prey in mixed trials) means a true interaction cannot be separated from a prey-density effect. The authors read this as in line with invasional meltdown.",
     "items": [
      {
@@ -362,6 +370,7 @@
    ],
    "E": {
     "verdict": "neutral",
+    "strength": "limited",
     "summary": "Mixed: alligatorweed has a net positive effect on hyacinth (simple facilitation), while hyacinth suppresses alligatorweed (competition). The authors conclude this is not an invasional meltdown.",
     "items": [
      {
@@ -522,6 +531,7 @@
    ],
    "E": {
     "verdict": "contradicts",
+    "strength": "indirect",
     "summary": "The second invader replaced the first and infestation of natives fell, which the authors read as invasional interference, the opposite of meltdown. The evidence is indirect: it compares each species' impact where it dominates (a trait difference, confounded with lake identity) and before/after, alongside a general decline in dreissenid density.",
     "items": [
      {

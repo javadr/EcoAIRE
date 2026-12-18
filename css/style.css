@@ -289,11 +289,41 @@ mark.reading-mark[data-reading="impact"] { text-decoration-style: solid; }
 .license { color: var(--muted); }
 .paper-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
 .paper-actions .button { min-width: 8rem; }
-.paper-toc { position: sticky; top: var(--bar-h, 3.5rem); z-index: 3; background: var(--paper); margin: 1.25rem 0 .5rem; padding: .5rem 0; }
+.paper-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.paper-toc { position: sticky; top: var(--bar-h, 3.5rem); z-index: 3; background: var(--paper); padding: .5rem 0; }
 .paper-toc ul { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
-.paper-toc a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: 0 .8rem; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-size: var(--t15); font-weight: 500; white-space: nowrap; }
+.paper-toc a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: 0 .8rem; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-size: var(--t15); font-weight: 500; white-space: nowrap; }
 .paper-toc a .icon { color: var(--muted); }
 .paper-toc a:hover { color: var(--river); }
+.paper-toc a[aria-current] { background: var(--river); color: var(--on-strong); }
+.paper-toc a[aria-current] .icon, .paper-toc a[aria-current] .toc-count { color: inherit; }
+.toc-count { margin-left: auto; font-size: var(--t13); color: var(--muted); font-variant-numeric: tabular-nums; }
+.paper-body { margin-top: 1rem; }
+.paper-sections > .paper-facet:first-child { margin-top: 0; }
+
+/* Wide: the section list becomes a sticky column on the left (Europe PMC pattern). */
+@media (min-width: 64rem) {
+  .paper-body { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .paper-toc { top: calc(var(--bar-h, 3.5rem) + 1rem); padding: 0; background: none; }
+  .paper-toc ul { flex-direction: column; gap: .15rem; overflow: visible; }
+  .paper-toc a { display: flex; border-radius: 10px; background: none; box-shadow: none; padding: 0 .75rem; }
+  .paper-toc a:hover { background: var(--fill); color: var(--ink); }
+  .paper-toc a[aria-current] { background: var(--card); color: var(--ink); box-shadow: var(--shadow), inset 3px 0 0 var(--river); }
+  .paper-toc a[aria-current] .icon { color: var(--river); }
+  .paper-toc a[aria-current] .toc-count { color: var(--muted); }
+}
+
+/* Assessment: the verdict before the detail (Sciety / eLife assessment pattern). */
+.assessment { box-shadow: inset 4px 0 0 var(--s-fg), var(--shadow); }
+.verdict-line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: var(--t24); font-weight: 600; letter-spacing: -.01em; margin-bottom: .5rem; }
+.verdict-line .verdict-mark { font-weight: 700; }
+.strength { font-size: var(--t15); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: .2rem .65rem; border-radius: 999px; background: var(--fill); color: var(--ink); }
+.strength-def { font-size: var(--t15); color: var(--muted); max-width: 44rem; margin-bottom: 1rem; }
+.strength-def b { color: var(--ink); font-weight: 600; }
+.assessment-text { font-size: var(--t17); line-height: 1.6; max-width: 44rem; }
+.hik-line { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--rule); font-size: var(--t15); color: var(--muted); }
+.hik-line b { color: var(--ink); }
+
 .paper-facet { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: clamp(1.1rem, 3vw, 1.75rem); margin-top: 1rem; scroll-margin-top: calc(var(--bar-h, 3.5rem) + 4rem); }
 .paper-facet-head { display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; }
 .paper-facet-head .facet-badge { margin: 0; }

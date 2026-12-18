@@ -81,6 +81,7 @@
     "im:setting": "Laboratory experiment",
     "im:verdict": "supports",
     "im:verdictSummary": "Conditional support: with shelter available, a larger share of native amphipods is eaten when the invasive amphipod is present; without shelter there is no effect. The substitutive design (half as many native prey in mixed trials) means a true interaction cannot be separated from a prey-density effect. The authors read this as in line with invasional meltdown.",
+    "im:evidenceStrength": "conditional",
     "im:rubric": {
      "facilitated": "Impact on a native species: higher predation on G. pulex",
      "measured_on": "Native prey",
@@ -364,6 +365,7 @@
     "im:setting": "Field removal experiment",
     "im:verdict": "neutral",
     "im:verdictSummary": "Mixed: alligatorweed has a net positive effect on hyacinth (simple facilitation), while hyacinth suppresses alligatorweed (competition). The authors conclude this is not an invasional meltdown.",
+    "im:evidenceStrength": "limited",
     "im:rubric": {
      "facilitated": "Establishment and growth of the other invader",
      "measured_on": "Invaders (natives recorded but not the focus)",
@@ -638,6 +640,7 @@
     "im:setting": "Field survey",
     "im:verdict": "contradicts",
     "im:verdictSummary": "The second invader replaced the first and infestation of natives fell, which the authors read as invasional interference, the opposite of meltdown. The evidence is indirect: it compares each species' impact where it dominates (a trait difference, confounded with lake identity) and before/after, alongside a general decline in dreissenid density.",
+    "im:evidenceStrength": "indirect",
     "im:rubric": {
      "facilitated": "Nothing facilitated: the second invader replaces the first; the combined impact on natives is assessed",
      "measured_on": "Native mussels (infestation)",
