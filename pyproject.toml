@@ -2,7 +2,7 @@
 name = "ecoaire-invasional-meltdown"
 version = "0.1.0"
 description = "Data pipeline behind the EcoAIRE screening app: Hi-K Invasional meltdown across three freshwater studies"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["openpyxl>=3.1,<4"]
 
 [tool.uv]
