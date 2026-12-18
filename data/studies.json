@@ -583,6 +583,43 @@
    }
   }
  ],
+ "glance": {
+  "note": "The comparison table on the Compare view: one short phrase per study and row, condensed by us from the H-O-C-E item named in ref (whose quote and page back it). Rows without ref come from our rubric coding.",
+  "rows": [
+   {"facet": "H", "label": "Meltdown would mean", "cells": {
+    "beggel2016": {"text": "Several invaders together speed up the loss of native biodiversity (synergy).", "ref": "A-H2"},
+    "wundrow2012": {"text": "Mutual, strong facilitation that acts at the community level.", "ref": "B-H3"},
+    "burlakova2014": {"text": "Framed around the opposite idea: invasional interference.", "ref": "C-H2"}}},
+   {"facet": "O", "label": "The second invader is", "cells": {
+    "beggel2016": {"text": "Added in the lab: native prey alone vs mixed with the invasive amphipod.", "ref": "A-O1"},
+    "wundrow2012": {"text": "Removed by hand in field plots (2 × 2 design).", "ref": "B-O1"},
+    "burlakova2014": {"text": "Not manipulated: waterbodies compared, and 1990–1993 data vs today.", "ref": "C-O1"}}},
+   {"facet": "O", "label": "Response measured on", "cells": {
+    "beggel2016": {"text": "Native prey: share eaten by the invasive goby.", "ref": "A-O2"},
+    "wundrow2012": {"text": "The other invader: new patches and patch growth.", "ref": "B-O2"},
+    "burlakova2014": {"text": "Native mussels: infestation by the invasive mussels.", "ref": "C-O2"}}},
+   {"facet": "O", "label": "Design and size", "cells": {
+    "beggel2016": {"text": "Lab aquaria, with and without shelter (pebbles).", "ref": "A-O4"},
+    "wundrow2012": {"text": "16 plots, four per treatment, over eight weeks.", "ref": "B-O6"},
+    "burlakova2014": {"text": "Survey of 198 sites in 2011–2012.", "ref": "C-O4"}}},
+   {"facet": "C", "label": "Setting", "cells": {
+    "beggel2016": {"text": "Upper Danube: the amphipod arrived about a decade before the goby.", "ref": "A-C1"},
+    "wundrow2012": {"text": "Tidal bayou in Texas with strong water-level swings.", "ref": "B-C1"},
+    "burlakova2014": {"text": "Great Lakes: quagga replaced zebra mussel from the early 2000s.", "ref": "C-C1"}}},
+   {"facet": "C", "label": "Condition that matters", "cells": {
+    "beggel2016": {"text": "Shelter: the effect depends on habitat structure.", "ref": "A-C3"},
+    "wundrow2012": {"text": "Plant height: the shorter water lettuce did not respond.", "ref": "B-C6"},
+    "burlakova2014": {"text": "Survivor bias: only mussels in nearshore refuges could be sampled.", "ref": "C-C3"}}},
+   {"facet": "C", "label": "Level and time span", "cells": {
+    "beggel2016": {"text": "Individuals, over hours."},
+    "wundrow2012": {"text": "Plant patches, over weeks."},
+    "burlakova2014": {"text": "Mussel populations, over decades."}}},
+   {"facet": "E", "label": "Key result", "cells": {
+    "beggel2016": {"text": "With shelter, 8.6% → 27.3% of native prey eaten; trial type alone not significant (p = 0.112).", "ref": "A-E2"},
+    "wundrow2012": {"text": "Alligatorweed boosts hyacinth growth (d = +3.76) but hinders its establishment (d = −2.70).", "ref": "B-E1"},
+    "burlakova2014": {"text": "About ten times less mussel mass attached where quagga dominates.", "ref": "C-E2"}}}
+  ]
+ },
  "differences": [
   {
    "id": "D1",

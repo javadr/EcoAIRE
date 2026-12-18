@@ -164,70 +164,23 @@ function markedDefinition(text, readings) {
   return [...parts, rest];
 }
 
-function renderHypothesis(hyp, studies, hik) {
-  // Columns follow the sentence, so each reading sits under its own phrase.
-  const readings = [...hyp.readings].sort((a, b) => hyp.definition.indexOf(a.phrase) - hyp.definition.indexOf(b.phrase));
+// Kept short so the comparison table starts on the first screen (ORKG / Apple compare pattern).
+function renderHypothesis(hyp) {
   document.getElementById("hypothesis").append(
     h("p.eyebrow", {}, hyp.name),
     h("h1.definition", { id: "hyp-title" }, markedDefinition(hyp.definition, hyp.readings)),
     h("p.attribution", {}, "Hi-Knowledge definition (",
       h("a", { href: hyp.definition_source.url }, "source"),
-      "). The idea goes back to Simberloff & Von Holle 1999 (",
+      "); the idea goes back to Simberloff & Von Holle 1999 (",
       h("a", { href: doiHref(hyp.origin.doi) }, "doi"),
-      "). One sentence, two meanings — and three freshwater studies that each test one of them."),
-    h("div.readings", {}, readings.map((r) => {
-      const who = studies.filter((st) => st.reading === r.id);
-      return h("section.reading", { "data-reading": r.id, "aria-labelledby": `reading-${r.id}` },
-        h("h2", { id: `reading-${r.id}` }, h("mark.reading-mark", { "data-reading": r.id }, r.label)),
-        h("p", {}, r.text),
-        h("ul.study-list", {}, who.map((st) => {
-          const row = hik.get(st.hik_row);
-          return h("li", {}, h("a.study-row", { href: paperHref(st), "data-study": st.id },
-            monogram(st),
-            h("span.study-row-text", {},
-              h("span.study-row-name", {}, st.short),
-              h("span.study-row-meta", {}, `${st.setting} · `, verdictMark(st.E.verdict), " · ", h("span.nowrap", {}, `Hi-K: ${row.verdict}`))),
-            icon("chevron-right", "icon chevron")));
-        })));
-    })),
-    h("section.papers", { "aria-labelledby": "papers-title" },
-      h("h2", { id: "papers-title" }, "The three papers"),
-      h("p", {}, "Open a paper for its full review: hypothesis, operationalization, context and evidence, each traced to its page."),
-      h("ul.paper-cards", {}, studies.map((st) => {
-        const reading = hyp.readings.find((r) => r.id === st.reading);
-        return h("li", {}, h("a.paper-card", { href: paperHref(st), "data-study": st.id },
-          h("span.paper-card-top", {}, monogram(st), `Study ${st.label} · ${st.setting}`),
-          h("h3", {}, st.short),
-          h("span.card-sub", {}, st.title),
-          h("span.study-meta", {},
-            reading && h("mark.reading-mark", { "data-reading": reading.id }, reading.label), verdictMark(st.E.verdict)),
-          h("span.open", {}, "Read the review", icon("chevron-right"))));
-      }))),
-    h("details.how-defined", {},
-      h("summary", {}, "How the studies define “meltdown” in their own words"),
-      h("ul.items", {}, hyp.items.map((it) => itemEl(it, it.paper, null)))),
+      "). One sentence, two meanings: ",
+      hyp.readings.map((r, i) => [i ? " and " : "", h("mark.reading-mark", { "data-reading": r.id }, r.label), ` (${r.text.replace(/\.$/, "").toLowerCase()})`]),
+      "."),
   );
 }
 
 // ---- View: Compare (H-O-C-E matrix + Hi-K row) ------------------------------------
 
-// Column header: everything about a study, said once.
-function studyHead(st, readings) {
-  const reading = readings.find((r) => r.id === st.reading);
-  return h("div.study-head", { "data-study": st.id },
-    h("div.study-id", {}, monogram(st),
-      h("div", {}, h("h3", {}, h("a.study-link", { href: paperHref(st) }, st.short, icon("chevron-right"))), h("p.setting", {}, st.setting))),
-    h("p.study-title", {}, st.title),
-    h("p.study-system", {}, st.system),
-    h("p.study-meta", {},
-      reading && h("mark.reading-mark", { "data-reading": reading.id }, reading.label), verdictMark(st.E.verdict)),
-    h("p.study-links", {},
-      h("a", { href: doiHref(st.doi) }, "Article"), " · ",
-      h("a", { href: `data/raw/papers/${st.id}.pdf` }, "PDF"), " · ",
-      h("span", {}, st.license)));
-}
-
-const cell = (st, ...content) => h("div.cell", { "data-study": st.id }, ...content);
 
 const facetBadge = (key) => h("span.facet-badge", { "aria-hidden": "true", title: key }, icon(FACET_ICON[key]));
 
@@ -332,34 +285,48 @@ function trackSection(toc, root) {
   root.querySelectorAll(".paper-facet").forEach((el) => sectionObserver.observe(el));
 }
 
-function renderCompare(root, studies, hik, state) {
-  const focus = studies.some((s) => s.id === state.get("study")) ? state.get("study") : studies[0].id;
-  // Phones show one study at a time through this segmented control; wider screens show all three.
-  const switcher = h("div.study-switch", { role: "group", "aria-label": "Study shown" },
-    studies.map((st) => h("button", {
-      type: "button", "aria-pressed": String(st.id === focus), "data-study": st.id,
-      onclick: () => setState({ study: st.id }),
-    }, monogram(st), h("span", {}, st.short.split(" ")[0]))));
+// One aligned table: H-O-C-E rows x study columns, one short phrase per cell (ORKG comparison
+// pattern). Each phrase cites the item it was condensed from; the full items live on the paper pages.
+function renderCompare(root, studies, hik) {
+  const { readings } = D.data.hypothesis;
+  const scale = D.data.meta.strength_scale;
+  const ref = (id) => items.get(id).item;
+  const td = (st, ...content) => h("td", { "data-study": st.id }, h("span.cell-study", { "aria-hidden": "true" }, monogram(st)), ...content);
+  const phrase = (st, c) => c.ref
+    ? td(st, h("span", { id: `item-${c.ref}`, "data-item": c.ref }, c.text), " ", chip(c.ref, ref(c.ref).loc))
+    : td(st, c.text);
+  const row = (label, cells, note) => h("tr", {}, h("th", { scope: "row" }, h("span.dim-label", {}, label), note && h("span.dim-q", {}, note)), cells);
+  const group = (key) => {
+    const [, name, question] = FACETS.find(([k]) => k === key);
+    return h("tr.facet-row", {}, h("th", { scope: "rowgroup", colspan: String(studies.length + 1) },
+      h("span.facet-row-head", {}, facetBadge(key), h("span", {}, `${key} · ${name}`), h("span.dim-q", {}, question))));
+  };
+  const rows = (key) => D.data.glance.rows.filter((r) => r.facet === key)
+    .map((r) => row(r.label, studies.map((st) => phrase(st, r.cells[st.id])), !r.cells[studies[0].id].ref && "Our coding"));
 
-  const grid = h("div.grid", { "data-focus": focus },
-    h("div.corner", { "aria-hidden": "true" }),
-    studies.map((st) => h("div.colhead", { "data-study": st.id }, studyHead(st, D.data.hypothesis.readings))));
-
-  for (const [key, name, question] of FACETS) {
-    grid.append(h("div.rowhead", { id: `facet-${key}` },
-      facetBadge(key), h("h3.facet-name", {}, name), h("span.facet-q", {}, question)));
-    for (const st of studies) grid.append(cell(st, facetBody(st, key)));
-  }
-
-  grid.append(h("div.rowhead.hik-head", {},
-    facetBadge("K"), h("h3.facet-name", {}, "Hi-K experts"), h("span.facet-q", {}, "How the expert sheet codes it")));
-  for (const st of studies) grid.append(cell(st, hikBlock(st, hik)));
+  const table = h("table.glance", {},
+    h("caption.visually-hidden", {}, "The three studies compared by hypothesis, operationalization, context and evidence"),
+    h("thead", {}, h("tr", {}, h("td"), studies.map((st) => h("th", { scope: "col", "data-study": st.id },
+      h("a.glance-study", { href: paperHref(st) }, monogram(st),
+        h("span", {}, h("b", {}, st.short), h("small", {}, st.setting)), icon("chevron-right", "icon chevron")))))),
+    h("tbody", {},
+      group("H"),
+      row("Reading tested", studies.map((st) => {
+        const r = readings.find((x) => x.id === st.reading);
+        return td(st, h("mark.reading-mark", { "data-reading": r.id }, r.label));
+      })),
+      rows("H"), group("O"), rows("O"), group("C"), rows("C"), group("E"),
+      row("Verdict", studies.map((st) => td(st, verdictMark(st.E.verdict), " ", h("span.strength-tag", { title: scale[st.E.strength] }, st.E.strength))), "Strength: our appraisal"),
+      rows("E"),
+      row("Hi-K experts", studies.map((st) => td(st, h("b", {}, hik.get(st.hik_row).verdict), h("span.dim-q", {}, `We agree: ${st.hik_agreement.agree}`))), "Expert sheet verdict")),
+    h("tfoot", {}, h("tr", {}, h("td"), studies.map((st) => td(st,
+      h("a.glance-open", { href: paperHref(st) }, `Full review of ${st.short}`, icon("chevron-right")))))));
 
   root.replaceChildren(
     h("div.view-head", {},
-      h("h2.section-title", {}, "Compare"),
-      h("p.intro", {}, "What each study claims, how it tests it, under which conditions, and what it found. Tap a page number to read the quote.")),
-    switcher, grid);
+      h("h2.section-title", {}, "The three studies side by side"),
+      h("p.intro", {}, "Read across a row to compare. Each phrase is ours, condensed from a passage; tap its page number for the quote. Open a study for every extracted item.")),
+    h("div.glance-wrap", {}, table));
 }
 
 // ---- View: Differences (measurement vs meaning) ------------------------------------
@@ -405,10 +372,7 @@ function diffCard(d, data) {
         h("ul.items", {}, ids.map((id) => {
           const { item } = items.get(id);
           return h("li.item", {}, h("span.item-text", {}, item.text), " ", chip(id, item.loc));
-        }))))),
-    h("button.linklike.show-in-table", { type: "button",
-      onclick: () => setState({ view: "compare", hl: d.refs.join(","), item: "", study: items.get(d.refs[0])?.paper || "" }, { push: true }) },
-      `Show these ${d.refs.length} items in Compare`));
+        }))))));
 }
 
 // ---- View: Rubric -----------------------------------------------------------
@@ -461,7 +425,7 @@ function route() {
   const st = readState();
   const view = st.get("view");
   // Re-render the view only when its own state changed (not when just the panel opens).
-  const key = [...st].filter(([k]) => k !== "item" && k !== "hl").map((p) => p.join("=")).join("&");
+  const key = [...st].filter(([k]) => k !== "item").map((p) => p.join("=")).join("&");
   const root = document.getElementById("view");
   if (key !== renderedKey) {
     if (view !== renderedView) renderNav(view);
@@ -486,22 +450,10 @@ function route() {
     renderedKey = key;
   }
 
-  // Highlights requested by "Show these items in Compare".
-  const hl = new Set((st.get("hl") || "").split(",").filter(Boolean));
-  document.querySelectorAll(".item.hl").forEach((el) => el.classList.remove("hl"));
-  hl.forEach((id) => document.getElementById(`item-${id}`)?.classList.add("hl"));
-  if (hl.size && view === "compare") document.getElementById(`item-${[...hl][0]}`)?.scrollIntoView({ block: "center" });
-
   // Panel follows ?item=
   const item = st.get("item");
   document.querySelectorAll(".item.active").forEach((el) => el.classList.remove("active"));
   if (item) {
-    // A deep link to an item of another study switches the phone view to that study.
-    const paper = items.get(item)?.paper;
-    if (view === "compare" && paper && st.get("study") !== paper && document.querySelector(".grid")?.dataset.focus !== paper) {
-      document.querySelector(".grid")?.setAttribute("data-focus", paper);
-      document.querySelectorAll(".study-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.study === paper)));
-    }
     const el = document.getElementById(`item-${item}`);
     el?.classList.add("active");
     if (el && !el.getBoundingClientRect().height) el.closest("details")?.setAttribute("open", "");
@@ -522,7 +474,7 @@ async function main() {
   const hik = new Map(hikData.rows.map((r) => [r.row, r]));
   D = { data, studies: data.studies, hik, hikRows: hikData.rows, net, figs };
 
-  renderHypothesis(data.hypothesis, data.studies, hik);
+  renderHypothesis(data.hypothesis);
   // Register every study item once so deep links and the Differences view work from any view.
   data.studies.forEach((st) => [...st.H, ...Object.values(st.O).flat(), ...st.C, ...st.E.items]
     .forEach((it) => items.set(it.id, { item: it, paper: st.id, study: st })));
