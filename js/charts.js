@@ -1,0 +1,226 @@
+// The two SVG views: the Hi-K context chart (all sheet rows) and the Hi-K network.
+import { h, s } from "./dom.js";
+
+const VERDICTS = ["Supported", "Undecided", "Questioned"];
+const INTERACTIONS = ["A - B", "A = B", "Multi species interaction"];
+const INTERACTION_LABEL = { "A - B": "A − B (one way)", "A = B": "A = B (two way)", "Multi species interaction": "Multi-species" };
+
+// Deterministic jitter in [-1, 1] from the sheet row number, so dots never move between renders.
+const jitter = (n) => {
+  const v = Math.sin(n * 12.9898) * 43758.5453;
+  return (v - Math.floor(v)) * 2 - 1;
+};
+
+// ---- Hi-K context: every row of the expert sheet by evidence weight x verdict ----
+
+export function renderContext(root, rows, studies, state, onState) {
+  const ours = new Map(studies.map((st) => [st.hik_row, st]));
+  const fw = state.get("fw") === "1";
+  const inter = state.get("int") || "";
+  const shown = rows.filter((r) => (!fw || r.freshwater_only) && (!inter || r.interaction === inter));
+
+  const filters = h("div.filters", { role: "group", "aria-label": "Filter sheet rows" },
+    h("label.check", {},
+      h("input", { type: "checkbox", checked: fw, onchange: (e) => onState({ fw: e.target.checked ? "1" : "" }) }),
+      " Freshwater-only rows"),
+    h("label", {}, "Interaction ",
+      h("select", { onchange: (e) => onState({ int: e.target.value }) },
+        h("option", { value: "" }, "All types"),
+        INTERACTIONS.map((i) => h("option", { value: i, selected: i === inter }, INTERACTION_LABEL[i])))),
+    h("span.count", {}, `${shown.length} of ${rows.length} rows`));
+
+  const chartBox = h("div.chart");
+  const tip = h("div.tip", { role: "status", hidden: true });
+  const summary = h("p.chart-summary");
+  root.replaceChildren(
+    h("h2.section-title", {}, "Where do the three papers sit in the expert sheet?"),
+    h("p.intro", {},
+      "Every annotated row of the Hi-Knowledge invasional meltdown sheet, placed by the experts' verdict and their evidence weight ",
+      h("span.formula", {}, "(method × √species × interaction × level)"),
+      ". Grey dots are other studies; A, B and C are ours."),
+    filters, summary, chartBox, tip, tableView(shown, ours));
+
+  // Draw at the box's real width, and again whenever that width changes (layout, rotation, resize).
+  let drawnW = 0;
+  new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w && w !== drawnW) { drawnW = w; drawContext(chartBox, tip, shown, ours); }
+  }).observe(chartBox);
+  summary.replaceChildren(...placeSentence(shown, studies));
+}
+
+function placeSentence(shown, studies) {
+  const ws = shown.map((r) => r.weight).sort((a, b) => a - b);
+  const out = [];
+  for (const st of studies) {
+    const r = shown.find((x) => x.row === st.hik_row);
+    if (!r) continue;
+    const below = ws.filter((w) => w < r.weight).length;
+    const pct = Math.round((100 * below) / ws.length);
+    out.push(h("span.place", { "data-study": st.id },
+      h("b", {}, st.label), ` weight ${r.weight.toFixed(1)}, heavier than ${pct}% of the rows shown`));
+  }
+  return out.length ? out : [h("span", {}, "None of the three papers matches this filter.")];
+}
+
+function drawContext(box, tip, shown, ours) {
+  const W = Math.max(300, box.clientWidth);
+  const narrow = W < 560;
+  const M = { l: narrow ? 84 : 104, r: 46, t: 12, b: 44 };
+  const band = narrow ? 70 : 84;
+  const H = M.t + band * VERDICTS.length + M.b;
+  const x0 = Math.log10(2), x1 = Math.log10(1500);
+  const X = (w) => M.l + ((Math.log10(w) - x0) / (x1 - x0)) * (W - M.l - M.r);
+  const Y = (v) => M.t + band * VERDICTS.indexOf(v) + band / 2;
+
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+    "aria-label": `Dot plot of ${shown.length} sheet rows by verdict and evidence weight; the table below lists them.` });
+
+  for (const [i, v] of VERDICTS.entries()) {
+    const n = shown.filter((r) => r.verdict === v).length;
+    if (i) svg.append(s("line", { x1: M.l, x2: W - M.r, y1: M.t + band * i, y2: M.t + band * i, class: "band" }));
+    svg.append(s("text", { x: M.l - 12, y: Y(v) - 4, "text-anchor": "end", class: "ylab" }, v),
+      s("text", { x: M.l - 12, y: Y(v) + 12, "text-anchor": "end", class: "ysub" }, `n = ${n}`));
+  }
+  for (const t of [3, 10, 30, 100, 300, 1000]) {
+    svg.append(s("line", { x1: X(t), x2: X(t), y1: M.t, y2: H - M.b, class: "grid" }),
+      s("text", { x: X(t), y: H - M.b + 18, "text-anchor": "middle", class: "xlab" }, String(t)));
+  }
+  svg.append(s("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", class: "xtitle" },
+    "Hi-K evidence weight (log scale)"));
+
+  const show = (r, cx, cy) => {
+    const st = ours.get(r.row);
+    tip.replaceChildren(
+      h("b", {}, st ? `${st.label} · ` : "", `${r.authors} ${r.year}`),
+      h("span", {}, r.title),
+      h("span.tip-meta", {}, `${r.verdict} · weight ${r.weight.toFixed(1)} · ${r.habitat} · ${r.interaction} · ${r.outcome}`));
+    tip.hidden = false;
+    const bw = box.offsetLeft, left = Math.min(Math.max(cx + bw - 140, 0), box.parentElement.clientWidth - 290);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${box.offsetTop + cy + 16}px`;
+  };
+  const hide = () => { tip.hidden = true; };
+
+  // Other rows first, our three on top.
+  const sorted = [...shown].sort((a, b) => ours.has(a.row) - ours.has(b.row));
+  for (const r of sorted) {
+    const st = ours.get(r.row);
+    const cx = X(r.weight), cy = Y(r.verdict) + (st ? 0 : jitter(r.row) * band * 0.3);
+    const g = s("g", { class: st ? "dot ours" : "dot", "data-study": st?.id,
+      onmouseenter: () => show(r, cx, cy), onmouseleave: hide });
+    g.append(s("circle", { cx, cy, r: 10, class: "hit" }),
+      s("circle", { cx, cy, r: st ? 7 : 4, class: "mark" }));
+    if (st) {
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("aria-label", `${st.label}, ${st.short}: ${r.verdict}, weight ${r.weight.toFixed(1)}`);
+      g.addEventListener("focus", () => show(r, cx, cy));
+      g.addEventListener("blur", hide);
+      g.append(s("text", { x: cx, y: cy - 12, "text-anchor": "middle", class: "dot-label" }, st.label));
+    }
+    svg.append(g);
+  }
+  box.replaceChildren(svg);
+}
+
+function tableView(shown, ours) {
+  const rows = [...shown].sort((a, b) => b.weight - a.weight);
+  return h("details.table-view", {},
+    h("summary", {}, `Table view (${rows.length} rows, heaviest first)`),
+    h("div.table-scroll", {},
+      h("table", {},
+        h("thead", {}, h("tr", {}, ["Row", "Study", "Verdict", "Weight", "Habitat", "Interaction", "Level", "Outcome"]
+          .map((c) => h("th", { scope: "col" }, c)))),
+        h("tbody", {}, rows.map((r) => {
+          const st = ours.get(r.row);
+          return h("tr", { class: st ? "ours" : null, "data-study": st?.id },
+            h("td", {}, String(r.row)),
+            h("td", {}, st ? h("b", {}, `${st.label} · `) : "", `${r.authors} ${r.year}`),
+            h("td", {}, r.verdict), h("td.num", {}, r.weight.toFixed(1)),
+            h("td", {}, r.habitat), h("td", {}, r.interaction), h("td", {}, r.level), h("td", {}, r.outcome));
+        })))));
+}
+
+// ---- Hi-K network: all 12 hypotheses, invasional meltdown and its neighbours in focus ----
+
+export function renderNetwork(root, net, focusId, state, onState) {
+  const defs = new Map(net.descr1.map((d) => [d.id, d.descr1]));
+  const links = net.links;
+  const nbr = new Set(links.flatMap((l) => (l.source === focusId ? [l.target] : l.target === focusId ? [l.source] : [])));
+  const selected = state.get("node") || focusId;
+
+  // Circle layout, focus hypothesis at the top; the file's own x/y overlap (PP / TEN).
+  const nodes = [focusId, ...net.nodes.map((n) => n.id).filter((id) => id !== focusId)];
+  const W = 820, H = 600, cx = W / 2, cy = H / 2 + 4, R = 230;
+  const pos = new Map(nodes.map((id, i) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / nodes.length;
+    return [id, [cx + R * Math.cos(a), cy + R * Math.sin(a)]];
+  }));
+  const name = (id) => net.nodes.find((n) => n.id === id).name.replace(/ hypothesis$/, "");
+
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "network", role: "img",
+    "aria-label": `Hi-Knowledge hypothesis network; ${name(focusId)} is linked to ${[...nbr].map(name).join(", ")}. The list beside it gives the same links.` });
+  for (const l of links) {
+    const [a, b] = [pos.get(l.source), pos.get(l.target)];
+    const on = l.source === focusId || l.target === focusId;
+    svg.append(s("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1],
+      class: on ? "edge on" : "edge", "stroke-width": l.value === 3 ? 4 : 1.5 }));
+  }
+  for (const id of nodes) {
+    const [x, y] = pos.get(id);
+    const role = id === focusId ? "focus" : nbr.has(id) ? "nbr" : "far";
+    const right = x >= cx;
+    const g = s("g", { class: `node ${role}${id === selected ? " sel" : ""}`, tabindex: "0", role: "button",
+      "aria-label": `${name(id)}: show definition`, "aria-pressed": String(id === selected),
+      onclick: () => onState({ node: id }),
+      onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onState({ node: id }); } } },
+      s("circle", { cx: x, cy: y, r: role === "focus" ? 14 : 9 }),
+      label(name(id), x, y, cx, cy, right));
+    svg.append(g);
+  }
+
+  const nbrLinks = links.filter((l) => l.source === focusId || l.target === focusId)
+    .map((l) => ({ id: l.source === focusId ? l.target : l.source, value: l.value }))
+    .sort((a, b) => b.value - a.value);
+  const selNode = net.nodes.find((n) => n.id === selected);
+
+  root.replaceChildren(
+    h("h2.section-title", {}, "Where the hypothesis sits in the Hi-Knowledge network"),
+    h("p.intro", {}, "The twelve hypotheses of the Hi-Knowledge invasion biology network and the links the network draws between them. ",
+      "Invasional meltdown and its four direct neighbours are in focus; thick lines are links of strength 3, thin ones strength 1 (as given in the network file). ",
+      "Click a hypothesis to read its definition."),
+    h("div.network-wrap", {},
+      h("div.network-box", {}, svg),
+      h("div.network-side", {},
+        h("h3", {}, "Direct neighbours"),
+        h("ul.nbrs", {}, nbrLinks.map((n) => h("li", {},
+          h("button.linklike", { type: "button", onclick: () => onState({ node: n.id }) }, name(n.id)),
+          h("span.strength", {}, ` link strength ${n.value}`)))),
+        h("div.definition-box", { "aria-live": "polite" },
+          h("p.kicker", {}, selected === focusId ? "Focus hypothesis" : nbr.has(selected) ? "Neighbour" : "Not directly linked"),
+          h("h3", {}, selNode.name),
+          h("p", {}, defs.get(selected) || "No definition in the network file."),
+          h("p.src", {}, "Source: ", h("a", { href: "data/raw/hik-network.json" }, "hik-network.json"),
+            selNode.excel_filename && [" · expert sheet ", hasSheet(selNode.excel_filename)
+              ? h("a", { href: `data/raw/hik-excel/${selNode.excel_filename}` }, selNode.excel_filename)
+              : `${selNode.excel_filename} (not published by Hi-K)`]))),
+    ));
+}
+
+// Node label, wrapped to lines of <= 18 characters so long names stay inside the drawing.
+function label(text, x, y, cx, cy, right) {
+  const lines = [];
+  for (const w of text.split(" ")) {
+    const last = lines[lines.length - 1];
+    if (last && (last + " " + w).length <= 18) lines[lines.length - 1] += " " + w;
+    else lines.push(w);
+  }
+  const top = Math.abs(x - cx) < 20;
+  const tx = top ? x : x + (right ? 16 : -16);
+  const ty = top ? (y < cy ? y - 22 - 15 * (lines.length - 1) : y + 30) : y + 4 - 7.5 * (lines.length - 1);
+  return s("text", { x: tx, y: ty, "text-anchor": top ? "middle" : right ? "start" : "end" },
+    lines.map((l, i) => s("tspan", { x: tx, dy: i ? 15 : 0 }, l)));
+}
+
+const MISSING_SHEETS = new Set(["Hi-K_Evolution.xlsx", "Hi-K_Shifting_defense.xlsx"]);
+const hasSheet = (f) => !MISSING_SHEETS.has(f);
