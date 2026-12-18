@@ -16,12 +16,13 @@ const O_GROUPS = {
   design: "Design",
 };
 const VERDICT = { supports: "Supports", neutral: "Neutral", contradicts: "Contradicts" };
+// Single-word tab labels (HIG tab-bars: "Use single words whenever possible"); the sub-line shows on wide screens.
 const VIEWS = [
-  ["compare", "Side by side", "H-O-C-E for each study"],
-  ["differences", "What differs", "Measurement vs meaning"],
-  ["rubric", "Meaning rubric", "Seven questions, three answers"],
-  ["context", "Expert sheet", "All 208 Hi-K rows"],
-  ["network", "Network", "Neighbouring hypotheses"],
+  ["compare", "Compare", "H-O-C-E side by side"],
+  ["differences", "Differences", "Measurement vs meaning"],
+  ["rubric", "Rubric", "Seven questions"],
+  ["context", "Experts", "All 208 Hi-K rows"],
+  ["network", "Network", "Neighbouring ideas"],
 ];
 
 const items = new Map(); // item id -> {item, paper, study}
@@ -101,34 +102,53 @@ function closePanel() {
 
 // ---- Static parts: hypothesis and study cards ---------------------------------
 
-function renderHypothesis(hyp) {
+// The definition with each reading's phrase marked in place (the page's signature element).
+function markedDefinition(text, readings) {
+  const parts = [];
+  let rest = text;
+  for (const r of [...readings].sort((a, b) => text.indexOf(a.phrase) - text.indexOf(b.phrase))) {
+    const i = rest.indexOf(r.phrase);
+    if (i < 0) continue;
+    parts.push(rest.slice(0, i), h("mark.reading-mark", { "data-reading": r.id, title: r.label }, r.phrase));
+    rest = rest.slice(i + r.phrase.length);
+  }
+  return [...parts, rest];
+}
+
+function renderHypothesis(hyp, studies) {
+  const readers = (id) => studies.filter((st) => st.reading === id).map((st) => `${st.label} (${st.short})`);
   document.getElementById("hypothesis").append(
     h("p.kicker", {}, "The hypothesis"),
     h("h2", { id: "hyp-title" }, hyp.name),
     h("blockquote.definition", {},
-      h("p", {}, `“${hyp.definition}”`),
+      h("p", {}, "“", markedDefinition(hyp.definition, hyp.readings), "”"),
       h("footer", {}, "Definition from ",
         h("a", { href: hyp.definition_source.url }, hyp.definition_source.label),
         ". Coined by ",
         h("a", { href: doiHref(hyp.origin.doi) }, hyp.origin.citation))),
-    h("p.readings-intro", {}, "The definition already carries two readings. The studies below each pick one:"),
+    h("p.readings-intro", {}, "The definition already carries two readings, marked in its own words above. Each study picks one:"),
     h("div.readings", {}, hyp.readings.map((r) =>
-      h("div.reading", { "data-reading": r.id }, h("h3", {}, r.label), h("p", {}, r.text)))),
+      h("div.reading", { "data-reading": r.id },
+        h("h3", {}, h("mark.reading-mark", { "data-reading": r.id }, r.label)),
+        h("p", {}, r.text),
+        h("p.who", {}, readers(r.id).length ? `Tested by ${readers(r.id).join(" and ")}` : "No study here tests this reading")))),
     h("details.how-defined", {},
       h("summary", {}, "How two of the studies define “meltdown” in their own words"),
       h("ul.items", {}, hyp.items.map((it) => itemEl(it, it.paper, null)))),
   );
 }
 
-function renderStudies(studies, hik) {
+function renderStudies(studies, hik, readings) {
   document.getElementById("studies").append(...studies.map((st) => {
     const row = hik.get(st.hik_row);
+    const reading = readings.find((r) => r.id === st.reading);
     return h("article.study", { "data-study": st.id },
       h("div.study-head", {},
         h("span.monogram", { "aria-hidden": "true" }, st.label),
         h("div", {}, h("h2", {}, st.short), h("p.setting", {}, st.setting))),
       h("p.title", {}, st.title),
       h("p.system", {}, st.system),
+      reading && h("p.reads", {}, "Tests ", h("mark.reading-mark", { "data-reading": reading.id }, reading.label)),
       h("p.badges", {},
         h("span.badge", { "data-verdict": st.E.verdict }, `Our reading: ${VERDICT[st.E.verdict]}`),
         h("span.badge.hik", {}, `Hi-K experts: ${row.verdict}`)),
@@ -318,8 +338,8 @@ async function main() {
   const hik = new Map(hikData.rows.map((r) => [r.row, r]));
   D = { data, studies: data.studies, hik, hikRows: hikData.rows, net };
 
-  renderStudies(data.studies, hik);
-  renderHypothesis(data.hypothesis);
+  renderStudies(data.studies, hik, data.hypothesis.readings);
+  renderHypothesis(data.hypothesis, data.studies);
   // Register every study item once so deep links and the differences view work from any view.
   data.studies.forEach((st) => [...st.H, ...Object.values(st.O).flat(), ...st.C, ...st.E.items]
     .forEach((it) => items.set(it.id, { item: it, paper: st.id, study: st })));
@@ -332,6 +352,9 @@ async function main() {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
   window.addEventListener("hashchange", route);
+  // Sticky table headers sit just under the sticky tab bar, whatever height it wraps to.
+  const nav = document.getElementById("views-nav");
+  new ResizeObserver(() => document.documentElement.style.setProperty("--nav-h", `${nav.offsetHeight}px`)).observe(nav);
   route();
 }
 

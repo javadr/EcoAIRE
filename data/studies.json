@@ -27,11 +27,13 @@
    {
     "id": "survival",
     "label": "Facilitated establishment",
+    "phrase": "likelihood of survival",
     "text": "One invader raises the chance that another invader establishes, survives or grows."
    },
    {
     "id": "impact",
     "label": "Amplified impact",
+    "phrase": "ecological impact",
     "text": "Several invaders together harm the native community more than each would alone (superadditive impact)."
    }
   ],
@@ -77,6 +79,7 @@
    "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6",
    "license": "CC BY 4.0",
    "hik_row": 207,
+   "reading": "impact",
    "system": "Upper Danube, Germany: invasive amphipod Dikerogammarus villosus and invasive round goby Neogobius melanostomus; native amphipod Gammarus pulex",
    "setting": "Laboratory experiment",
    "H": [
@@ -246,6 +249,7 @@
    "url": "https://doi.org/10.1371/journal.pone.0048444",
    "license": "CC BY",
    "hik_row": 119,
+   "reading": "survival",
    "system": "Armand Bayou, Texas, USA: rooted alligatorweed (Alternanthera philoxeroides) and floating water hyacinth (Eichhornia crassipes) with water lettuce (Pistia stratiotes)",
    "setting": "Field removal experiment",
    "H": [
@@ -403,6 +407,7 @@
    "url": "https://doi.org/10.1371/journal.pone.0114926",
    "license": "CC0",
    "hik_row": 156,
+   "reading": "impact",
    "system": "Lower Great Lakes region, USA/Canada: zebra mussel (Dreissena polymorpha) replaced by quagga mussel (D. rostriformis bugensis); native unionid mussels as hosts",
    "setting": "Field survey",
    "H": [
