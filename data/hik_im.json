@@ -1,0 +1,5897 @@
+{
+ "source": "Hi-Knowledge, Invasional meltdown hypothesis, sheet 'Relevant papers'",
+ "source_file": "data/raw/hik-excel/Hi-K_Invasional_meltdown.xlsx",
+ "source_url": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Invasional_meltdown.xlsx",
+ "weight_formula": "Method Weight * sqrt(Number of species) * Type of Inter. Weight * Ecol. Level Weight",
+ "rows": [
+  {
+   "row": 4,
+   "authors": "Barthell, J.F., J.M. Randall, R.W. Thorp & A.M. Wenner",
+   "year": 2001,
+   "title": "Promotion of seed set in yellow star-thistle by honey bees: evidence of an invasive mutualism",
+   "journal": "Ecological Applicatios 11, 1870-1883",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "non native species as important polinator of invasive plant",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Centaurea solstitialis, Apis mellifera",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 33.941
+  },
+  {
+   "row": 5,
+   "authors": "Lohrer & Whitlatch",
+   "year": 2002,
+   "title": "Interactions among aliens: apparent replacement of one exotic species by another",
+   "journal": "Ecology 83, 719-732",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "one non native replacing another and affecting its survival",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Carcinus maenas, Hemigrapsus sanguineus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Enclosure & Field",
+   "weight": 67.882
+  },
+  {
+   "row": 6,
+   "authors": "Olesen et al",
+   "year": 2002,
+   "title": "Invasion of pollination networks on oceanic islands: importance of invader complexes and endemic super generalists",
+   "journal": "Diversisty & Distributions 8, 181-192",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "non native species interacted less than expected by chance",
+   "level": "Individual",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 16,
+   "species": "Morinda citrifolia, Leucaena leucocephala, Passiﬂora suberosa, Stachytapheta jamaicensis, Turnera angustifolia",
+   "continents": [
+    "Europe",
+    "Africa"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 64.0
+  },
+  {
+   "row": 7,
+   "authors": "Helms, K.R. & S.B. Vinson",
+   "year": 2002,
+   "title": "Widespread association of the invasive ant Solenopsis invicta with an invasive mealybug",
+   "journal": "Ecology 83, 2425-2438",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "non native as the most important food source",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Solenopsis invicta, Antonina graminis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 8.485
+  },
+  {
+   "row": 8,
+   "authors": "Levin, P.S., J.A. Coyer, P. Petrik & T.P. Good",
+   "year": 2002,
+   "title": "Community-wide effects on nonindigenous species on temperate rocky reefs",
+   "journal": "Ecology 83, 3182-3193",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native affects a native survival and benefits another non native",
+   "level": "Individual/Population/Community",
+   "outcome": "Impact on individual/ Composition/ Abundance, and or Density",
+   "taxa": [
+    "Algae",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Codium fragile, Membranipora membranacea",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 67.882
+  },
+  {
+   "row": 9,
+   "authors": "Naoko et al",
+   "year": 2003,
+   "title": "Seed and seedling demography of invasive and native trees of subtropical Pacific islands",
+   "journal": "Journal of Vegetation Science 14, 15-24",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "lower predation by other non native than native competitor",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Bischofia javanica, Rattus rattus",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 11.314
+  },
+  {
+   "row": 10,
+   "authors": "Adams, M.J., C.A. Pearl & R.B. Bury",
+   "year": 2003,
+   "title": "Indirect facilitation of an anuran invasion by non-native fishes",
+   "journal": "Ecology Letters 6, 343-351",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native affect a native predator, releasing another non native used as prey by the native",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Fishes",
+    "Amphibians",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Lepomis macrochirus, Rana catesbeiana",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Enclosure/Field",
+   "weight": 22.627
+  },
+  {
+   "row": 11,
+   "authors": "Devin, S., C. Piscart, J.N. Beisel & J.C. Moreteau",
+   "year": 2003,
+   "title": "Ecological traits of the amphipod invader Dikerogammarus villosus on a mesohabitat scale",
+   "journal": "Archiv fur Hydrobiologie 158, 43-56",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "abundance of two non native species higlhy correlated",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Dikerogammarus villosus. Dreissena polymorpha, Corophium curvispinum",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 6.928
+  },
+  {
+   "row": 12,
+   "authors": "O'Dowd, D.J., P.T. Green & P.S. Lake",
+   "year": 2003,
+   "title": "Invasional 'meltdown' on an oceanic island",
+   "journal": "Ecology Letters 6, 812-817",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "one non native affects (facilitation and mutualisms) another density and result in increased impact",
+   "level": "Population/Community/Ecosystem",
+   "outcome": "Abundance and or Density/Richness/Impact on population community and ecosystem",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Anoplolepis gracilipes, scale insects (species not specified), Coccus celatus",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 886.81
+  },
+  {
+   "row": 13,
+   "authors": "Helms & Vinson",
+   "year": 2003,
+   "title": "Apparent facilitation of an invasive mealybug by na invasive ant",
+   "journal": "Insectes Sociaux 50, 403-404",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "on non native provides resource and the other provides protection",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Solenopsis invicta, Antonina graminis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 16.971
+  },
+  {
+   "row": 14,
+   "authors": "Harvey et al",
+   "year": 2004,
+   "title": "Na emergent multiple predator effect may enhance biotic resistance in a stream fish assemblage",
+   "journal": "Ecology 85, 127-133",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one non native ngatively affects survival of another",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Rhinichthys osculus, Ptychocheilus grandis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 2.828
+  },
+  {
+   "row": 15,
+   "authors": "Ross et al",
+   "year": 2004,
+   "title": "Interaction and impacts of two introduced species on a soft-sediment marine assemblage in SE Tasmania",
+   "journal": "Marine Biology 144, 747-756",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "two non natives have a larger impact on native preys than when alone",
+   "level": "Population",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Crustaceans",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Asterias amurensis, Carcinus maenas",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 33.941
+  },
+  {
+   "row": 16,
+   "authors": "Rand & Louda",
+   "year": 2004,
+   "title": "Exotic weed invasion increases the susceptibility of native plants to attack by a biocontrol herbivore",
+   "journal": "Ecology 85, 1548-1554",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "increased impact on native species due to presence of other non native",
+   "level": "Population",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Rhinocyllus conicus, Carduus nutans",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 17,
+   "authors": "Lockwood & Gilroy",
+   "year": 2004,
+   "title": "The portability of foodweb dynamics: reassembling na Australian eucalypt-psyllid-bird association within California",
+   "journal": "Global Ecology and Biogeography 13, 445-450",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "effect of interaction between 2 non natives on a bird commuity",
+   "level": "Population/Community",
+   "outcome": "Impact on population and community",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Eucalyptus camaldulensis, Glycaspis brimblecombei",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 50.912
+  },
+  {
+   "row": 18,
+   "authors": "Ricciardi & Whoriskey",
+   "year": 2004,
+   "title": "Exotic species replacement: shifting dominance of dreissenid mussels in the Soulanges Canal, upper St. Lawrence River, Canada",
+   "journal": "Journal of the North American Benthological Society 23, 507-514",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "Species replacement trough competition",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dreissena polymorpha, Dreissena bugensis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 16.971
+  },
+  {
+   "row": 19,
+   "authors": "Mandon-Dalger et al",
+   "year": 2004,
+   "title": "Relationship betwen alien plants and na alien bird species on Reunion island",
+   "journal": "Journal of Tropical Ecology 20, 635-642",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "food resource, germination",
+   "level": "Individual/Population",
+   "outcome": "Resource/ Survival, Growth and or Reproduction/ Abundance and or Density/ Dispersal of individuals",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 5,
+   "species": "Clidemia hirta, Rubus alceifolius, Lantana camara, Schinus terebinthifolius, Pycnonotusjocosus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 71.554
+  },
+  {
+   "row": 20,
+   "authors": "Floerl,O., T.K. Pool & G.J. Inglis",
+   "year": 2004,
+   "title": "Positive interactions between nonindigenous species facilitate transport by human vectors",
+   "journal": "Ecological Applicatios, 14, 1724-1736",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "one non native serving as a habitat during transport",
+   "level": "Individual",
+   "outcome": "Abundance and or Density/Diversity",
+   "taxa": [
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Watersipora subtorquata",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 64.0
+  },
+  {
+   "row": 21,
+   "authors": "Bourgeois, K., C.M. Suehs, E. Vidal & F. Médail",
+   "year": 2005,
+   "title": "Invasional meltdown potential: Facilitation between introduced plants and mammals on French Mediterranean islands",
+   "journal": "Ecoscience 12, 248-256",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "Food source/Enhanced seed germination/ Seed dispersal",
+   "level": "Individual",
+   "outcome": "Resource/Survival, Growth and or Reproduction/ Dispersal",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Carpobrotus edulis, Carpobrotus aff. acinaciformis, Oryctolagus cuniculus, Rattus rattus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 128.0
+  },
+  {
+   "row": 22,
+   "authors": "Wonham, M.J., M. O'Connor & C.D.G. Harley",
+   "year": 2005,
+   "title": "Positive effects of a dominant invader on introduced and native mudflat species",
+   "journal": "Marine Ecology Progress Series 289, 109-116",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "two non native abundance and coverincrease in the presence of other non native",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Molluscs",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 5,
+   "species": "Batillaria attramentaria, Crepidula convexa, Diadumene lineata, Nassarius fraterculus, Zostera japonica",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 286.217
+  },
+  {
+   "row": 23,
+   "authors": "Grosholz, E.D.",
+   "year": 2005,
+   "title": "Recent biological invasion may hasten invasional meltdown by accelerating historical introductions",
+   "journal": "PNAS 102, 1088-1091",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "recent introduced species promoted rapid increase of another bivalve that was rare before",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Carcinus maenas, Gemma gemma",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 22.627
+  },
+  {
+   "row": 24,
+   "authors": "Simpson, S.R., C.L. Gross & L.X. Silberbauer",
+   "year": 2005,
+   "title": "Broom and honeybees in Australia: An alien liaison",
+   "journal": "Plant Biology 7, 541-548",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "the only polinator for na invasive pant is the invasive honey bee which 84% of floral visit resulting in fruit set",
+   "level": "Indivdual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Cytisus scoparius, Apis mellifera",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 33.941
+  },
+  {
+   "row": 25,
+   "authors": "Reinhart et al",
+   "year": 2005,
+   "title": "Effects of Acer platanoides invasion on understory plant communities and tree regeneration in the northern Rocky Mountains",
+   "journal": "Ecography 28, 573-582",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "one non native supressed several other non natives and natives",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Acer platanoides",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 128.0
+  },
+  {
+   "row": 26,
+   "authors": "Hughes & Denslow",
+   "year": 2005,
+   "title": "Invasion by a N2-fixing tree alters function and structure in wet lowland foress of Hawaii",
+   "journal": "Ecological Applications 15, 1615-1628",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "one non native provides N and P used by another that increases density/ Comunity is formed by mainly other non natives in the presence of the first",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Composition",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Falcataria moluccana",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 96.0
+  },
+  {
+   "row": 27,
+   "authors": "Blackburn et al",
+   "year": 2005,
+   "title": "Functional diversity of mammalian predators and extinction in island birds",
+   "journal": "Ecology 86, 2916-2923",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "not specified",
+   "level": "Population",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 67,
+   "species": null,
+   "continents": [],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 261.931
+  },
+  {
+   "row": 28,
+   "authors": "Morales & Aizen",
+   "year": 2006,
+   "title": "Invasive mutualisms and the structure of plant-pollinator interactions in the temperate forests of north-west Patagonia, Argentina",
+   "journal": "Journal of Ecology 94, 171-180",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non native species interact more frequently with other non natives",
+   "level": "Individual",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 17,
+   "species": "Bombus ruderatus, Apis mellifera, Vespula germanica, Eristalis tenax",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 65.97
+  },
+  {
+   "row": 29,
+   "authors": "Heneghan, L., J. Steffen & K. Fagen",
+   "year": 2006,
+   "title": "Interactions of an introduced shrub and introduced earthworms in an Illinois urban woodland: Impact on leaf litter decomposition",
+   "journal": "Pedobiologia 50, 543-551",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "providing resource increases other density",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Rhamnus cathartica, Lumbricadae spp.",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 30,
+   "authors": "Tecco, P.A, D.E. Gurvich, S. Diaz, N. Perez-Harguindeguy & M. Cabido",
+   "year": 2006,
+   "title": "Positive interactions between invasive plants: The influence of Pyracantha angustifolia on the recruitment of native and exotic woody species",
+   "journal": "Austral Ecology 31, 293-300",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "higher richness of exotic under other exotic and higher density of a exotic unde other exotic",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Pyracantha angustifolia, Ligustrum lucidum",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 31,
+   "authors": "Savini & Occhipinti-Ambrogi",
+   "year": 2006,
+   "title": "Consumption rates and prey preference of the invasive gastropod Rapana venosa in the Northern Adriatic Sea",
+   "journal": "Helgoland Marine Research 60, 153-159",
+   "verdict": "Undecided",
+   "interaction": "A = B",
+   "effect": "predation",
+   "level": "Indivdual",
+   "outcome": "Resource",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Anadara inaequivalvis, Rapana venosa",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 16.971
+  },
+  {
+   "row": 32,
+   "authors": "Von Holle et al",
+   "year": 2006,
+   "title": "Facilitations between the introduced nitrogen-fixing tree, Robinia pseudoacacia, and nonnative plant species in the glacial outwash upland ecosystem of Cape Cod, MA",
+   "journal": "Biodiversity and Conservation 15, 2197-2215",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "higher richness and abundance associated to non native species",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 12,
+   "species": null,
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 166.277
+  },
+  {
+   "row": 33,
+   "authors": "Wonham, M.J. & Pachepsky, E.",
+   "year": 2006,
+   "title": "A null model of temporal trends in biological invasion records",
+   "journal": "Ecology Letters 9, 663-672",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "null model to identify the expected trend in invasion records over time",
+   "level": "Community",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Plants",
+    "Algae",
+    "Crustaceans",
+    "Molluscs",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Fishes",
+    "Amphibians",
+    "Reptiles",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 100,
+   "species": "16 whole data sets of introductions since 1800",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "x",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 960.0
+  },
+  {
+   "row": 34,
+   "authors": "Bartuszevige & Gorchov",
+   "year": 2006,
+   "title": "Avian seed dispersal of an invasive shrub",
+   "journal": "Biological Invasions 8, 1013-1022",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "non native birds as important dispersers of non native seed",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Lonicera maackii, Sturnus vulgaris",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 2.828
+  },
+  {
+   "row": 35,
+   "authors": "Belote, R.T & J.F. Weltzin",
+   "year": 2006,
+   "title": "Interactions between two co-dominant, invasive plants in the understory of a temperate deciduous forest",
+   "journal": "Biological Invasions 8, 1629-1641",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competition for light",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/ Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Lonicera japonica, Microstegium vimineum",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 36,
+   "authors": "Russel et al",
+   "year": 2007,
+   "title": "Variation in herbivore-mediated indirect effects of an invasive plant on a native plant",
+   "journal": "Ecology 88, 413-423",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "increased impact on native species due to presence of other non native",
+   "level": "Population",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Rhinocyllus conicus, Carduus nutans",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 37,
+   "authors": "Kueffer et al",
+   "year": 2007,
+   "title": "Strong below-ground competition shapes tree regeneration in invasive Cinnamomum verum forests",
+   "journal": "Journal of Ecology 95, 273-282",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "non native growth was lower when competing for resources with other non native",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Cinnamomum verum",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 64.0
+  },
+  {
+   "row": 38,
+   "authors": "Locke et al",
+   "year": 2007,
+   "title": "Invasion of the southern Gulf of St. Lawrence by the clubbed tunicate (Styela clava Herdman): Potential mechanisms for invasions of Prince Edward Island estuaries",
+   "journal": "Journal of Experimental Marine Biology and Ecology 342, 69-77",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native negatively affects another non native's predator",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Styela clava, Carcinus maenas",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 39,
+   "authors": "Mony et al",
+   "year": 2007,
+   "title": "Competition between two invasive Hydrocharitaceae (Hydrilla verticillata (L.f.) (Royle) and Eigeria densa (Planch)) as influenced by sediment fertility and season",
+   "journal": "Aquatic Botany 86, 236-242",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competition experiment in response to season and sediment fertility",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/ Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Hydrilla verticillata, Egeria densa",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 16.971
+  },
+  {
+   "row": 40,
+   "authors": "Abbot & Green",
+   "year": 2007,
+   "title": "Collapse of ant-scale mutualism in a rainforest on Christmas Island",
+   "journal": "Oikos 116, 1238-1246",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "exclusion of ant resulted in the colapse of a scale insect",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Anoplolepis gracilipes, Inocarpus fagifer, Syzygium nervosum, Barringtonia racemosa",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 96.0
+  },
+  {
+   "row": 41,
+   "authors": "Milton et al",
+   "year": 2007,
+   "title": "Invasive alien plants infiltrate bird-mediated shrub nucleation processes in arid savanna",
+   "journal": "Journal of Ecology 95, 648-661",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "no difference in exotic richness under other exotic or native trees canopy",
+   "level": "Community",
+   "outcome": "Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Prosopis sp.",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 96.0
+  },
+  {
+   "row": 42,
+   "authors": "Bauer et al",
+   "year": 2007,
+   "title": "Predicting habitat use and trophic interactions of Eurasian ruffe, round gobies, and zebra mussels in nearshore areas of Great Lakes",
+   "journal": "Biological Invasions 9, 667-678",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "competition for habitat and food",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Gymnocephalus cernuus, Neogobius melanostomus, Dreissena polymorpha",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 27.713
+  },
+  {
+   "row": 43,
+   "authors": "Tecco, P.A, S. Diaz, D.E. Gurvich, N. Perez-Harguindeguy, M. Cabido & G.A. Bertone",
+   "year": 2007,
+   "title": "Facilitation and interference underlying the association between the woody invaders Pyracantha angustifolia and Ligustrum lucidum",
+   "journal": "Applied Vegetation Science 10, 211-218",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "One plant negatively affected another growth but enhanced its survival",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Pyracantha angustifolia, Ligustrum lucidum",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 11.314
+  },
+  {
+   "row": 44,
+   "authors": "Lafleur et al",
+   "year": 2007,
+   "title": "Invasive fruits, novel foods, and choice: na investigation of european starling and american robin frugivory",
+   "journal": "The Wilson Journal of Ornithology 119, 429-438",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "one non native prefers other non native as food source",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Sturnus vulgaris, Elaeagnus umbellata, Celastrus orbiculatus, Rosa multiﬂora",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 12.0
+  },
+  {
+   "row": 45,
+   "authors": "Kobak & Zytkowicz",
+   "year": 2007,
+   "title": "Preferences of invasive Ponto-Caspian and native European gammarids for zebra mussel (Dreissena polymorpha, Bivalvia) shell habitat",
+   "journal": "Hydrobiologia 589, 43-54",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native prefers non native habitat",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Dikerogammarus haemobaphes, Pontogammarus robustoides, Dreissena polymorpha",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 3.464
+  },
+  {
+   "row": 46,
+   "authors": "Griffen, B.D., T. Guy & J.C. Buck",
+   "year": 2008,
+   "title": "Inhibition between invasives: a newly introduced predator moderates the impacts of a previously established invasive predator",
+   "journal": "Journal of Animal Ecology 77, 32-40",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "density patterns show negative interactions and growth is reduced when coexisting",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Carcinus maenas, Hemigrapsus sanguineus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 67.882
+  },
+  {
+   "row": 47,
+   "authors": "Heiman et al",
+   "year": 2008,
+   "title": "Non-native habitat as home for non-native species: comparison of communities associated with invasive tubeworm and native oyster reefs",
+   "journal": "Aquatic Biology 2, 47-56",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "several probable types",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Ficopomatus enigmaticus, Monocorophium insidiosum,Melita nitida, Tubificoides brownae, Sinelobus sp., Streblospio benedicti, Grandidierella japonica, Heteromastus filiformis, Carcinus maenas, Polydoria cornuta, Sphaeroma quoianum",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 32.0
+  },
+  {
+   "row": 48,
+   "authors": "Preisser et al",
+   "year": 2008,
+   "title": "Range expansion and population dynamics of co-occuring invasive herbivores",
+   "journal": "Biological Invasions 10, 201-213",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native weakens the host -plant of another",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Adelges tsugae, Fiorinia externa",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 49,
+   "authors": "Hazell et al",
+   "year": 2008,
+   "title": "The role of exotic plants in the invasion of Seychelles by the polyphagus insect Aleurodicus dispersus: a phylogenetic controlled analysis",
+   "journal": "Biological Invasions 10, 169-175",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "exotic host plants are prefered over natives",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Aleurodicus dispersus",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 128.0
+  },
+  {
+   "row": 50,
+   "authors": "Giantomasi, A., P.A. Tecco, G. Funes, D.E. Gurvich & M. Cabido",
+   "year": 2008,
+   "title": "Canopy effects of the invasive shrub Pyracantha angustifolia on seed bank composition, richness and density in a montane shrubland (Cordoba, Argentina)",
+   "journal": "Austral Ecology 33, 68-77",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "one non native increase density under canopy of another/exotic species richness was lower under canopy of another exotic",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Pyracantha angustifolia",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 96.0
+  },
+  {
+   "row": 51,
+   "authors": "Helms & Vinson",
+   "year": 2008,
+   "title": "Plant resources and colony growth in na invasive ant: the importance of honeydew-producing hemiptera in Carbohydrate transfer across trophic levels",
+   "journal": "Environmental Entomology 37, 487-493",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "Colony of invasive ant grew more when in association with invasive honeydew producing hemipterans and invasive plant",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Cynodon dactylon, Antonina graminis, Solenopsis invicta",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 55.426
+  },
+  {
+   "row": 52,
+   "authors": "Nuñez, M.A., M.A. Relva & D. Simberloff",
+   "year": 2008,
+   "title": "Enemy release or invasional meltdown? Deer preference for exotic and native trees on Isla Victoria, Argentina",
+   "journal": "Austral Ecology 33, 317-323",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "browsig preference on native releasing non native plants of competitors",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Pseudotsuga menziessi, Pinus ponderosa, Cervus elaphus, Dama dama",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 128.0
+  },
+  {
+   "row": 53,
+   "authors": "López-Darias, M. & Nogales, M.",
+   "year": 2008,
+   "title": "Effects of the invasive Barbary ground squirrel (Atlantoxerus getulus) on seed dispersal systems of insular xeric environments",
+   "journal": "Journal of Arid Environments 72, 926-939",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "exotic squirrel favours exotic plant germination and plant provides resource to the squirel",
+   "level": "Individual",
+   "outcome": "Resource/ Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Opuntia maxima, Atlantoxerus getulus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 33.941
+  },
+  {
+   "row": 54,
+   "authors": "Preisser, E.L. & J.S. Elkinton",
+   "year": 2008,
+   "title": "Exploitative competition between invasive herbivores benefits a native host plant",
+   "journal": "Ecology 89, 2671-2677",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competition between non natives weakened native plant damage",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density/Impact on individual",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Adelges tsugae, Fiorinia externa",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 55,
+   "authors": "Sugiura et al",
+   "year": 2008,
+   "title": "Biological invasion into the nested assemblage of tree-beetle associations on the oceanic Ogasawara Islands",
+   "journal": "Biological Invasions 10, 1061-1071",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "alien trees tend to be used more by alien cerambyd species than native",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 13,
+   "species": null,
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 230.755
+  },
+  {
+   "row": 56,
+   "authors": "Becerra & Bustamante",
+   "year": 2008,
+   "title": "The effect of herbivory on seedling survival of the invasive exotic species Pinus radiata and Eucalyptus globulus in a Mediterranean ecosystem of central Chile",
+   "journal": "Forest Ecology and Management 256, 1573-1578",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "herbivory by exotic vertebrates negatively affect seedling survival of exotic trees",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Pinus radiata, Eucalyptus globulus, Oryctolagus cuniculus",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 110.851
+  },
+  {
+   "row": 57,
+   "authors": "Schüttler et al",
+   "year": 2008,
+   "title": "Diet of American mink Mustela vison and its potential impact on the native fauna of Navarino Island, Cape Horn Biosphere, Chile",
+   "journal": "Revista Chilena de Historia Natural 81, 585-598",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "non native spp as important food source",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Mustela vison, Ondatra zibethicus",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 2.828
+  },
+  {
+   "row": 58,
+   "authors": "Molina-Montenegro, M.A., Badano, E.I. & Cavieres, L.A.",
+   "year": 2008,
+   "title": "Positive interactions among plant species for pollinator service: assessing the 'magnet species' concept with invasive species",
+   "journal": "Oikos 117, 1833-1839",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "higher polinatin rates and seed output associated with another invasive",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Carduus pycnocephalus, Lupinus arboreus",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 11.314
+  },
+  {
+   "row": 59,
+   "authors": "Van Riper & Larson",
+   "year": 2009,
+   "title": "Role of invasive Melilotus officinalis in two native plant communities",
+   "journal": "Plant Ecology 200, 129-139",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "positive assocation between a exotic species cover and other native and exotic cover",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Melilotus ofﬁcinalis, plant community",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 128.0
+  },
+  {
+   "row": 60,
+   "authors": "Rowles & O'Dowd",
+   "year": 2009,
+   "title": "New mutualism for old: indirect disruption and direct facilitation of seed dispersal following Argentine ant invasion",
+   "journal": "Oecologia 158, 709-716",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native disperse more non native than native",
+   "level": "Population",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Linepithema humile, Polygala myrtifolia, Dipogon lignosus",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 27.713
+  },
+  {
+   "row": 61,
+   "authors": "Wilson & Ricciardi",
+   "year": 2009,
+   "title": "Epiphytic macroinvertebrate communities on Eurasian watermilfoil (Myriophyllum spicatum) and native milfoils Myriophyllum sibericum and Myriophyllum alterniflorum in eastern North America",
+   "journal": "Canadian Journal of Aquatic Science 66, 18-30",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "Abundance of exotic invertebrates are sometimes higher and sometimes lower in exotic milfoil",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Myriophyllum spicatum, Bithynia tentaculata, Acentria ephemerella",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 55.426
+  },
+  {
+   "row": 62,
+   "authors": "Best & Arcese",
+   "year": 2009,
+   "title": "Exotic herbivores directly facilitate the exotic grasses they graze: mechanisms for na unexpected positive feedback between invaders",
+   "journal": "Oecologia 159, 139-150",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "herbivory enables dispersal of exotic grass, increases abundance and in turn is the main food item of the herbivore",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density/Dispersal of indivduals",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 10,
+   "species": "Branta canadensis, Bromus spp, Aira spp., Vulpia spp., Poa spp.",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab & Enclosure",
+   "weight": 202.386
+  },
+  {
+   "row": 63,
+   "authors": "Moorman et al",
+   "year": 2009,
+   "title": "Implications of beaver Castor canadensis and trout introductions on native fish in the Cape Horn biosphere reserve, Chile",
+   "journal": "Transactions of The American Fisheries Society 138, 306-313",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one non native moderates the impact of another on a native species",
+   "level": "Population",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Fishes",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Castor canadensis, Salvelinus fontinalis, Oncorhynchus mykiss",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 6.928
+  },
+  {
+   "row": 64,
+   "authors": "Madritch, M.D. & Lindroth R.L.",
+   "year": 2009,
+   "title": "Removal of invasive shrubs reduces exotic earthworm populations",
+   "journal": "Biological Invasions 11, 663-671",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non native provides resource to another that increases in density and biomass",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Rhamnus cathartica, Lonicera x bella, Lumbricadae spp.",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 221.703
+  },
+  {
+   "row": 65,
+   "authors": "Belote & Jones",
+   "year": 2009,
+   "title": "Tree leaf litter composition and nonnative earthworms influence plant invasion in experimental forest floor mosocosms",
+   "journal": "Biological Invasions 11, 1045-1052",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non native litter + non native earthworms = increased other non native plant biomass",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Ailanthus altissima, Festuca arundinacea, Lumbricus terrestris",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 55.426
+  },
+  {
+   "row": 66,
+   "authors": "Linnebjerg, J.F., Hansen, D.M. & Olesen, J.M.",
+   "year": 2009,
+   "title": "Gut passage effect of the introduced red-whiskered bulbul (Pycnonotus jocosus) on germination of invasive plant species in Mauritius",
+   "journal": "Austral Ecology 34, 272-277",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "gut passage had significant increase in seed germination",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Clidemia hirta, Ligustrum robustum, Pycnonotus jocosus",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 27.713
+  },
+  {
+   "row": 67,
+   "authors": "Padrón et al",
+   "year": 2009,
+   "title": "Impact of alien plant invaders on pollination networks in two archipelagos",
+   "journal": "PLoS One 4, e6275",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "non native spp as important link for ohter non native",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Opuntia dillenii, Apis mellifera",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 8.485
+  },
+  {
+   "row": 68,
+   "authors": "Siemann et al",
+   "year": 2009,
+   "title": "Experimental test of the impacts of feral hogs on forest dynamics and processes in the southeastern US",
+   "journal": "Forest Ecology and Management 258, 546-553",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "habitat disturbance by one non native increases abundancy of another",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Sus scrofa, Sapium sebiferum",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 8.0
+  },
+  {
+   "row": 69,
+   "authors": "Kestrup & Ricciardi",
+   "year": 2009,
+   "title": "Are interactions among Ponto-Caspian invaders driving amphipod species replacement in the St. Lawrence River?",
+   "journal": "Journal of the Great Lakes Research 35, 392-398",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "predation/habitat provision/predation of a native competitor",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Echinogammarus ischnus, Neogobius melanostomus, Dreissena polymorpha and Dreissena bugensis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 64.0
+  },
+  {
+   "row": 70,
+   "authors": "Young et al",
+   "year": 2009,
+   "title": "The diversity of juvenile salmonids does not affect their competitive impact on a native glaxiid",
+   "journal": "Biological Invasions 11, 1955-1961",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competitive impact on native species (reduced growth)",
+   "level": "Individual",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Oncorhynchus mykiss, Salmo trutta",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 16.971
+  },
+  {
+   "row": 71,
+   "authors": "Hayden & Miner",
+   "year": 2009,
+   "title": "Rapid dispersal and establisment of a benthic Ponto-Caspian goby in Lake Erie: diel vertical migration of early juvenile round goby",
+   "journal": "Biological Invasions 11, 1767-1776",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native as main food source",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Apollonia melanostoma, Dreissena polymorpha",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 2.828
+  },
+  {
+   "row": 72,
+   "authors": "Kobak, J; Kakareko, T; Poznanska, M; Zbikowski, J",
+   "year": 2009,
+   "title": "Preferences of the Ponto-Caspian amphipod Dikerogammarus haemobaphes for living zebra mussels",
+   "journal": "Journal of Zoology 279, 229-235",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one native using non native species as habitat",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dikerogammarus haemobaphes, Dreissena polymorpha",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 2.828
+  },
+  {
+   "row": 73,
+   "authors": "Jäger et al",
+   "year": 2009,
+   "title": "Destruction without extinction: long-term impacts of na invasive tree species on Galápagos highland vegetation",
+   "journal": "Journal of Ecology 97, 1252-1263",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native cover increases associated with another invasive",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Cinchona pubescens, Stachys agraria",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 74,
+   "authors": "Oliver, M., Luque-Larena, J.J. & Lambin, X.",
+   "year": 2009,
+   "title": "Do rabbits eat voles? Apparent competition, habitat heterogeneity and large-scale coexistence under mink predation",
+   "journal": "Ecology Letters 12, 1201-1209",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native present facilitate ohter non native and negatively affected a native",
+   "level": "Population",
+   "outcome": "Abundance and or Density/Impact on native species",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Oryctolagus cuniculus, Neovison vison",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 75,
+   "authors": "Platvoet et al",
+   "year": 2009,
+   "title": "Invader-invader interactions in relation to environmental heterogeneity leads to zonation of two invasive amphipods, Dikerogammarus villosus *Sowinsky( and Gammarus tigrinus Sexton: amphipod pilot species project (AMPIS) report 6",
+   "journal": "Biological Invasions 11, 2085-2093",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "Predation/Habitat segregation",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dikerogammarus villosus, Gammarus tigrinus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab & Field",
+   "weight": 67.882
+  },
+  {
+   "row": 76,
+   "authors": "Miehls et al",
+   "year": 2009,
+   "title": "Invasive species impacts on ecosystem structure and function: A comparison of the Bay of Quinte, Canada, and Oneida Lake, USA, before and after zebra mussel invasion",
+   "journal": "Ecological Modelling 220, 3182-3193",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "network analysis (one non native benefits the most from another invader)",
+   "level": "Population",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dreissena polymorpha, round gobie *just popular name given",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 77,
+   "authors": "Dickie et al",
+   "year": 2010,
+   "title": "Co-invasion by Pinus and its mycorrhizal fungi",
+   "journal": "New Phytologist 187, 475-484",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "non native species as important simbionts",
+   "level": "Community",
+   "outcome": "Richness",
+   "taxa": [
+    "Plants",
+    "Fungi"
+   ],
+   "n_species": 14,
+   "species": "Pinus contorta",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 134.7
+  },
+  {
+   "row": 78,
+   "authors": "Isaac-Renton et al",
+   "year": 2010,
+   "title": "Effects of introduced Canada geese (Branta canadensis) on native plant communities of the southern gulf islands, British Columbia",
+   "journal": "Ecoscience 17, 394-399",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Plant cover associated to non native spp. Abundance",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Branta canadensis, Poa annua, Aira praecox",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 6.928
+  },
+  {
+   "row": 79,
+   "authors": "Farrapeira et al",
+   "year": 2010,
+   "title": "Intra-regional transportation of a tugboat fouling community between the ports of Recife and Natal, northeast Brazil",
+   "journal": "Brazilian Journal of Oceanography 58, 1-14",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native serving as a habitat during transport",
+   "level": "Individual",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Molluscs",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Musculus lateralis, Sphenia fragilis, Herdmania pallida, Didemnum sp.",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 4.0
+  },
+  {
+   "row": 80,
+   "authors": "Lang & Buschbaum",
+   "year": 2010,
+   "title": "Facilitative effects of introduced Pacific oysters on native macroalgae are limited by a secondary invader, the seaweed Sargassum muticum",
+   "journal": "Journal of Sea Research 63, 119-128",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native limit the occurence and density on native species in a non native habitat",
+   "level": "Population/Community",
+   "outcome": "Impact on population and community",
+   "taxa": [
+    "Algae",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Crassostrea gigas, Mytilus edulis",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 81,
+   "authors": "Relva, M.A., M.A. Nuñez & D. Simberloff",
+   "year": 2010,
+   "title": "Introduced deer reduce native plant cover and facilitate invasion of non-native tree species: evidence for invasional meltdown",
+   "journal": "Biological Invasions 12, 303-311",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Negatively affect native community facilitating invasive species",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Pseudotsuga menziessi, Cervus elaphus, Dama dama",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 13.856
+  },
+  {
+   "row": 82,
+   "authors": "Nelis & Wooton",
+   "year": 2010,
+   "title": "Treatment-based Markov chain models clarify mechanisms of invasion in na invaded grassland community",
+   "journal": "Proceedings of The Royal Society B 277, 539-547",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "exotic species compete much better than natives in disturbed areas, and rabbits continually propagate disturbance with their digging with their digging in disturbed areas, and rabbits continually propagate disturbance with their digging",
+   "level": "Community",
+   "outcome": "Composition",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Oryctolagus cuniculus",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field & Enclosure",
+   "weight": 384.0
+  },
+  {
+   "row": 83,
+   "authors": "Boets et al",
+   "year": 2010,
+   "title": "Combining data-driven methods and lab studies to analyse the ecology of Dikerogammarus villosus",
+   "journal": "Biological Informatics 5, 133-139",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native presents higher abundance in areas with other non native",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Chelicorophium curvispinum, Dikerogammarus villosus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 84,
+   "authors": "Schüttler et al",
+   "year": 2010,
+   "title": "Abundance and habitat preferences of the southernmost population of mink: implications for managing a recent island invasion",
+   "journal": "Biodiversity Conservation 19, 725-743",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one non native is less abundant in habitats with another non native",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Neovison vison, Castor canadensis",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 85,
+   "authors": "Paynter et al",
+   "year": 2010,
+   "title": "Disruption of na exotic mutualism can improve management of na invasive plant: varroa mite, honeybees and biological control of Scotch broom Cytisus scoparius in New Zealand",
+   "journal": "Journal of Applied Ecology 47, 309-317",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "non native as a parasite of another non native that polinates a third non native. Second case of a non native that feeds on anothers seed",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Cytisus scoparius, Apis mellifera, Bruchidius villosus, Varroa destructor",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 256.0
+  },
+  {
+   "row": 86,
+   "authors": "Maezo et al",
+   "year": 2010,
+   "title": "Potencial and realized interactions between two aquatic invasive species: Eurasian watermilfoil (Myriophyllum spicatum) and rusty crayfish (Orconectes rusticus)",
+   "journal": "Canadian Journal of Fisheries and Aquatic Science 67, 684-700",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "one non native promoting dispersal and affecting biomass of another",
+   "level": "Population",
+   "outcome": "Dispersal/ Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Myriophyllum spicatum, Orconectes rusticus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field & Enclosure",
+   "weight": 22.627
+  },
+  {
+   "row": 87,
+   "authors": "Davidson et al",
+   "year": 2010,
+   "title": "The composition and density of fauna utilizing burrow microhabitats created by non-native burrowing crustacean (Sphaeroma quoianum)",
+   "journal": "Biological Invasions 12, 1403-1413",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non natie habitat harbor morenon natives than native habitats",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Richness",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Sphaeroma quoianum + 18 spp. não nativas diferentes",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 96.0
+  },
+  {
+   "row": 88,
+   "authors": "Davis et al",
+   "year": 2010,
+   "title": "Facilitative interactions between na exotic mammal and native and exotic plants: hog deer (Axis porcinus) as seed dispersers in south-eastern Australia",
+   "journal": "Biological Invasions 12, 1079-1092",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native dispersing viable seed of several non natives and natives",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Axis porcinus",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 8.0
+  },
+  {
+   "row": 89,
+   "authors": "Watanabe et al",
+   "year": 2010,
+   "title": "Contrasting patterns of spread in interacting invasive species: Membranipora membranacea and Codium fragile off Nova Scotia",
+   "journal": "Biological Invasions 12, 2329-2342",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native negatively affects the competitor of another",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Algae",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Codium fragile, Membranipora membranacea",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 90,
+   "authors": "Reiskind et al",
+   "year": 2010,
+   "title": "Invasive leaf resources alleviate density dependence in the invasive mosquito, Aedes albopictus",
+   "journal": "Biological Invasions 12, 2319-2328",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "non native positively affected growth, abundance and survival of another",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Aedes albopictus, Schinus terebinthifolius",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 22.627
+  },
+  {
+   "row": 91,
+   "authors": "Rodríguez-Echeverría",
+   "year": 2010,
+   "title": "Rhizobial hitchhikers from Down Under: invasional meltdown in a plant-bacteria mutualism?",
+   "journal": "Journal of Biogeography 37, 1611-1622",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "non native species trasnported and introduced by another non native",
+   "level": "Individual",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Plants",
+    "Eubacteria, Archaea, viruses"
+   ],
+   "n_species": 2,
+   "species": "Acacia longifolia, Bradyrhizobium sp.",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 8.485
+  },
+  {
+   "row": 92,
+   "authors": "Heiman & Micheli",
+   "year": 2010,
+   "title": "Non-native ecosystem engineer alters estuarine communities",
+   "journal": "Integrative and Comparative Biology 50, 226-236",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non native habitat host greater abundance of many non native species and changes composition",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Composition",
+   "taxa": [
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Ficopomatus enigmaticus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 384.0
+  },
+  {
+   "row": 93,
+   "authors": "Tsai et al",
+   "year": 2010,
+   "title": "Interactions between two introduced species: Zostera japonica (dwarf eelgrass) facilitates itself and reduces condition of Ruditapes philippinarum (Manila clam) on intertidal flats",
+   "journal": "Marine Biology 157, 1929-1936",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "One invasive reduces condition of the other",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Zostera japonica, Ruditapes philippinarum",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 11.314
+  },
+  {
+   "row": 94,
+   "authors": "Lach et al",
+   "year": 2010,
+   "title": "Contrasting effects of na invasive ant on a native and na invasive plant",
+   "journal": "Biological Invasions 12, 3123-3133",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "on non native positively affected anothers growth and reproduction",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Leucaena leucocephala, Technomyrmex albipes",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 33.941
+  },
+  {
+   "row": 95,
+   "authors": "La Pierre et al",
+   "year": 2010,
+   "title": "Strong feeding preference of na exotic generalist herbivore for na exotic forb: a case of invasional antagonism",
+   "journal": "Biological Invasions 12, 3025-3031",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "Feeding preference of na invasive upon another and density correlation between them",
+   "level": "Individual/Population",
+   "outcome": "Resource/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Otala lactea Brassica nigra",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 22.627
+  },
+  {
+   "row": 96,
+   "authors": "Miller et al",
+   "year": 2010,
+   "title": "Experimental test of biotic resistance to na invasive herbivore provided by potential plant mutualists",
+   "journal": "Biological Invasions 12, 3563-3577",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "influence of ants on the survival of invasive moths",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Cactoblastis cactorum, Brachymyrmex patagonicus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field & Enclosure",
+   "weight": 11.314
+  },
+  {
+   "row": 97,
+   "authors": "Britton et al",
+   "year": 2010,
+   "title": "The introduced Micropterus salmoides in na equatorial lake: a paradoxal loser in na invasion meltdown scenario?",
+   "journal": "Biological Invasions 12, 3439-3448",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "Food source/Abundance decline with other introduction",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Micropterussalmoides, Cyprinus carpio, Procambarus clarkii",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 55.426
+  },
+  {
+   "row": 98,
+   "authors": "Villaseñor-Parada & Neill",
+   "year": 2011,
+   "title": "Distribución espacial de epifitos em el talo de la macroalga introducida Codium fragile subsp. Tomentosoides em el submareal de Caldera",
+   "journal": "Revista de Biología Marina y Oceanografía 46, 257-262",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native as the most abundant epiphyt of another non native",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Algae"
+   ],
+   "n_species": 2,
+   "species": "Codium fragile, Neosiphonia harveyi",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 99,
+   "authors": "Helms et al",
+   "year": 2011,
+   "title": "Plant-based food resources, trophic interactions among alien species, and the abundance of na invasive ant",
+   "journal": "Biological Invasions 13, 67-79",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non native ant benefited and increased abundance with associating non native honeydew producing mealybug which was associated with other non native plant abundance",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Antonina graminis, Solenopsis invicta, Cynodon dactylon",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 55.426
+  },
+  {
+   "row": 100,
+   "authors": "Cushman et al",
+   "year": 2011,
+   "title": "Native herbivores and plant facilitation mediate the performance and distribution of na exotic grass",
+   "journal": "Journal of Ecology 99,524-531",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "a native plant benefited (height, shoot production, fecundity and aboveground biomass) by associations with other non native plants that prevented herbivory",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 3,
+   "species": "Ehrhartacalycina, Ammophilaarenaria, Carpobrotus edulis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field & Enclosure",
+   "weight": 110.851
+  },
+  {
+   "row": 101,
+   "authors": "Abe et al",
+   "year": 2011,
+   "title": "Alien pollinator promotes invasive mutualism in na insular pollination system",
+   "journal": "Biological Invasions 13, 957-967",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "native pollination network reduced and non native plant species increased reproduction by non native polinators",
+   "level": "Individual/Community",
+   "outcome": "Survival, Growth and or Reproduction/Impact on community",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Apis mellifera, spp. of plants not specified",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 96.0
+  },
+  {
+   "row": 102,
+   "authors": "Calvino-Costa",
+   "year": 2011,
+   "title": "Seed dispersal of alien and native plants by vertebrate herbivores",
+   "journal": "Biological Invasions 13,895-904",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "a non native tended to disperse more native species than non natives",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Oryctolagus cuniculus and 32 plant species",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 16.0
+  },
+  {
+   "row": 103,
+   "authors": "Shields & Drake",
+   "year": 2011,
+   "title": "Are introduced rats (Rattus rattus) both seed predators and dispersers in Hawaii?",
+   "journal": "Biological Invasions 13, 883-894",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "non native species acting as disperser and predator of seeds",
+   "level": "Individual",
+   "outcome": "Resource/Dispersal",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Rattus rattus, Psidium cattleianum, Schinus terebinthifolius, Clidemia hirta, Aleurites moluccana",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab & Field",
+   "weight": 64.0
+  },
+  {
+   "row": 104,
+   "authors": "Padrón et al",
+   "year": 2011,
+   "title": "Integration of invasive Opuntia spp. by native and alien seed dispersers in the Mediterranean area and the Canary Islands",
+   "journal": "Biological Invasions 13, 831-844",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "non native species as dispersers of alien seeds",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Plants",
+    "Reptiles",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 5,
+   "species": "Opuntia dillenii, Opuntia maxima, Testudo hermanni, Martes martes, Oryctolagus cuniculus,",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 53.666
+  },
+  {
+   "row": 105,
+   "authors": "Miyake & Miyashita",
+   "year": 2011,
+   "title": "Identification of alien predators that should not be removed for controlling invasive crayfish threatening endangered odonates",
+   "journal": "Aquatic Conservation: Marine and Freshwater ecosystems",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "Stable Isotope analysis (non native spp as important food source for other non native)",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Fishes",
+    "Amphibians",
+    "Reptiles",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Channa argus, Trachemys scripta elegans, Rana catesbeiana, Procambarus clarkii",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 32.0
+  },
+  {
+   "row": 106,
+   "authors": "Junker et al",
+   "year": 2011,
+   "title": "Hawaiian ant-flower networks. Nectar-thieving ants prefer undefended native over introduced plants with floral defense",
+   "journal": "Ecological Monographs 81, 295-311",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Non native ants afect native plants reproduction, releasing non native plants from native competitors",
+   "level": "Individual",
+   "outcome": "Impact",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 29,
+   "species": null,
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 10.77
+  },
+  {
+   "row": 107,
+   "authors": "D'Antonio et al",
+   "year": 2011,
+   "title": "Long-term impacts of invasive grasses and subsequent fire in seasonally dry Hawaiian woodlands",
+   "journal": "Ecological Applications 21, 1617-1628",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "exotics species richness after burns induced by other exotic",
+   "level": "Population/Community",
+   "outcome": "Richness/ Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Morella faya, Melinis minutiﬂora",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 16.971
+  },
+  {
+   "row": 108,
+   "authors": "Green et al",
+   "year": 2011,
+   "title": "Invasional meltdown. Invader-invader mutualism facilitates a secondary invasion",
+   "journal": "Ecology 92, 1758-1768",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "high densities of a invasive promoted by mutualism with another invader permited invasion by a third non native",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density/Dispersal of population",
+   "taxa": [
+    "Insects",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Anoplolepis gracilipes, Tachardina aurantiaca, Coccus spp., Achatina fulica",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field & Enclosure",
+   "weight": 256.0
+  },
+  {
+   "row": 109,
+   "authors": "Griffen et al",
+   "year": 2011,
+   "title": "Reduced fecundity by one invader in the presence of another. A potential mechanism leading to species replacement",
+   "journal": "Journal of Experimental Marine Biology and Ecology 406, 6-13",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one non native negatively affects reproductive output of the other and co-occurance leads to abundancy and density decline'",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Carcinus maenas, Hemigrapsus sanguineus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field & Enclosure",
+   "weight": 22.627
+  },
+  {
+   "row": 110,
+   "authors": "Rius et al",
+   "year": 2011,
+   "title": "Long-term coexistence of non-indigenous species in aquaculture facilities",
+   "journal": "Marine Pollution Bulletin 62, 2395-2403",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competitive exclusion",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Molluscs",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Ciona intestinalis, Mytilus galloprovincialis",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 111,
+   "authors": "Beavon & Kelly",
+   "year": 2012,
+   "title": "Invasional meltdown. Pollination of the invasive liana Passiflora tripartita var mollissima (Passifloracea) in New Zealand",
+   "journal": "New Zealand Journal of Ecology 36, 100-107",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "reproduction facilitation by new association with exotic bees",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Passiflora tripartita, Apis mellifera, Bombus spp.",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field & Enclosure",
+   "weight": 110.851
+  },
+  {
+   "row": 112,
+   "authors": "Glen et al",
+   "year": 2012,
+   "title": "Ecology of brushtail possums in New Zealand dryland ecosystem",
+   "journal": "New Zealand Journal of Ecology 36, 29-37",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "non native spp as important food source",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Trichosurus vulpecula, Rosa rubiginosa, Salix fragilis",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 3.464
+  },
+  {
+   "row": 113,
+   "authors": "McCarville et al",
+   "year": 2012,
+   "title": "A nematode, fungus, and aphid interact via shared host plant. Implications for soybean management",
+   "journal": "Entomologia Experimentalis et Applicata 143, 55-66",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "soybean pest interaction and their outcome to each other with multiple pest interaction",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Fungi",
+    "Insects",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Heterodera glycines, Cadophora gregata, Aphis glycines, Glycine max",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 221.703
+  },
+  {
+   "row": 114,
+   "authors": "Melero et al",
+   "year": 2012,
+   "title": "Evaluating the effect of American mink, na alien invasive species, on the abundance of a native community. Is coexistence possible?",
+   "journal": "Biodiversity Conservation 21, 1795-1809",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one non native drecreased in density due to other non native",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Fishes",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Neovison vison, Gambusia holbrooki",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 115,
+   "authors": "Porter-Whitaker et al",
+   "year": 2012,
+   "title": "Multiple predator effects and native prey responses to two non-native Everglades cichlids",
+   "journal": "Ecology of Freshwater Fish 21, 375-385",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "non native predator interaction impact on prey (no additive effect)",
+   "level": "Individual",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Hemichromis letourneuxi, Cichlasoma urophthalmus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab & Enclosure",
+   "weight": 16.971
+  },
+  {
+   "row": 116,
+   "authors": "Rauschert & Shea",
+   "year": 2012,
+   "title": "Invasional interference due to similar inter- and intraspecific competition between invaders may affect management",
+   "journal": "Ecological Applications 22, 1413-1420",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competition between two non natives is similar to intraspecific competition",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Carduus nutans,Carduus acanthoides",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 33.941
+  },
+  {
+   "row": 117,
+   "authors": "Zhou et al",
+   "year": 2012,
+   "title": "Does mutualism drive the invasion of two alien species? The case of Solenopsis invicta and Phenacoccus solenopsis",
+   "journal": "PLoS ONE 7, e41856",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "resource providing and protection",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density/Dispersal of individuals",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Solenopsis invicta, Phenacoccus solenopsis",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab & Field",
+   "weight": 67.882
+  },
+  {
+   "row": 118,
+   "authors": "Stricker & Stiling",
+   "year": 2012,
+   "title": "Herbivory by na introduced Asian weevil negatively affects population growth of na invasive Brazilian shrub in Florida",
+   "journal": "Ecology 93, 1902-1911",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "Herbivory affecting growth, survival and population size",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Eugenia uniﬂora, Myllocerus undatus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 119,
+   "authors": "Wundrow et al",
+   "year": 2012,
+   "title": "Facilitation and competition among invasive plants: A field experiment with alligatorweed and water hyacinth",
+   "journal": "PLoS ONE 7, e48444",
+   "verdict": "Undecided",
+   "interaction": "A = B",
+   "effect": "one non native decreased cover of another but enhanced growth",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Alternanthera philoxeroides, Eichhornia crassipes",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 120,
+   "authors": "Spotswood et al",
+   "year": 2012,
+   "title": "An invasive tree alters the structure of seed dispersal networks between birds and plants in French Polynesia",
+   "journal": "Journal of Biogeography 39, 2007-2020",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "food resource",
+   "level": "Individual",
+   "outcome": "Resource/ Dispersal",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Miconia calvescens, Zosterops lateralis, Pycnonotus cafer",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 64.0
+  },
+  {
+   "row": 121,
+   "authors": "González-Bernal et al",
+   "year": 2012,
+   "title": "Cane toads on cowpats: commercial livestock production facilitates toad invasion in tropical Australia",
+   "journal": "PLoS ONE 7, e49351",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "indirectly providing resource, and directly providing suitable habitat",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Amphibians",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Rhinella marina, Cattle and Water Buffalo (cowpats)",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field & Enclosure",
+   "weight": 11.314
+  },
+  {
+   "row": 122,
+   "authors": "Engelkes & Mills",
+   "year": 2013,
+   "title": "A fast-track for invasion: invasive plants promote the performance of na invasive herbivore",
+   "journal": "Biological Invasions 12, 101-111",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "greater survival and weight of a herbivore in a invasive plant compared to native",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 7,
+   "species": "Epiphyas postvittana, Artemisia biennis, Conyza bonariensis, Lythrum salicaria, Plantago lanceolata, Rubus discolor, Rumex crispus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 42.332
+  },
+  {
+   "row": 123,
+   "authors": "Brandner et al",
+   "year": 2013,
+   "title": "Comparative feeding ecology of invasive Ponto-Caspian gobies",
+   "journal": "Hydrobiologia",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non native preys as the most important food items",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 6,
+   "species": "Neogobius melanostomus, Ponticola kessleri, Dikerogammarus villosus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 39.192
+  },
+  {
+   "row": 124,
+   "authors": "Orchan et al",
+   "year": 2013,
+   "title": "The complex interaction network among multiple invasive bird species in a cavity-nesting community",
+   "journal": "Biological Invasions 15, 429-445",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "competition for breeding sites, breeding season overlap, provision of suityable habitat for nests",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Psittaculakrameri, Sturnus burmannicus, Acridotheres tristis",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 27.713
+  },
+  {
+   "row": 125,
+   "authors": "Kobak et al",
+   "year": 2013,
+   "title": "The impact of zebra mussel (Dreissena polymorpha) periostracum and biofilm cues on habitat selection by a Ponto-Caspian amphipod Dikerogammarus haemobaphes",
+   "journal": "Hydrobiologia 702, 215-226",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native prefers non native habitat",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dikerogammarus haemobaphes , Dreissena polymorpha",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 2.828
+  },
+  {
+   "row": 126,
+   "authors": "Stanley et al",
+   "year": 2013,
+   "title": "Invasive interactions: can Argentine ants indirectly increase the reproductive output of a weed?",
+   "journal": "Arthropod-Plant Interactions 7, 59-67",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "network of beneficial interactions with multiple positive outcomes for non natives",
+   "level": "Individual/Population/Community",
+   "outcome": "Survival, Growth and or Reproduction/ Abundance and or Density/Diversity/Impact on community",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Linepithema humile, Chrysanthemoides monilifera, Saissetia oleae, Parasaissetia nigra",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 768.0
+  },
+  {
+   "row": 127,
+   "authors": "Vaz-Pinto et al",
+   "year": 2013,
+   "title": "Role of top-down and botton-up forces on the invasibility of intertidal macroalgal assemblages",
+   "journal": "Journal of Sea Research 76, 178-186",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "different responses of non native to other non native biomass",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Algae"
+   ],
+   "n_species": 1,
+   "species": "Sargassum muticum",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 32.0
+  },
+  {
+   "row": 128,
+   "authors": "Cameron et al",
+   "year": 2013,
+   "title": "Influence of two exotic earthworm species with different foraging strategies on abundance and composition of boreal microarthropods",
+   "journal": "Soil Biology & Biochemistry 57, 334-340",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "Impact on spp abundance and composition",
+   "level": "Population/Community",
+   "outcome": "Impact on population and community",
+   "taxa": [
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dendrobaena octaedra, Lumbricus terrestris",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 50.912
+  },
+  {
+   "row": 129,
+   "authors": "Rice & Silverman",
+   "year": 2013,
+   "title": "Propagule pressure and climate contribute to the displacement of Linepithema humile by Pachycondyla chinensis",
+   "journal": "PLoS ONE 8, e56281",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "one non native ant displacing another in invaded sites",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/ Abundance and or Density",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Linepithema humile, Pachycondyla chinensis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 67.882
+  },
+  {
+   "row": 130,
+   "authors": "Ness et al",
+   "year": 2013,
+   "title": "Reciprocally beneficial interactions between introduced plants and ants are induced by the presence of a third introduced species",
+   "journal": "Oikos 122, 695-704",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "one non native protect another from a herbivore and in turn gets more foos by the plant",
+   "level": "Individual/Population",
+   "outcome": "Resource/ Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Fallopia japonica, Popillia japonica, Myrmica rubra",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 221.703
+  },
+  {
+   "row": 131,
+   "authors": "Lantschner et al",
+   "year": 2013,
+   "title": "Do exotic pine plantations favour the spread of invasive herbivorous mammals in Patagonia?",
+   "journal": "Austral Ecology 38, 338-345",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "non native abunce is higher in non native habitat than native habitat",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Cervus elaphus, Susscrofa, Lepuseuropaeus, Pinus spp.",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 64.0
+  },
+  {
+   "row": 132,
+   "authors": "Thouvenot et al",
+   "year": 2013,
+   "title": "Strategies of the invasive macrophyte Ludwigia grandiflora in its introduced range: Competition, facilitation or coexistence with native and exotic species?",
+   "journal": "Aquatic Botany 107, 8-16",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native stimulating the growth of other two non natives",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 3,
+   "species": "Ludwigia grandiflora, Egeria densa, Myriophyllum aquaticum",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 3.464
+  },
+  {
+   "row": 133,
+   "authors": "Chucholl",
+   "year": 2013,
+   "title": "Feeding ecology and ecological impact of na alien 'warm-water' omnivore in cold lakes",
+   "journal": "Limnologica 43, 219-229",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "non native species as the main food item and at the same time the prey increases in biomass when associated with its non native predator",
+   "level": "Individual/Population",
+   "outcome": "Resource/ Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Elodea nuttalli, Procambarus clarkii",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Enclosure",
+   "weight": 41.569
+  },
+  {
+   "row": 134,
+   "authors": "Nuñez et al",
+   "year": 2013,
+   "title": "Exotic mammals disperse exotic fungi that promote invasion by exotic trees",
+   "journal": "PLoS ONE 8, e66832",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "one non native dispersing na important simbiont that providing the mutualism necessary for another invasion",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Plants",
+    "Fungi",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 6,
+   "species": "Pseudotsuga menziesii, Pinus ponderosa, Cervus elaphus, Dama dama, Sus scrofa",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 39.192
+  },
+  {
+   "row": 135,
+   "authors": "Ruffino et al",
+   "year": 2013,
+   "title": "Anthropogenic subsidies mitigate environmental variability for insular rodents",
+   "journal": "Oecologia 172, 737-749",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "non native as resource for another",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Rattus rattus, Carpobrotus spp.",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 136,
+   "authors": "Griffiths et al",
+   "year": 2013,
+   "title": "Assessing the potential to restore historic grazing ecosystems with tortoise ecological replacements",
+   "journal": "Conservation Biology 27, 690-700",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "Non native herbivore negatively affected several non native plants",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Reptiles",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Aldabrachelys gigantea, Astrochelys radiata",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field & Enclosure",
+   "weight": 181.019
+  },
+  {
+   "row": 137,
+   "authors": "Kelehear et al",
+   "year": 2013,
+   "title": "Invasive parasites in multiple invasive hosts: the arrival of a new host revives a stalled prior parasite invasion",
+   "journal": "Oikos 122, 1317-1324",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "the arrival of one non native causes the dispersal of one previously restricted non native",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Amphibians",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Raillietiella frenata, Rhinella marina",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 2.828
+  },
+  {
+   "row": 138,
+   "authors": "Hossain et al",
+   "year": 2013,
+   "title": "Examination of the effects of largemouth bass (Micropterus salmoides) and bluegill (Lepomis marochirus) on the ecosystem attributes of lake Kawahara-oike, Nagasaki Japan",
+   "journal": "Ecological Informatics 18, 149-161",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native preys upon other non natives competitor",
+   "level": "Individual",
+   "outcome": "Resource",
+   "taxa": [
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Micropterus salmoides, Lepomis macrochirus",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 2.828
+  },
+  {
+   "row": 139,
+   "authors": "Barrios-Garcia & Simberloff",
+   "year": 2013,
+   "title": "Linking the pattern to the mechanism: how na introduced mammal facilitates plant invasions",
+   "journal": "Austral Ecology 38, 884-890",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "the presence of one non native promotes higher biomass, abundance and growth of another",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance or Density",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Sus scrofa",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab & Enclosure",
+   "weight": 64.0
+  },
+  {
+   "row": 140,
+   "authors": "Magnoli et al",
+   "year": 2013,
+   "title": "Responses to invasion and invader removal differ between native and exotic plant groups in a coastal dune",
+   "journal": "Oecologia 173, 1521-1530",
+   "verdict": "Undecided",
+   "interaction": "Multi species interaction",
+   "effect": "one non native positively affect the cover and density of some non native but negatively affect germination and growth of others",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Bromus diandrus, Carpobrotus edulis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 181.019
+  },
+  {
+   "row": 141,
+   "authors": "Flory & Bauer",
+   "year": 2014,
+   "title": "Experimental evidence for indirect facilitation among invasive plants",
+   "journal": "Journal of Ecology 102, 12-18",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one non native reduced the biomass of resident species facilitating the growth of another non native",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/ Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Microstegium vimineum, Alliaria petiolata",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 142,
+   "authors": "Kuebbing et al",
+   "year": 2014,
+   "title": "Two co-occorring invasive woody shrubs alter soil properies and promote subdominant invasive species",
+   "journal": "Journal of Applied Ecology 51, 124-133",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "Increased non native spp richness and soil properties alteration",
+   "level": "Community/Ecosystem",
+   "outcome": "Richness/ Impact on ecosystem",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Ligustrum sinense, Lonicera maackii",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 143,
+   "authors": "Ma et al",
+   "year": 2014,
+   "title": "Effects of invasive cordgrass on presence of marsh grassbird in na area where it is not native",
+   "journal": "Conservation Biology 28, 150-158",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "habitat and food provision",
+   "level": "Individual/Population",
+   "outcome": "Resource/ Survival, Growth and or Reproduction/ Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Spartina alterniflora, Locustella pryeri",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 144,
+   "authors": "Green & Crowe",
+   "year": 2014,
+   "title": "Context- and density-dependent effects of introduced oysters on biodiversity",
+   "journal": "Biological Invasions 16, 1145-1163",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "habitat provision",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Crassostrea gigas, Austrominius modestus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 145,
+   "authors": "Jackson et al",
+   "year": 2014,
+   "title": "Niche differentiation among invasive crayfish and their impacts on ecosystem structure and functioning",
+   "journal": "Freshwater Biology 59, 1123-1135",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "impact comparison and synergy between invasive species with no direct interaction registered between them",
+   "level": "Population/Community/Ecosystem",
+   "outcome": "Impact on population, community and ecosystem",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Pacifastacus leniusculus, Orconectes virilis, Procambarus clarkii, Astacus leptodactylus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 1024.0
+  },
+  {
+   "row": 146,
+   "authors": "Molinari & D'Antonio",
+   "year": 2014,
+   "title": "Structural, compositional and trait differences between native- and non-native-dominated grassland patches",
+   "journal": "Functional Ecology 28, 745-754",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "higher non native spp richness in non native habitat",
+   "level": "Community",
+   "outcome": "Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Bromus diandrus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 12.0
+  },
+  {
+   "row": 147,
+   "authors": "Hasegawa et al",
+   "year": 2014,
+   "title": "Replacement of nonnative rainbow trout by nonnative brown trout in the Chitose River system, Hokkaido, northern Japan",
+   "journal": "Aquatic Invasions 9, 221-226",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competition",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Onchorhynchus mykiss, Salmo trutta",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 16.971
+  },
+  {
+   "row": 148,
+   "authors": "Coccia et al",
+   "year": 2014,
+   "title": "Can differential predation of native and alien corixids explain the success of Trichocorixa verticalis verticalis (Hemiptera, Corixidae) in the Iberian Peninsula?",
+   "journal": "Hydrobiologia 734, 115-123",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "one non native as important predator of another non native in the new environment",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Trichocorixa verticalis, Gambusia holbrooki, Fundulus heteroclitus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 27.713
+  },
+  {
+   "row": 149,
+   "authors": "Russel et al",
+   "year": 2014,
+   "title": "Over-invasion by functionally equivalent invasive species",
+   "journal": "Ecology 95, 2268-2276",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "Species replacement trough competition",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Rattus exulans, Rattus rattus, Rattus norvegicus",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 55.426
+  },
+  {
+   "row": 150,
+   "authors": "Newsom & Williams",
+   "year": 2014,
+   "title": "Predation and functional responses of Carcinus maenas and Cancer magister in the presence of the introduced Cephalaspidean Philine orientalis",
+   "journal": "Estuaries and Coasts 37, 1284-1294",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one non native reduced the impact of other non native upon a native prey",
+   "level": "Individual",
+   "outcome": "Impact",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Carcinus maenas, Philine orientalis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 11.314
+  },
+  {
+   "row": 151,
+   "authors": "Collin & Johnson",
+   "year": 2014,
+   "title": "Invasive species contribute to biotic resistence: negative effect of caprellid amphipods on na invasive tunicate",
+   "journal": "Biological Invasions 16, 2209-2219",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one non native affecting anothers abundance",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Caprella mutica, Ciona intestinalis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 152,
+   "authors": "Ackerman et al",
+   "year": 2014,
+   "title": "Biotic resistance and invasional meltdown: consequences of acquired interspecific interactions for na invasive orchid, Spathoglottis plicata in Puerto Rico",
+   "journal": "Biological Invasions 16, 2435-2447",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "ants negatively affect a herbivore and so plants increase reproduction",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Spathoglottis plicata, Solenopsis invicta",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 33.941
+  },
+  {
+   "row": 153,
+   "authors": "Lobe et al",
+   "year": 2014,
+   "title": "Removal of na invasive shrub (Chinese privet: Ligustrum sinense Lour) reduces exotic earthworm abundance and promotes recovery of native North American earthworms",
+   "journal": "Applied Soil Ecology 83, 133-139",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "several non natives increase in abundance when associated with another non native",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Ligustrum sinense, Aporrectodea caliginosa, Lumbricus rubellus, Octolasion tyrtaeum",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 64.0
+  },
+  {
+   "row": 154,
+   "authors": "Kobak et al",
+   "year": 2014,
+   "title": "Effectiveness of zebra mussels to act as shelters from fish predators differs between native and invasive amphipod prey",
+   "journal": "Aquatic Ecology 48, 397-408",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "non-native species act as shelter and therefore increse survival of another nonnative as predation is diminished",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dreissena polymorpha, Dikerogammarus villosus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 2.828
+  },
+  {
+   "row": 155,
+   "authors": "Schliserman et al",
+   "year": 2014,
+   "title": "Habitat degradation and introduction of exotic plants favor persistence of invasive species and population growth of native polyphagus fruit fly pests in a Northwestern Argentinean mosaic",
+   "journal": "Biological Invasions 16, 2599-2613",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "the introduction and spread of exotic plant species favors persistence of exotic pests",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Eriobotrya japonica, Prunus persica, Ceratitis capitata",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 6.928
+  },
+  {
+   "row": 156,
+   "authors": "Burlakova et al",
+   "year": 2014,
+   "title": "Competitive replacement of invasive congeners may relax impact on native species",
+   "journal": "PLoS One 9, e114926",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "competitive replacement of zebra with quagga mussels may result in reduced overall impact on unionid community",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dreissena polymorpha, Dreissena rostriformis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 16.971
+  },
+  {
+   "row": 157,
+   "authors": "Townsend et al",
+   "year": 2015,
+   "title": "The targeting of large-sized benthic macrofauna by na invasive portunid predator: evidence form a caging study",
+   "journal": "Biological Invasions 17, 231-244",
+   "verdict": "Undecided",
+   "interaction": "A = B",
+   "effect": "one non-native is important prey of another, thus one is benefited by the presence of the other and the other is negatively affected",
+   "level": "Individual/Population",
+   "outcome": "Resource/Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Charybdis japonica, Limaria orientalis",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 158,
+   "authors": "Hara et al",
+   "year": 2015,
+   "title": "Canal type affects invasiveness of the apple snail Pomacea canaliculata through its effects on animal species richness and waterweed invasion",
+   "journal": "Biological Invasions 17, 63-71",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one nonnative serve as habitat for another which increases abundance",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Pomacea canaliculata, Egeria densa",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 159,
+   "authors": "Wood et al",
+   "year": 2015,
+   "title": "Novel interactions between non-native mammals and fungi facilitate establishment of invasive pines",
+   "journal": "Journal of Ecology 103, 121-129",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "mammals disperse fungus associated to invasive pine trees",
+   "level": "Population",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Plants",
+    "Fungi",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 5,
+   "species": "Pinus contorta, Pseudotsuga menziesii, Cervus elaphus, Trichosurus vulpecula, Rhizopogon and Suillus",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 286.217
+  },
+  {
+   "row": 160,
+   "authors": "Miller et al",
+   "year": 2015,
+   "title": "Pollen carried by native and nonative bees in the large-scale reforestation of pastureland in Hawaii: Implications for pollination",
+   "journal": "Pacific Science 69, 67-79",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "nonnative species as important polinator of invasive",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 1,
+   "species": "Apis mellifera, several spp. of plants",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 6.0
+  },
+  {
+   "row": 161,
+   "authors": "Carim & Eby",
+   "year": 2015,
+   "title": "Does whirling disease mediate hybridization between a native and nonnative trout?",
+   "journal": "North American Journal of Fisheries Management 35, 337-351",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "hibridization between na exotic and a native increase impact on native species by a invasive disease",
+   "level": "Population",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Other invertebrates",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Myxobolus cerebralis, Oncorhynchus mykiss",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 162,
+   "authors": "Rauschert et al",
+   "year": 2015,
+   "title": "Plant community ssociations of two invasive thistles",
+   "journal": "AoB Plants 7, plv065",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "some invasive were more frequent and abundant when associated with another invasive but ohter invasive species were not",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Carduus nutans, Carduus acanthoides",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 163,
+   "authors": "Orlova-Bienkowskaja",
+   "year": 2015,
+   "title": "Cascading ecological effects caused by the establishment of the emerald ash borer Agrilus planipennis (Coleoptera: Buprestidae) in European Russia",
+   "journal": "European Journal of Entomology 112, 778-789",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Indirect facilitation allowed spread o two nonnative",
+   "level": "Population",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Agrilus planipennis, Tetrops starkii, Agrilus convexicollis",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 6.928
+  },
+  {
+   "row": 164,
+   "authors": "Veale et al",
+   "year": 2015,
+   "title": "The effects of mice on stoats in southern beech forests",
+   "journal": "Austral Ecology 40, 32-39",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "presence of nonnative prey is related to increased density of another nonnative",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Mustela erminea, Mus musculus",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 165,
+   "authors": "Orlova-Bienkowskaja & Volkovitsh",
+   "year": 2015,
+   "title": "Range expansion of Agrilus convexicollis in European Russia expedited by the invasion of the emerald ash borer, Agrilus planipennis (Coleoptera: Buprestidae)",
+   "journal": "Biological Invasions 17, 537-544",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Indirect facilitation allowed range expansion",
+   "level": "Population",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Agrilus planipennis, Agrilus convexicollis",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeNS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 166,
+   "authors": "Martinez et al",
+   "year": 2015,
+   "title": "Core-satellite species hypothesis and native versus exotic species in secondary succession",
+   "journal": "Plant Ecology 216, 419-427",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "there was no increase in exotic species where others were abundant",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 74,
+   "species": "Multiple plant species",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 825.823
+  },
+  {
+   "row": 167,
+   "authors": "Zabin",
+   "year": 2015,
+   "title": "Patterns of adult abundance vary with recruitment of na invasive barnacle species in Hawaii",
+   "journal": "Journal of Experimental Marine Biology and Ecology 464, 44-51",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "invasive barnacle abundance was lower in the presence of other nonnative",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Chthamalus proteus, Amphibalanus reticulatus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 168,
+   "authors": "Beauséjour et al",
+   "year": 2015,
+   "title": "Historical anthropogenic disturbances influence patterns of non-native earthworm and plant invasions in a temperate primary forest",
+   "journal": "Biological Invasions 17, 1267-1281",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "earthworms were a significant predictor of the presence of nonnative plant",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Taraxacum officinale",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 169,
+   "authors": "Constán-Nava et al",
+   "year": 2015,
+   "title": "Direct and indirect effects of invasion by the alien tree Alianthus altissimaon riparian palnt communities and ecossystem multifunctionality",
+   "journal": "Biological Invasions 17, 1095-1108",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "nonnative presence associated with presence of another invasive",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Ailanthus altissima, Robinia pseudoacacia",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 170,
+   "authors": "Krimmel & Wheeler Jr.",
+   "year": 2015,
+   "title": "Host-plant stickiness disrupts novel ant-mealybug association",
+   "journal": "Arthropod-Plant Interactions 9, 187-195",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "non-native plant disrupt mutualism between invasive ant and mealybug",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Linepithema humile, Delottococcus confusus, Erica sp.",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 27.713
+  },
+  {
+   "row": 171,
+   "authors": "Clause et al",
+   "year": 2015,
+   "title": "Non-native earthworms promote plant invasion by ingesting seeds and modifying soil properties",
+   "journal": "Acta Oecologia 64, 10-20",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "abundance of nonnative worms and plants were correlated. Also earthworms promote nonative seedling emergence",
+   "level": "Individual/Population/Community",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density/Impact on community",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 27,
+   "species": "Multiple plant species and earthworms",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 498.831
+  },
+  {
+   "row": 172,
+   "authors": "Leicht-Young et al",
+   "year": 2015,
+   "title": "Impacts of Celastrus-primed soil on common native and invasive woodland species",
+   "journal": "Plant Ecology 216, 503-516",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Invasive plant have greater biomass (growth) in invaded soils",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Berberis thunbergii, Celastrus orbiculatus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 5.657
+  },
+  {
+   "row": 173,
+   "authors": "Hill et al",
+   "year": 2015,
+   "title": "Comparisons of isotopic niche widths of some invasive and indigenous fauna in a South African river",
+   "journal": "Freshwater Biology 60,893-902",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "Dietary overlap",
+   "level": "Population",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Tarebia granifera, Pterygoplichthys disjunctivus",
+   "continents": [
+    "Africa"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 16.971
+  },
+  {
+   "row": 174,
+   "authors": "Hayward et al",
+   "year": 2015,
+   "title": "A single ectomycorrhizal fungal species can enable a Pinus invasion",
+   "journal": "Ecology 96, 1438-1444",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "pine invasion depend on ectomycorrhyzal fungal species",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Fungi"
+   ],
+   "n_species": 2,
+   "species": "Suillus luteus, Pinus sp.",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 8.485
+  },
+  {
+   "row": 175,
+   "authors": "Meza-Lopez & Siemann",
+   "year": 2015,
+   "title": "Experimental test of the invasional meltdown hypothesis: na exotic herbivore facilitates na exotic plant, but the plant does not reciprocally facilitate the herbivore",
+   "journal": "Freshwater Biology 60, 1475-1482",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "one exotic snail preferentially consumed native plants, favoring a exotic plant",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Alternanthera philoxeroides, Pomacea maculata",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 11.314
+  },
+  {
+   "row": 176,
+   "authors": "Muir & Vamosi",
+   "year": 2015,
+   "title": "Invasive Scotch broom (Cytisus scoparius, Fabaceae) and the pollination success of three Garry oak-associated plant species",
+   "journal": "Biological Invasions 17, 2429-2446",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "neutral effect of exptic plant on polination of other exotic",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Cytisus scoparius, Geranium molle",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 11.314
+  },
+  {
+   "row": 177,
+   "authors": "Cheng et al",
+   "year": 2015,
+   "title": "Mutualism between fire ants and mealybugs reduce lady beetle predation",
+   "journal": "Journal of Economic Entomology DOI: 10.1093/jee/tov117",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "mutualism between two invasives reduce predation on one",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Solenopsis invicta, Phenacoccus solenopsis",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field & Enclosure",
+   "weight": 33.941
+  },
+  {
+   "row": 178,
+   "authors": "Dávalos et al",
+   "year": 2015,
+   "title": "Single and interactive effects of deer and earthworms on non-native plants",
+   "journal": "Forest Ecology and Management 351, 28-35",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "in the presence of herbivore nonnative earthworm facilitated a exotic plant",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Berberis thunbergii, Celastrus orbiculatus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 179,
+   "authors": "O'Loughlin & Green",
+   "year": 2015,
+   "title": "Invader-invader mutualism influences land snail community composition and alters invasion success of alien species in tropical rainforest",
+   "journal": "Biological Invasions 17, 2659-2674",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "mutualism between two exotics favor another exotic abundance",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Impact on population and community",
+   "taxa": [
+    "Insects",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 4,
+   "species": "Kaliella cruda, Achatina fulica, Anoplolepis gracilipes, scale insects",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 768.0
+  },
+  {
+   "row": 180,
+   "authors": "Grove et al",
+   "year": 2015,
+   "title": "Persistence of a soil legacy following removal of a nitrogen-fixing invader",
+   "journal": "Biological Invasions 17, 2621-2631",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "invader alter soil N and facilitate invasion of other exotics",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Cytisus scoparius",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 16.0
+  },
+  {
+   "row": 181,
+   "authors": "Liu et al",
+   "year": 2015,
+   "title": "The positive interaction between two nonindigenous species, Casuarina (Casuarina equisetifolia) and Acacia (Acacia mangium), in the tropical coastal zone of south China: stand dynamics and soil nutrients",
+   "journal": "Tropical Conservation Science 8, 598-609",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "One exotic tree favour biomass of other and the other increases the fist growht",
+   "level": "Individual/Population",
+   "outcome": "Survival, Growth and or Reproduction/ Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Casuarina equisetifolia, Acacia mangium",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 67.882
+  },
+  {
+   "row": 182,
+   "authors": "Blonska et al",
+   "year": 2015,
+   "title": "Feeding preferences of na invasive Ponto-Caspian goby for native and non-native gammarid prey",
+   "journal": "Freshwater Biology 60, 2187-2195",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "invasive prey was not prefered or facilitated the invasion of na invasive predator",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Babka gymnotrachelus, Dikerogammarus villosus, Pontogammarus robustoides",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 3.464
+  },
+  {
+   "row": 183,
+   "authors": "Muturi et al",
+   "year": 2015,
+   "title": "Impact of na alien invasive shrub on ecology of native and alien invasive mosquito species (Diptera: Culicidae)",
+   "journal": "Environmental Entomology 44, 1308-1315",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "no effect of invasive plant litter on ovipsition of invasive mosquito",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Plants",
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Lonicera maackii, Ochlerotatus japonicus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 11.314
+  },
+  {
+   "row": 184,
+   "authors": "Prevéy & Seastedt",
+   "year": 2015,
+   "title": "Effects of precipitation change and neighboring plants on population dynamics of Bromus tectorum",
+   "journal": "Oecologia 179, 765-775",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "exotic plant biomass had no effect on population growth of exotic plant",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Bromus tectorum",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 16.0
+  },
+  {
+   "row": 185,
+   "authors": "Mendez et al",
+   "year": 2015,
+   "title": "Ecological impacts of the austral-most population of Crassostrea gigas in South America: a matter of time?",
+   "journal": "Ecological Research 30, 979-987",
+   "verdict": "Undecided",
+   "interaction": "A - B",
+   "effect": "exotic barnacle was sometimes more abundant over exoti oyster na sometimes less abundant",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Balanus glandula, Crassostrea gigas",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 186,
+   "authors": "Ferreras et al",
+   "year": 2015,
+   "title": "Impact of Ligustrum lucidum on the soil seed bank in invaded subtropical seasonally dry woodlands (Córdoba, Argentina)",
+   "journal": "Biological Invasions 17, 3547-361",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "higher abundance of some exotic species in the soil seed bank of exotic woodlands",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Ligustrum lucidum",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field & Enclosure",
+   "weight": 16.0
+  },
+  {
+   "row": 187,
+   "authors": "Mendez et al",
+   "year": 2015,
+   "title": "Differential benthic community response to increased habitat complexity mediated by na invasive barnacle",
+   "journal": "Aquatic Ecology 49, 441-452",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "higher density of one nonnative when colonizing subtrate providd by nonnative ecosystem engineer",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Monocorophium insidiosum, Balanus glandula",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 188,
+   "authors": "Jagodzinski et al",
+   "year": 2015,
+   "title": "Plantation of coniferous trees modifies risk and size of Padus serotina Borkh. Invasion - Evidence form a Rogów Arboretum case study",
+   "journal": "Forest Ecology and Management 357, 84-94",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "P. serotina benefits from the previous introduction of alien conifers by higher natural regeneration density and higher probability of establishment",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 2,
+   "species": "Conifers and Padus serotina",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 22.627
+  },
+  {
+   "row": 189,
+   "authors": "Fork et al",
+   "year": 2015,
+   "title": "Biodiversity ffects and rates of spred of nonnative eucalypt woodlands in central California",
+   "journal": "Ecological Applications 25, 2306-2319",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "introduction of eucalypt does ot seem to have facilitated extensive establishment or proliferation of nonnative species",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Eucalyptus spp",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 12.0
+  },
+  {
+   "row": 190,
+   "authors": "Mantoani & Torezan",
+   "year": 2015,
+   "title": "Regeneration response of Brazilian atlantic Forest woody species to four yers of Megathyrsus maximus removal",
+   "journal": "Forest Ecology and Management 359, 141-146",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "removal of exotic species had no efect over exotic abundance or richness",
+   "level": "Population/Community",
+   "outcome": "Abundance and or Density/Richness",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Megathyrsus maximus",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 48.0
+  },
+  {
+   "row": 191,
+   "authors": "Pearson et al",
+   "year": 2016,
+   "title": "Quantifying \"apparent\" impact and distinguishing impact from invasiveness in multispecies plant invasions",
+   "journal": "Ecological Aplications 26, 162-173",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "interactive effects of multiple invaders on native plant abundance (percent cover), we found no evidence for invasional meltdown or synergistic interactions",
+   "level": "Population",
+   "outcome": "Impact on native species",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 25,
+   "species": "see list in paper",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 160.0
+  },
+  {
+   "row": 192,
+   "authors": "MacFarlane et al",
+   "year": 2016,
+   "title": "Introduced blackbirds and song thrushes: useful substitutes for lost mid-sized native frugivores, or weed vectors",
+   "journal": "New Zealand Journal of Ecology 40, 80-87",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "Exotic birds eat more fruit of exotic and disperse them",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Birds",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 6,
+   "species": "Turdus merula, T. philomelos, Berberis glaucocarpa, Taxus baccata, Crataegus monogyna, Vitis vinifera",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 29.394
+  },
+  {
+   "row": 193,
+   "authors": "Conrad et al",
+   "year": 2016,
+   "title": "Novel species interactions in a highly modified estuary: association of largemouth bass with Brazilian waterweed Egeria densa",
+   "journal": "Transactions of the American Fisheries Society 145, 249-263",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Brazilian waterweed has expanded Largemouth Bass rearing habitat in the Delta",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Micropterus salmoides, Egeria densa",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 194,
+   "authors": "James et al",
+   "year": 2016,
+   "title": "Over-invasion in a freshwater ecosystem: newly introduced virile crayfish (Orconectes virilis) outcompete established invasive signal crayfish (Pacifastacus leniusculus)",
+   "journal": "Marine and Freshwater Behaviour and Physiology DOI: 10.1080/10236244.2015.1109181",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "Competition between invasive crayfish affects abundance and use o shelter",
+   "level": "Individual/Population",
+   "outcome": "Resource/ Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Orconectes virilis, Pacifastacus leniusculus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 67.882
+  },
+  {
+   "row": 195,
+   "authors": "Takagi et al",
+   "year": 2016,
+   "title": "Invasion of the redback spider Latrodectus hasseltii (Araneae: Theridiidae) into human-modified sand dune ecosystems in Japan",
+   "journal": "Applied Entomology and Zoology 51, 43-51",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "Exotic spider uses exotic plant as habitat",
+   "level": "Population",
+   "outcome": "Abundance",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Latrodectus hasseltii, Yucca gloriosa",
+   "continents": [
+    "Asia"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 196,
+   "authors": "Griffen",
+   "year": 2016,
+   "title": "Scaling the consequences of interactions between invaders from the indivdual to the population level",
+   "journal": "Ecology and Evolution 6, 1769-1777",
+   "verdict": "Questioned",
+   "interaction": "A - B",
+   "effect": "one exotic contribues to population decline of other",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Carcinus maenas, Hemigrapsus sanguineus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 197,
+   "authors": "Chollet et al",
+   "year": 2016,
+   "title": "Positive plant and bird diversity response to experimental deer population reduction after decades of uncontrolled browsing",
+   "journal": "Diversity and Distributions 22, 274-287",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "reductions in exotic plants abundance following a reduction in exotic herbivory.",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Cirsium vulgare, Senecio sylvaticus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Field",
+   "weight": 221.703
+  },
+  {
+   "row": 198,
+   "authors": "Rosewarne et al",
+   "year": 2016,
+   "title": "Feeding behaviour, predatory functional response and trophic interactions of the invasive Chinese mitten crab (Eriocheir sinensis) and signal crayfish (Pacifastacus leniusculus)",
+   "journal": "Freshwater Biology 61, 426-443",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "Presence of the decapods in sympatry caused a trophic cascade",
+   "level": "Community",
+   "outcome": "Impact",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Eriocheir sinensis, Pacifastacus leniusculus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Enclosure",
+   "weight": 101.823
+  },
+  {
+   "row": 199,
+   "authors": "Henriksson et al",
+   "year": 2016,
+   "title": "Strong invaders are strong defenders - implications for the resistance of invaded communities",
+   "journal": "Ecology Letters 19, 487-494",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "species’ invasion success was positively correlated with their defence capacity and impact, suggesting that these communities will develop stronger resistance",
+   "level": "Individual",
+   "outcome": "Survival, Growth and or Reproduction",
+   "taxa": [
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 26,
+   "species": "see paper",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 81.584
+  },
+  {
+   "row": 200,
+   "authors": "Oldfield & Evans",
+   "year": 2016,
+   "title": "Twelve years of repeated wild hog activity promotes population maintenance of na invasive clonal plant in a coastal dune ecosystem",
+   "journal": "Ecology and Evolution 6, 2569-2578",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "disturbed areas by a exotic increased density of a exotic plant and reduced natives",
+   "level": "Population",
+   "outcome": "Abundance and or Density/Impact on native species",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Sus scrofa, Cyperus esculentus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 201,
+   "authors": "Slapansky et al",
+   "year": 2016,
+   "title": "Early life stages of exotic gobiids as new hosts for unionid glochidia",
+   "journal": "Freshwater Biology 61, 979-990",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "presence of exotic host facilitating establishment of exotic parasite",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Neogobius melanostomus, Proterorhinus semilunaris, Anodonta woodiana",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 6.928
+  },
+  {
+   "row": 202,
+   "authors": "Freeman et al",
+   "year": 2016,
+   "title": "Estuarine fouling communities are dominated by nonindigenous species in the presence of na invasive crab",
+   "journal": "Biological Invasions 18, 1653-1665",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "exotic predator increase dominance of another exotic",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Crustaceans",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Botrylloides violaceus, Hemigrapsus sanguineus",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Marine",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 181.019
+  },
+  {
+   "row": 203,
+   "authors": "Johnson et al",
+   "year": 2016,
+   "title": "Species diversity, phenology, and temporal flight patterns of Hypothenemus Pygmy Borers (Coleoptera: Curculionidae: Scolytinae) in South Florida",
+   "journal": "Environmental Entomology 0, 1-6",
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "exotic kill plants that serve as habitat/resource for another exotic",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Xylosandrus compactus, Hypothenemus sp.",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "Qualitative",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  },
+  {
+   "row": 204,
+   "authors": "Bobadilla et al",
+   "year": 2016,
+   "title": "Asiatic Callosciurus squirrels as seed dispersers of exotic plants in the Pampas",
+   "journal": "Current Zoology 0, 1-5",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "exotic species disperse viable seeds of two exotic plants",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Plants",
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Callosciurus erythraeus, Morus alba, Casuarina spp",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental & Observational",
+   "setting": "Lab & Field",
+   "weight": 110.851
+  },
+  {
+   "row": 205,
+   "authors": "Kobak et al",
+   "year": 2016,
+   "title": "Conquerors or exiles? Impact of interference competition among invasive Ponto-Caspian gammarideans on their dispersal rates",
+   "journal": "Biological Invasions 18, 1953-1965",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "two exotic competitors stimulate their dispersal",
+   "level": "Individual",
+   "outcome": "Dispersal",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Dikerogammarus villosus, D. haemobaphes and Pontogammarus robustoides",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 10.392
+  },
+  {
+   "row": 206,
+   "authors": "Crego et al",
+   "year": 2016,
+   "title": "A synergistic trio of invasive mammals? Facilitative interactions among beavers, muskrats, and mink at the southern end of the Americas",
+   "journal": "Biological Invasions 18, 1923-1938",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "dam construction by beaver provide habitat for muskrat which in turn eats invasive mink. Mink negatively affect native biota",
+   "level": "Individual",
+   "outcome": "Resource/ Survival, Growth and or Reproduction/Impact on individual",
+   "taxa": [
+    "Mammals",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 3,
+   "species": "Castor canadensis, Ondatra zibethicus, Neovison vison",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial/Freshwater",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 27.713
+  },
+  {
+   "row": 207,
+   "authors": "Beggel et al",
+   "year": 2016,
+   "title": "Synergistic impacts by na invasive amphipod and na invasive fish explain native gammarid extinction",
+   "journal": "BMC Ecology 16-1-13",
+   "verdict": "Supported",
+   "interaction": "A = B",
+   "effect": "exotic species preferentialy preferred native prey which competes with another invader. Native prey was more susceptible to predation in the presence of competing invasive",
+   "level": "Individual",
+   "outcome": "Impact",
+   "taxa": [
+    "Crustaceans",
+    "Any invertebrates",
+    "Fishes",
+    "Any vertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Dikerogammarus villosus, Neogobius melanostomus",
+   "continents": [
+    "Europe"
+   ],
+   "habitat": "Freshwater",
+   "freshwater_only": true,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Lab",
+   "weight": 8.485
+  },
+  {
+   "row": 208,
+   "authors": "Case e al",
+   "year": 2016,
+   "title": "Do high-impact invaders have the strongest negative effects on abundant and functionally similar resident species?",
+   "journal": "Functional Ecology 30, 1447-1453",
+   "verdict": "Questioned",
+   "interaction": "Multi species interaction",
+   "effect": "Aegilops disproportionately tended to replace other exotic annual grasse",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants"
+   ],
+   "n_species": 1,
+   "species": "Aegilops triuncialis",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 128.0
+  },
+  {
+   "row": 209,
+   "authors": "Pereira et al",
+   "year": 2016,
+   "title": "Foraging behavior interactions between two non-native social wasps, Vespula germanica and V. vulgaris (Hymenoptera: Vespidae): implications for invasion success?",
+   "journal": "Journal of Insect Science 16, 1-16",
+   "verdict": "Questioned",
+   "interaction": "A = B",
+   "effect": "one species avoided foraging in the presence of the other but the other ignored the presence of the previous",
+   "level": "Individual",
+   "outcome": "Implicit measure",
+   "taxa": [
+    "Insects",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "Vespula germanica, V. vulgaris",
+   "continents": [
+    "South America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 33.941
+  },
+  {
+   "row": 210,
+   "authors": "O'Loughlin & Green",
+   "year": 2016,
+   "title": "Habitat augmentation drives secondary invasion: na experimental approach to determine the mechanism of invasion success",
+   "journal": "Ecology 97, 2458-2469",
+   "verdict": "Supported",
+   "interaction": "Multi species interaction",
+   "effect": "abundance of exotic snail is facilitated by indirect habitat augmentation as a result of the invasive ant-scale mutualism.",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Molluscs",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 13,
+   "species": "see paper",
+   "continents": [
+    "Australia/Oceania"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Experimental",
+   "setting": "Field",
+   "weight": 461.511
+  },
+  {
+   "row": 211,
+   "authors": "Paudel et al",
+   "year": 2016,
+   "title": "Predicting spatial extent of invasive earthworms on na oceanic island",
+   "journal": null,
+   "verdict": "Supported",
+   "interaction": "A - B",
+   "effect": "presence of earthworms was positively associated non-native plant cover",
+   "level": "Population",
+   "outcome": "Abundance and or Density",
+   "taxa": [
+    "Plants",
+    "Other invertebrates",
+    "Any invertebrates",
+    "Any animals"
+   ],
+   "n_species": 2,
+   "species": "palnts and earthworm",
+   "continents": [
+    "North America"
+   ],
+   "habitat": "Terrestrial",
+   "freshwater_only": false,
+   "evidence_type": "QuantitativeS",
+   "design": "Observational",
+   "setting": "Field",
+   "weight": 5.657
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {"id": "BR", "name":"Biotic resistance hypothesis", "group": 1, "n1":47, "n2":27, "n3":81, "chart_name":"Chart_01.svg", "more_info_chart_name":"More_01.svg", "excel_filename":"Hi-K_Biotic_resistance.xlsx", "x":-360,"y":600},
+    {"id": "DN", "name":"Darwin’s naturalization hypothesis", "group": 2, "n1":13, "n2":7, "n3":20, "chart_name":"Chart_02.svg", "more_info_chart_name":"More_02.svg", "excel_filename":"Hi-K_Darwins_naturalisation.xlsx", "x":600,"y":400},
+    {"id": "DS", "name":"Disturbance hypothesis", "group": 3, "n1":74, "n2":26, "n3":26, "chart_name":"Chart_03.svg", "more_info_chart_name":"More_03.svg", "excel_filename":"Hi-K_Disturbance.xlsx", "x":650,"y":290},
+    {"id": "ER", "name":"Enemy release hypothesis", "group": 4, "n1":66, "n2":54, "n3":43, "chart_name":"Chart_04.svg", "more_info_chart_name":"More_04.svg", "excel_filename":"Hi-K_Enemy_release.xlsx", "x":-100,"y":150},
+    {"id": "EICA", "name":"Evolution of increased competitive ability hypothesis", "group": 5, "n1": 28, "n2":0, "n3":40, "chart_name":"Chart_05.svg", "more_info_chart_name":"More_05.svg", "excel_filename":"Hi-K_Evolution.xlsx","x":100,"y":150},
+    {"id": "IM", "name":"Invasional meltdown hypothesis", "group": 6, "n1": 133, "n2":25, "n3":50, "chart_name":"Chart_06.svg", "more_info_chart_name":"More_06.svg", "excel_filename":"Hi-K_Invasional_meltdown.xlsx", "x":700,"y":350},
+    {"id": "ISH", "name":"Island susceptibility hypothesis", "group": 7, "n1":5, "n2":4, "n3":8, "chart_name":"Chart_07.svg", "more_info_chart_name":"More_07.svg", "excel_filename":"Hi-K_Island_susceptibility.xlsx", "x":450,"y":700},
+    {"id": "LS", "name":"Limiting similarity hypothesis", "group": 8, "n1":19, "n2":4, "n3":10, "chart_name":"Chart_08.svg", "more_info_chart_name":"More_08.svg", "excel_filename":"Hi-K_Limiting_similarity.xlsx", "x":800,"y":750},
+    {"id": "PH", "name":"Phenotypic plasticity hypothesis", "group": 9, "n1":70, "n2":27, "n3":18, "chart_name":"Chart_09.svg", "more_info_chart_name":"More_09.svg", "excel_filename":"Hi-K_Phenotypic_plasticity.xlsx", "x":650,"y":120},
+    {"id": "PP", "name":"Propagule pressure hypothesis", "group": 10, "n1":74, "n2":7, "n3":11, "chart_name":"Chart_10.svg", "more_info_chart_name":"More_10.svg", "excel_filename":"Hi-K_Propagule_pressure.xlsx", "x":500,"y":150},
+    {"id": "SDH", "name":"Shifting defense hypothesis", "group": 11, "n1":38, "n2":0, "n3":30, "chart_name":"Chart_11.svg", "more_info_chart_name":"More_11.svg", "excel_filename":"Hi-K_Shifting_defense.xlsx", "x":0,"y":750},
+    {"id": "TEN", "name":"Tens rule", "group": 12, "n1":46, "n2":0, "n3":56, "chart_name":"Chart_12.svg", "more_info_chart_name":"More_12.svg", "excel_filename":"Hi-K_Tens_rule.xlsx", "x":490,"y":150}
+  ],
+  "links": [
+    {"source": "BR", "target": "EICA", "value": 3},
+    {"source": "BR", "target": "SDH", "value": 3},
+    {"source": "BR", "target": "PH", "value": 3},
+    {"source": "BR", "target": "ISH", "value": 3},
+    {"source": "BR", "target": "DN", "value": 1},
+    {"source": "BR", "target": "ER", "value": 3},
+    {"source": "DN", "target": "LS", "value": 3},
+    {"source": "DN", "target": "SDH", "value": 3},
+    {"source": "DN", "target": "ISH", "value": 3},
+    {"source": "DN", "target": "EICA", "value": 1},
+    {"source": "DN", "target": "PH", "value": 3},
+    {"source": "DN", "target": "IM", "value": 1},
+    {"source": "ER", "target": "PH", "value": 1},
+    {"source": "ER", "target": "EICA", "value": 3},
+    {"source": "EICA", "target": "SDH", "value": 1},
+    {"source": "EICA", "target": "PH", "value": 3},
+    {"source": "EICA", "target": "ISH", "value": 3},
+    {"source": "ISH", "target": "SDH", "value": 1},
+    {"source": "ISH", "target": "PH", "value": 1},
+    {"source": "ISH", "target": "IM", "value": 1},
+    {"source": "PP", "target": "TEN", "value": 3},
+    {"source": "PP", "target": "DS", "value": 1},
+    {"source": "SDH", "target": "LS", "value": 1},
+    {"source": "SDH", "target": "PH", "value": 3},
+    {"source": "TEN", "target": "DS", "value": 1},
+    {"source": "IM", "target": "DS", "value": 3},
+    {"source": "IM", "target": "PH", "value": 1}
+  ],
+  "descr1": [
+    {"id": "BR", "descr1":"An ecosystem with high biodiversity is more resistant against non-native species than an ecosystem with lower biodiversity."},
+    {"id": "DN", "descr1":"The invasion success of non-native species is higher in areas that are poor in closely related species than in areas that are rich in closely related species."},
+    {"id": "DS", "descr1":"The invasion success of non-native species is higher in highly disturbed than in relatively undisturbed ecosystems."},
+    {"id": "ER", "descr1":"The absence of enemies in the exotic range is a cause of invasion success."},
+    {"id": "EICA", "descr1":"After having been released from natural enemies, non-native species will allocate more energy in growth and/or reproduction (this re-allocation is due to genetic changes), which makes them more competitive."},
+    {"id": "IM", "descr1":"The presence of non-native species in an ecosystem facilitates invasion by additional species, increasing their likelihood of survival or ecological impact."},
+    {"id": "ISH", "descr1":"Non-native species are more likely to become established and have major ecological impacts on islands than on continents."},
+    {"id": "LS", "descr1":"The invasion success of non-native species is high if they highly differ from native species, and it is low if they are similar to native species."},
+    {"id": "PH", "descr1":"Invasive species are more phenotypically plastic than non-invasive or native ones."},
+    {"id": "PP", "descr1":"A high propagule pressure (a composite measure consisting of the number of individuals introduced per introduction event and the frequency of introduction events) is a cause of invasion success."},
+    {"id": "SDH", "descr1":"After having been released from natural specialist enemies, non-native species will allocate more energy in cheap (energy-inexpensive) defenses against generalist enemies and less energy in expensive defenses against specialist enemies (this re-allocation is due to genetic changes); the energy gained in this way will be invested in growth and/or reproduction, which makes the non-native species more competitive."},
+    {"id": "TEN", "descr1":"Approximately 10% of species successfully take consecutive steps of the invasion process."}
+  ]
+
+}
+
