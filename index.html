@@ -2,52 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>Invasional meltdown, three ways: one hypothesis across three freshwater studies</title>
   <meta name="description" content="How the invasional meltdown hypothesis is interpreted, operationalized and tested in three freshwater studies, with every claim linked to its page in the paper.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f4c5c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Georgia,serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EIM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5a6e'/%3E%3Cpath d='M6 21c3-4 6-4 9 0s6 4 11-1' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#view">Skip to the views</a>
+  <a class="skip" href="#view">Skip to the content</a>
 
-  <header class="masthead">
-    <p class="kicker">Hi-Knowledge hypothesis · three freshwater studies</p>
-    <h1>Invasional meltdown, three ways</h1>
-    <p class="lede">One sentence of theory, three experiments that each make it mean something different.
-      Every statement below comes with its source: click a page marker to see the verbatim quote and open the paper at that page.</p>
-    <ol class="how-to" aria-label="How to read this page">
-      <li><span class="step" aria-hidden="true">1</span> Read the definition and its two readings.</li>
-      <li><span class="step" aria-hidden="true">2</span> Use <em>Compare</em> for the H-O-C-E table, then <em>Differences</em> for what changes meaning.</li>
-      <li><span class="step" aria-hidden="true">3</span> Click any <span class="chip" aria-hidden="true">p. 6</span> marker for the quote and the PDF page.</li>
-      <li><span class="step" aria-hidden="true">4</span> Every view has its own link: copy the address to share it.</li>
-    </ol>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <p class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Invasional meltdown<span class="brand-sub">, three ways</span></span></p>
+      <nav id="views-nav" class="tabs" aria-label="Views"></nav>
+    </div>
   </header>
 
   <main>
-    <section id="hypothesis" class="hypothesis" aria-labelledby="hyp-title"></section>
-
-    <section id="studies" class="studies" aria-label="The three studies"></section>
-
-    <nav id="views-nav" class="views-nav" aria-label="Views"></nav>
+    <section id="hypothesis" class="hero" aria-labelledby="hyp-title"></section>
     <section id="view" class="view" tabindex="-1"></section>
   </main>
 
   <aside id="panel" class="panel" aria-labelledby="panel-title" hidden>
-    <button class="panel-close" type="button" aria-label="Close source panel">×</button>
+    <div class="panel-grabber" aria-hidden="true"></div>
+    <button class="panel-close" type="button" aria-label="Close source">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
     <div class="panel-body"></div>
   </aside>
 
   <footer class="foot">
-    <h2 class="kicker" id="downloads-title">Download the data</h2>
+    <h2 id="downloads-title">Data</h2>
     <ul class="downloads" aria-labelledby="downloads-title">
-      <li><a href="data/studies.json" download>studies.json <small>H-O-C-E extraction</small></a></li>
-      <li><a href="data/export/studies.jsonld" download>studies.jsonld <small>ORKG-style linked data</small></a></li>
-      <li><a href="data/export/studies.csv" download>studies.csv <small>one row per quote</small></a></li>
-      <li><a href="data/hik_im.json" download>hik_im.json <small>Hi-K expert sheet</small></a></li>
+      <li><a href="data/studies.json" download><b>studies.json</b><span>H-O-C-E extraction</span></a></li>
+      <li><a href="data/export/studies.jsonld" download><b>studies.jsonld</b><span>ORKG-style linked data</span></a></li>
+      <li><a href="data/export/studies.csv" download><b>studies.csv</b><span>One row per quote</span></a></li>
+      <li><a href="data/hik_im.json" download><b>hik_im.json</b><span>Hi-K expert sheet</span></a></li>
     </ul>
-    <p>Every quote is checked against its PDF page by <code>scripts/check_quotes.py</code>; <code>make reproduce</code> rebuilds all of it.
-      Papers are open access and served from this repository under their CC licences.</p>
+    <p>Every quote is checked against its PDF page by <code>scripts/check_quotes.py</code>; <code>make reproduce</code> rebuilds everything.
+      The three papers are open access and served from this repository under their CC licences.</p>
   </footer>
 
   <noscript><p class="noscript">This page renders from JSON and needs JavaScript.</p></noscript>
