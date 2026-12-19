@@ -28,8 +28,41 @@ export function renderBriefing(root, data) {
     h("section", { "aria-labelledby": "use-t" },
       h("h3.sub-title", { id: "use-t" }, "How to use this app"),
       h("ul.plain", {}, b.how_to.map((t) => h("li", {}, t)))),
-    h("section", { "aria-labelledby": "terms-t" },
-      h("h3.sub-title", { id: "terms-t" }, "Terms"),
-      h("dl.terms", {}, [...data.glossary].sort((a, c) => a.term.localeCompare(c.term)).map((t) =>
-        h("div", {}, h("dt", {}, t.term), h("dd", {}, t.def))))));
+    termsSection(data.glossary));
+}
+
+// Terms: a folder-tab row (wraps, then scrolls) under a heading with the filter beside it.
+// WAI-ARIA tabs: Left/Right (and Home/End) move between the visible tabs, only the selected tab is in the tab order.
+function termsSection(glossary) {
+  const terms = [...glossary].sort((a, c) => a.term.localeCompare(c.term));
+  const tabs = terms.map((t, i) => h("button.term-tab", { type: "button", role: "tab", id: `term-tab-${i}`, "aria-controls": "term-panel", tabindex: "-1", "aria-selected": "false" }, t.term));
+  const panel = h("div.term-panel", { role: "tabpanel", id: "term-panel", tabindex: "0" });
+  const visible = () => tabs.filter((b) => !b.hidden);
+  const select = (i, focus) => {
+    tabs.forEach((b, j) => { b.setAttribute("aria-selected", String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    panel.setAttribute("aria-labelledby", `term-tab-${i}`);
+    panel.replaceChildren(h("h4", {}, terms[i].term), h("p", {}, terms[i].def));
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((b, i) => b.addEventListener("click", () => select(i)));
+
+  const count = h("span.term-count", { role: "status" });
+  const filter = h("input", { type: "search", "aria-label": "Filter terms", placeholder: `Filter ${terms.length} terms`, autocomplete: "off",
+    oninput: () => {
+      const q = filter.value.trim().toLowerCase();
+      tabs.forEach((b, i) => { b.hidden = q && !`${terms[i].term} ${terms[i].def}`.toLowerCase().includes(q); });
+      count.textContent = q ? `${visible().length} of ${terms.length}` : "";
+    } });
+  const list = h("div.term-tabs", { role: "tablist", "aria-labelledby": "terms-t" }, tabs);
+  list.addEventListener("keydown", (e) => {
+    const v = visible(), i = v.indexOf(document.activeElement);
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: v.length - 1 }[e.key];
+    if (to == null || i < 0) return;
+    e.preventDefault();
+    select(tabs.indexOf(v[(to + v.length) % v.length]), true);
+  });
+  select(0);
+  return h("section.terms-section", { "aria-labelledby": "terms-t" },
+    h("div.terms-head", {}, h("h3.sub-title", { id: "terms-t" }, "Terms"), filter, count),
+    list, panel);
 }

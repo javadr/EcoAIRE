@@ -24,5 +24,6 @@ export function renderMethod(root, data) {
         ref(data.hypothesis.origin.citation, data.hypothesis.origin.doi),
         data.studies.map((st) => ref(`${st.authors} (${st.year}). ${st.title}. ${st.journal}.`, st.doi)))),
     h("section", { "aria-labelledby": "files-t" }, h("h3.sub-title", { id: "files-t" }, "Data files"),
-      h("ul.plain", {}, FILES.map(([f, t]) => h("li", {}, h("a", { href: f, download: true }, f), ` · ${t}`)))));
+      h("ul.plain", {}, FILES.map(([f, t]) => h("li", {}, h("a", { href: f, download: true }, f), ` · ${t}`))),
+      h("p", {}, "Every quote is checked against its PDF page by ", h("code", {}, "scripts/check_quotes.py"), "; ", h("code", {}, "make reproduce"), " rebuilds everything. The three papers are open access and served from this repository under their CC licences.")));
 }

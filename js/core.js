@@ -42,8 +42,8 @@ export function readState() {
   const raw = decodeURIComponent(location.hash.slice(1));
   if (items.has(raw)) return new URLSearchParams({ view: "compare", item: raw });
   const st = new URLSearchParams(raw);
-  if (!ROUTES.includes(st.get("view"))) st.set("view", "compare");
-  if (st.get("view") === "paper" && !D.studies.some((x) => x.id === st.get("paper"))) st.set("view", "compare");
+  if (!ROUTES.includes(st.get("view"))) st.set("view", "briefing");
+  if (st.get("view") === "paper" && !D.studies.some((x) => x.id === st.get("paper"))) st.set("view", "briefing");
   return st;
 }
 
