@@ -92,6 +92,26 @@ def check():
         if missing := set(d["refs"]) - set(item_ids):
             errors.append(f"difference {d['id']}: unknown refs {sorted(missing)}")
 
+    for pt in data["synthesis"]["points"]:
+        if missing := set(pt["refs"]) - set(item_ids):
+            errors.append(f"synthesis {pt['id']}: unknown refs {sorted(missing)}")
+    lab_ids = {it["id"] for it in data["lab"]["sources"]}
+    for c in data["lab"]["charts"]:
+        for r in c["rows"]:
+            if r["src"] not in lab_ids:
+                errors.append(f"lab {c['id']}: unknown source {r['src']}")
+    for row in data["lab"]["design_rows"]:
+        for c in row["cells"].values():
+            if c["ref"] not in item_ids:
+                errors.append(f"lab design {row['label']}: unknown ref {c['ref']}")
+    for t in data["glossary"]:
+        if not any(t["term"].lower() in str(v).lower() for v in (data["studies"], data["differences"], data["synthesis"])):
+            errors.append(f"glossary term never used: {t['term']}")
+    for row in data["glance"]["rows"]:
+        for c in row["cells"].values():
+            if c.get("ref") and c["ref"] not in item_ids:
+                errors.append(f"glance {row['label']}: unknown ref {c['ref']}")
+
     for path, paper, it in items(data):
         n += 1
         where = f"{path} ({paper})"

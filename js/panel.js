@@ -1,0 +1,70 @@
+import { D, items, setState, studyOf, ui } from "./core.js";
+import { doiHref, h, icon, pdfHref } from "./dom.js";
+import { monogram } from "./parts.js";
+
+// ---- Source panel (side sheet on wide screens, bottom sheet on phones) ---------
+
+export function showPanel(id) {
+  const entry = items.get(id);
+  const panel = document.getElementById("panel");
+  if (!entry) { panel.hidden = true; document.body.classList.remove("sheet-open"); return; }
+  const { item, paper } = entry;
+  const st = studyOf(paper);
+  const loc = item.loc;
+  panel.querySelector(".panel-body").replaceChildren(
+    h("p.panel-study", {}, monogram(st), h("span", {}, `${st.short} · ${item.id}`)),
+    h("h2", { id: "panel-title" }, item.text),
+    h("blockquote.quote", {}, h("p", {}, item.quote)),
+    ...figuresFor(item.id, st),
+    h("dl.where", {},
+      h("div", {}, h("dt", {}, "Page"), h("dd", {}, String(loc.page))),
+      loc.section && h("div", {}, h("dt", {}, "Section"), h("dd", {}, loc.section)),
+      loc.figure && h("div", {}, h("dt", {}, "Figure"), h("dd", {}, loc.figure)),
+      loc.table && h("div", {}, h("dt", {}, "Table"), h("dd", {}, loc.table))),
+    h("div.actions", {},
+      h("a.button", { href: pdfHref(paper, loc.page), target: "_blank", rel: "noopener" }, icon("file-text"), `Open PDF at Page ${loc.page}`),
+      item.url && h("a.button.secondary", { href: item.url, target: "_blank", rel: "noopener" }, icon("external-link"),
+        loc.figure ? `View ${loc.figure}` : loc.table ? `View ${loc.table}` : "View Online"),
+      h("a.button.secondary", { href: doiHref(st.doi), target: "_blank", rel: "noopener" }, icon("book-open"), "Open Article"),
+      copyLinkButton()),
+    h("p.note", {}, "Verbatim quote, checked against this page of the PDF. Section names are ours."),
+  );
+  const wasHidden = panel.hidden;
+  panel.hidden = false;
+  document.body.classList.add("sheet-open");
+  if (wasHidden) panel.querySelector(".panel-close").focus();
+}
+
+// Crops of the cited figure or table (data/figures.json), each linking to its full PDF page.
+function figuresFor(id, st) {
+  const ids = D.figs.items[id] || [];
+  return ids.map((fid) => {
+    const f = D.figs.figures.find((x) => x.id === fid);
+    return h("figure.crop", {},
+      h("a", { href: pdfHref(f.paper, f.page), target: "_blank", rel: "noopener" },
+        h("img", { src: `assets/figures/${f.id}.png`, alt: `${f.label} of ${st.short}, with its caption, cropped from page ${f.page} of the PDF`, loading: "lazy" })),
+      h("figcaption", {}, `${f.label}, page ${f.page} · ${st.short}, ${st.license}`));
+  });
+}
+
+// The hash already holds the open item, so the current URL is a link to this exact quote.
+function copyLinkButton() {
+  const status = h("span.visually-hidden", { role: "status" });
+  const btn = h("button.button.secondary", { type: "button", onclick: async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.replaceChildren(icon("check"), "Link Copied", status);
+      status.textContent = "Link to this quote copied";
+    } catch {
+      // No clipboard (insecure context, denied permission): show the link so it can be copied by hand.
+      btn.replaceWith(h("input.copy-fallback", { value: location.href, readonly: true, "aria-label": "Link to this quote", onfocus: (e) => e.target.select() }));
+    }
+  } }, icon("link"), "Copy Link to This Quote", status);
+  return btn;
+}
+
+export function closePanel() {
+  if (document.getElementById("panel").hidden) return;
+  setState({ item: "" });
+  ui.lastTrigger?.focus();
+}

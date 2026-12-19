@@ -1,0 +1,81 @@
+# Invasional meltdown, three ways
+
+EcoAIRE screening task (TIB, Ref. 44/2026): one hypothesis from the Hi Knowledge Invasion Biology Hypothesis Network, read across three freshwater studies with the H-O-C-E framework. Every extracted claim links to its page, figure or table in the paper.
+
+**Live app (GitHub Pages):** https://javadr.github.io/EcoAIRE/
+
+The app is static HTML, JS and CSS with no build step and no backend.
+
+## Screenshots
+
+| Briefing | Compare | One paper |
+|---|---|---|
+| ![Briefing](assets/screenshots/briefing.png) | ![Compare](assets/screenshots/compare.png) | ![Paper review](assets/screenshots/paper.png) |
+
+| Lab | Differences |
+|---|---|
+| ![Lab](assets/screenshots/lab.png) | ![Differences](assets/screenshots/differences.png) |
+
+## What the app shows
+
+- **Briefing**: the question in two minutes, four questions to ask of any study, one plain-language line per paper, and a glossary. Terms with a dotted underline anywhere in the app show their definition on hover, focus or tap.
+- **Compare**: H-O-C-E rows by study columns, then a cross-study synthesis. Each phrase has a chip that opens the verbatim quote, its figure or table crop, and the PDF at that page.
+- **Paper pages**: per study, the H-O-C-E items, an assessment (verdict and evidence strength), a critical appraisal (design, statistics, reporting checks, validity), the Hi-K expert coding and a rubric.
+- **Differences**: ten differences, each labelled *meaning* (the studies claim different things) or *measurement* (the same claim measured differently).
+- **Lab**: the key numbers behind each verdict re-plotted as dot plots (with a values table), and what counts as a replicate in each study. Every row links to its source passage.
+- **Rubric, Experts, Network**: seven questions on what each study means by "meltdown"; all 208 expert-sheet rows; neighbouring hypotheses.
+- **Method**: how the studies were chosen and read, limits, AI disclosure, references and data files.
+
+## Code layout
+
+`js/app.js` loads the data and routes; `js/core.js` holds shared state and URL-hash state; `js/parts.js` and `js/panel.js` are shared UI pieces (item chips, glossary tooltips, source panel); each tab is one file in `js/views/`.
+
+## Hypothesis and studies
+
+**Invasional meltdown**: "The presence of non-native species in an ecosystem facilitates invasion by additional species, increasing their likelihood of survival or ecological impact" (Hi-Knowledge definition; origin: Simberloff & Von Holle 1999). The sentence has two readings: facilitated establishment and amplified impact.
+
+| | Study | Design | Reading | Our verdict |
+|---|---|---|---|---|
+| A | Beggel et al. 2016 | Lab predation trials | Impact | Supports (conditional) |
+| B | Wundrow et al. 2012 | Field removal experiment | Establishment | Neutral (limited) |
+| C | Burlakova et al. 2014 | Field survey | Impact | Contradicts (indirect) |
+
+## References
+
+- Simberloff D, Von Holle B (1999) Positive interactions of nonindigenous species: invasional meltdown? *Biological Invasions* 1: 21–32. doi:10.1023/A:1010086329619
+- Beggel S, Brandner J, Cerwenka AF, Geist J (2016) Synergistic impacts by an invasive amphipod and an invasive fish explain native gammarid extinction. *BMC Ecology* 16: 32. doi:10.1186/s12898-016-0088-6 (CC BY 4.0)
+- Wundrow EJ, Carrillo J, Gabler CA, Horn KC, Siemann E (2012) Facilitation and competition among invasive plants: a field experiment with alligatorweed and water hyacinth. *PLoS ONE* 7(10): e48444. doi:10.1371/journal.pone.0048444 (CC BY)
+- Burlakova LE, Tulumello BL, Karatayev AY, et al. (2014) Competitive replacement of invasive congeners may relax impact on native species: interactions among zebra, quagga, and native unionid mussels. *PLoS ONE* 9(12): e114926. doi:10.1371/journal.pone.0114926 (CC0)
+- Hi Knowledge, Invasion biology hypothesis network: https://v2020.hi-knowledge.org/invasion-biology/
+
+## Extracted and processed material
+
+| File | Content |
+|---|---|
+| `data/studies.json` | All H-O-C-E items, appraisal, synthesis and differences; the UI renders this file |
+| `data/export/studies.csv`, `studies.jsonld` | One row per quote; ORKG-style linked data |
+| `data/hik_im.json` | The 208 rows of the Hi-K *Invasional meltdown* sheet |
+| `data/raw/` | Untouched Hi-K sheets, network JSON and the three open-access PDFs, with `SHA256SUMS` |
+| `data/figures.json`, `assets/figures/` | Figure and table crops shown in the source panel |
+
+## Methodology (one page)
+
+1. **Hypothesis.** Chose *Invasional meltdown* from the Hi-K network and read its expert sheet (`data/raw/hik-excel/`).
+2. **Studies.** Picked three freshwater studies (each a row of that sheet) that differ in design (lab, field experiment, survey), in the organisms measured, and in what "meltdown" is taken to mean.
+3. **Extraction.** For each study, items were extracted under H, O, C and E. Each item has a paraphrase, a verbatim quote of at most 45 words, and a location (page, section, figure, table). `scripts/check_quotes.py` fails the build if any quote is absent from its cited PDF page.
+4. **Appraisal.** Per study, notes on design, replication, analysis and validity, each tied to a quote. Items marked **Ours** are our own reading or recomputation (for example p-values recomputed from reported F and df, approximate confidence intervals for Cohen's d). Verdict and evidence strength are also ours; the Hi-K verdict is shown beside them with a statement of agreement.
+5. **Differences.** Each difference is classified as *meaning* (the studies make different claims under one name) or *measurement* (one claim, measured differently), using the seven-question rubric.
+6. **Reproducibility.** `make reproduce` re-verifies source checksums, rebuilds `hik_im.json`, re-checks every quote and regenerates the exports, failing on any difference. `make serve` runs the app at http://localhost:8000.
+
+**Limits.** The rubric and verdicts are interpretive and marked as drafts for the author to own. Recomputed p-values assume the reported test statistics are correct. Burlakova et al. p-values were not recomputed. The PDF text layer renders some symbols wrongly ("=" as "5", "−" as "2"); quotes keep the PDF's own characters.
+
+## AI-assisted tools
+
+Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and this README. The author reviews and takes responsibility for the content; quotes are machine-checked against the PDFs, but interpretive judgements (verdicts, rubric, appraisal) need human review.
+
+## Run locally
+
+```
+make serve   # http://localhost:8000
+make         # verify sources, check quotes, export
+```

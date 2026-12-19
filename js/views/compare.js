@@ -1,0 +1,54 @@
+import { D, FACETS, items, studyOf } from "../core.js";
+import { h, icon } from "../dom.js";
+import { chip, facetBadge, gloss, monogram, paperHref, verdictMark } from "../parts.js";
+
+// One aligned table: H-O-C-E rows x study columns, one short phrase per cell (ORKG comparison
+// pattern). Each phrase cites the item it was condensed from; the full items live on the paper pages.
+export function renderCompare(root, studies, hik) {
+  const { readings } = D.data.hypothesis;
+  const scale = D.data.meta.strength_scale;
+  const ref = (id) => items.get(id).item;
+  const td = (st, ...content) => h("td", { "data-study": st.id }, h("span.cell-study", { "aria-hidden": "true" }, monogram(st)), ...content);
+  const phrase = (st, c) => c.ref
+    ? td(st, h("span", { id: `item-${c.ref}`, "data-item": c.ref }, c.text), " ", chip(c.ref, ref(c.ref).loc))
+    : td(st, c.text);
+  const row = (label, cells, note) => h("tr", {}, h("th", { scope: "row" }, h("span.dim-label", {}, label), note && h("span.dim-q", {}, note)), cells);
+  const group = (key) => {
+    const [, name, question] = FACETS.find(([k]) => k === key);
+    return h("tr.facet-row", {}, h("th", { scope: "rowgroup", colspan: String(studies.length + 1) },
+      h("span.facet-row-head", {}, facetBadge(key), h("span", {}, `${key} · ${name}`), h("span.dim-q", {}, question))));
+  };
+  const rows = (key) => D.data.glance.rows.filter((r) => r.facet === key)
+    .map((r) => row(r.label, studies.map((st) => phrase(st, r.cells[st.id])), !r.cells[studies[0].id].ref && "Our coding"));
+
+  const table = h("table.glance", {},
+    h("caption.visually-hidden", {}, "The three studies compared by hypothesis, operationalization, context and evidence"),
+    h("thead", {}, h("tr", {}, h("td"), studies.map((st) => h("th", { scope: "col", "data-study": st.id },
+      h("a.glance-study", { href: paperHref(st) }, monogram(st),
+        h("span", {}, h("b", {}, st.short), h("small", {}, st.setting)), icon("chevron-right", "icon chevron")))))),
+    h("tbody", {},
+      group("H"),
+      row("Reading tested", studies.map((st) => {
+        const r = readings.find((x) => x.id === st.reading);
+        return td(st, h("mark.reading-mark", { "data-reading": r.id }, r.label));
+      })),
+      rows("H"), group("O"), rows("O"), group("C"), rows("C"), group("E"),
+      row("Verdict", studies.map((st) => td(st, verdictMark(st.E.verdict), " ", h("span.strength-tag", { title: scale[st.E.strength] }, st.E.strength))), "Strength: our appraisal"),
+      rows("E"),
+      row("Hi-K experts", studies.map((st) => td(st, h("b", {}, hik.get(st.hik_row).verdict), h("span.dim-q", {}, `We agree: ${st.hik_agreement.agree}`))), "Expert sheet verdict")),
+    h("tfoot", {}, h("tr", {}, h("td"), studies.map((st) => td(st,
+      h("a.glance-open", { href: paperHref(st) }, `Full review of ${st.short}`, icon("chevron-right")))))));
+
+  root.replaceChildren(
+    h("div.view-head", {},
+      h("h2.section-title", {}, "The three studies side by side"),
+      h("p.intro", {}, "Read across a row to compare. Each phrase is ours, condensed from a passage; tap its page number for the quote. Open a study for every extracted item.")),
+    h("div.glance-wrap", {}, table),
+    h("section.synthesis", { "aria-labelledby": "syn-t" },
+      h("h2.section-title", { id: "syn-t" }, "Reading the three together"),
+      h("p.intro", {}, D.data.synthesis.note),
+      h("ol.syn-list", {}, D.data.synthesis.points.map((pt) => h("li", { id: `syn-${pt.id}` },
+        h("h3", {}, pt.title), h("p", {}, gloss(pt.text)),
+        h("ul.items", {}, pt.refs.map((id) => { const { item, paper } = items.get(id); return h("li.item", {},
+          h("span.cell-study", { "aria-hidden": "true" }, monogram(studyOf(paper) || studies[0])), h("span.item-text", {}, gloss(item.text)), " ", chip(id, item.loc)); })))))));
+}

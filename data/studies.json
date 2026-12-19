@@ -774,6 +774,10 @@
     "beggel2016": {"text": "Lab aquaria, with and without shelter (pebbles).", "ref": "A-O4"},
     "wundrow2012": {"text": "16 plots, four per treatment, over eight weeks.", "ref": "B-O6"},
     "burlakova2014": {"text": "Survey of 198 sites in 2011–2012.", "ref": "C-O4"}}},
+   {"facet": "O", "label": "Statistical test", "cells": {
+    "beggel2016": {"text": "Factorial ANOVA on rank-transformed % eaten (trial type × shelter).", "ref": "A-Q3"},
+    "wundrow2012": {"text": "Repeated-measures ANCOVA on sqrt area, then contrasts and Cohen's d.", "ref": "B-Q3"},
+    "burlakova2014": {"text": "t-tests on logit-transformed location means; Friedman ANOVA for 1990s vs now.", "ref": "C-Q3"}}},
    {"facet": "C", "label": "Setting", "cells": {
     "beggel2016": {"text": "Upper Danube: the amphipod arrived about a decade before the goby.", "ref": "A-C1"},
     "wundrow2012": {"text": "Tidal bayou in Texas with strong water-level swings.", "ref": "B-C1"},
@@ -786,10 +790,576 @@
     "beggel2016": {"text": "Individuals, over hours."},
     "wundrow2012": {"text": "Plant patches, over weeks."},
     "burlakova2014": {"text": "Mussel populations, over decades."}}},
+   {"facet": "E", "label": "Main limitation", "cells": {
+    "beggel2016": {"text": "Half as many native prey in mixed trials: interaction vs density effect not separable.", "ref": "A-C6"},
+    "wundrow2012": {"text": "Four plots per group, one bayou: effect sizes imprecise (our 95% CIs are wide).", "ref": "B-Q4"},
+    "burlakova2014": {"text": "Dominant species is confounded with lake identity and history.", "ref": "C-Q1"}}},
    {"facet": "E", "label": "Key result", "cells": {
     "beggel2016": {"text": "With shelter, 8.6% → 27.3% of native prey eaten; trial type alone not significant (p = 0.112).", "ref": "A-E2"},
     "wundrow2012": {"text": "Alligatorweed boosts hyacinth growth (d = +3.76) but hinders its establishment (d = −2.70).", "ref": "B-E1"},
     "burlakova2014": {"text": "About ten times less mussel mass attached where quagga dominates.", "ref": "C-E2"}}}
+  ]
+ },
+  "glossary": [
+   {
+    "term": "superadditive",
+    "def": "The combined effect of two invaders is larger than the sum of their separate effects. This is what 'meltdown' means in the impact reading."
+   },
+   {
+    "term": "subadditive",
+    "def": "The combined effect of two invaders is smaller than the sum of their separate effects."
+   },
+   {
+    "term": "invasional interference",
+    "def": "The opposite of meltdown: two invaders affect each other negatively, which lowers their success and possibly their combined effect on natives."
+   },
+   {
+    "term": "simple facilitation",
+    "def": "One species helps another, but not the mutual, community-level pattern that study B requires before it calls something a meltdown."
+   },
+   {
+    "term": "substitutive design",
+    "def": "The total number of animals per tank is held constant, so adding one species means fewer of the other. Effects of the added species and of lower density cannot be told apart."
+   },
+   {
+    "term": "Cohen's d",
+    "def": "The difference between two group means, in units of their pooled standard deviation. By convention about 0.8 or more counts as large."
+   },
+   {
+    "term": "ANCOVA",
+    "def": "An analysis of variance that also adjusts for a continuous covariate, here the starting abundance of each plant in a plot."
+   },
+   {
+    "term": "D/U",
+    "def": "Dreissenid-to-unionid ratio: the wet weight of mussels attached to a native mussel divided by the weight of that native mussel."
+   },
+   {
+    "term": "unionid",
+    "def": "A native freshwater mussel of the family Unionidae. Here they are the hosts that the invasive zebra and quagga mussels attach to."
+   },
+   {
+    "term": "Manly's",
+    "def": "Manly's alpha is a prey-selectivity index. With two prey types, 0.5 means no preference and values above 0.5 mean the first type is preferred."
+   },
+   {
+    "term": "space-for-time",
+    "def": "Comparing places at different stages, such as lakes dominated by different species, as a stand-in for following one place through time."
+   }
+  ],
+  "briefing": {
+   "lede": "Invasional meltdown asks a simple question with a slippery answer: when one non-native species is already present, do others find it easier to invade, or do they do more damage? Three freshwater studies take it on in three different ways, and they do not even agree on what would count as a meltdown.",
+   "look_for": [
+    {
+     "title": "What is varied?",
+     "text": "Does the study add the second invader, remove it, or only compare places where it differs?"
+    },
+    {
+     "title": "Whose success is measured?",
+     "text": "The other invader (does it establish and grow?) or the native community (is it harmed more?)"
+    },
+    {
+     "title": "What would count as a meltdown?",
+     "text": "One-way help, mutual help, or amplified harm to natives. The studies set this bar differently."
+    },
+    {
+     "title": "How far can the design carry it?",
+     "text": "Replicates, controls, scale and duration decide how much a result can bear."
+    }
+   ],
+   "papers": {
+    "beggel2016": {
+     "question": "Does an invasive amphipod make a native amphipod easier prey for an invasive fish?",
+     "answer": "Yes, when shelter is available (8.6% to 27.3% of native prey eaten); no significant difference without shelter.",
+     "refs": [
+      "A-E2",
+      "A-E3"
+     ]
+    },
+    "wundrow2012": {
+     "question": "Do two invasive water plants help each other?",
+     "answer": "One direction only: alligatorweed slows hyacinth's arrival (d = -2.70) but boosts its growth (d = +3.76), while hyacinth suppresses alligatorweed. The authors conclude this is not a meltdown.",
+     "refs": [
+      "B-E1",
+      "B-E5"
+     ]
+    },
+    "burlakova2014": {
+     "question": "After one invasive mussel replaced another, are native mussels better or worse off?",
+     "answer": "Better off: attached mussel mass is about ten times lower where quagga mussels dominate. The authors read this as the opposite of meltdown.",
+     "refs": [
+      "C-E2",
+      "C-E4"
+     ]
+    }
+   },
+   "how_to": [
+    "Compare puts the three studies in one table. Each phrase ends in a page chip that opens the verbatim quote, the figure or table crop, and the PDF at that page.",
+    "Click a paper pill in the top bar for a full review of one study, including a critical appraisal of its design and statistics.",
+    "Differences sorts the contrasts into meaning (different claims) and measurement (same claim, measured differently).",
+    "Lab re-plots the key numbers behind each verdict. Every point links to its source.",
+    "Terms with a dotted underline have a short definition on hover, focus or tap."
+   ]
+  },
+  "lab": {
+   "intro": "The numbers behind each study's headline result, re-plotted on one visual scheme. Values are copied from the papers. Intervals marked 'ours' are our own computation. Each row links to the passage it comes from.",
+   "sources": [
+    {
+     "id": "L-A1",
+     "paper": "beggel2016",
+     "text": "Share of G. pulex eaten with shelter: 8.6 ± 12.8 % (single) and 27.3 ± 18.2 % (mixed).",
+     "quote": "Gobies consumed 8.6 ± 12.8 (mean ± SD) percent of G. pulex in single trials and 27.3 ± 18.2 percent of G. pulex when held together with D. villosus.",
+     "loc": {
+      "page": 6,
+      "section": "Results",
+      "figure": "Fig. 2b"
+     },
+     "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
+    },
+    {
+     "id": "L-A2",
+     "paper": "beggel2016",
+     "text": "Share of G. pulex eaten without shelter: 37 ± 14.7 % (single) and 58.2 ± 24.9 % (mixed).",
+     "quote": "Neogobius melanostomus consumed 37 ± 14.7 (mean ± SD) and 58.2 ± 24.9 % of G. pulex, respectively.",
+     "loc": {
+      "page": 6,
+      "section": "Results",
+      "figure": "Fig. 2a"
+     },
+     "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
+    },
+    {
+     "id": "L-B1",
+     "paper": "wundrow2012",
+     "text": "Effect of alligatorweed on hyacinth establishment: d = -2.70 (the PDF text prints the minus sign as '2').",
+     "quote": "The magnitude of the negative effect of alligatorweed presence on hyacinth establishment (Cohen's d = 22.70)",
+     "loc": {
+      "page": 3,
+      "section": "Results",
+      "figure": "Fig. 1A-B",
+      "table": "Table 1"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0048444.g002"
+    },
+    {
+     "id": "L-B2",
+     "paper": "wundrow2012",
+     "text": "Effect of alligatorweed on hyacinth patch growth: d = +3.76.",
+     "quote": "was not as large as its positive effect on hyacinth patch growth (Cohen's d = +3.76)",
+     "loc": {
+      "page": 3,
+      "section": "Results",
+      "figure": "Fig. 1A-B",
+      "table": "Table 1"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0048444.g002"
+    },
+    {
+     "id": "L-B3",
+     "paper": "wundrow2012",
+     "text": "Effect of hyacinth and lettuce on alligatorweed establishment: d = +0.64.",
+     "quote": "The weak relationship between hyacinth and lettuce presence and alligatorweed establishment (Cohen's d = +0.64)",
+     "loc": {
+      "page": 4,
+      "section": "Results",
+      "figure": "Fig. 1C-D",
+      "table": "Table 1"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0048444.g002"
+    },
+    {
+     "id": "L-B4",
+     "paper": "wundrow2012",
+     "text": "Effect of hyacinth and lettuce on alligatorweed patch growth: d = -2.53 (printed as '22.53').",
+     "quote": "was not nearly as large as the negative effect of hyacinth and lettuce on patch growth (Cohen's d = 22.53)",
+     "loc": {
+      "page": 4,
+      "section": "Results",
+      "figure": "Fig. 1C-D",
+      "table": "Table 1"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0048444.g002"
+    },
+    {
+     "id": "L-C1",
+     "paper": "burlakova2014",
+     "text": "Share of unionids infested, per waterbody (Table 1 row).",
+     "quote": "Infested unionids 33.3% 29.1% 45.8% 97.8% 97.3% 90.8% 85.2%",
+     "loc": {
+      "page": 5,
+      "section": "Results",
+      "table": "Table 1"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t001"
+    },
+    {
+     "id": "L-C2",
+     "paper": "burlakova2014",
+     "text": "Median dreissenid-to-unionid weight ratio (D/U), per waterbody (Table 1 row; not reported for the Detroit River).",
+     "quote": "median (sample size) 0.005 (178) 0.019 (295) 0.38 (169) 0.670 (22) 0.718 (34) 0.350 (45) n.r.",
+     "loc": {
+      "page": 5,
+      "section": "Results",
+      "table": "Table 1"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t001"
+    }
+   ],
+   "charts": [
+    {
+     "id": "lab-A",
+     "paper": "beggel2016",
+     "title": "Native amphipod eaten by the goby",
+     "unit": "% of G. pulex eaten, mean ± SD (bars clipped at 0)",
+     "domain": [
+      0,
+      100
+     ],
+     "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+     ],
+     "groups": [
+      "Single species",
+      "Mixed with D. villosus"
+     ],
+     "note": "Mixed trials held half as many G. pulex (A-C6), so the gap is not a clean interaction estimate. Only the shelter contrast was significant.",
+     "rows": [
+      {
+       "label": "No shelter, single",
+       "value": 37,
+       "sd": 14.7,
+       "group": 0,
+       "src": "L-A2"
+      },
+      {
+       "label": "No shelter, mixed",
+       "value": 58.2,
+       "sd": 24.9,
+       "group": 1,
+       "src": "L-A2"
+      },
+      {
+       "label": "Shelter, single",
+       "value": 8.6,
+       "sd": 12.8,
+       "group": 0,
+       "src": "L-A1"
+      },
+      {
+       "label": "Shelter, mixed",
+       "value": 27.3,
+       "sd": 18.2,
+       "group": 1,
+       "src": "L-A1"
+      }
+     ]
+    },
+    {
+     "id": "lab-B", "dec": 2,
+     "paper": "wundrow2012",
+     "title": "Effect sizes of removing the other plant group",
+     "unit": "Cohen's d, with approximate 95% CI (ours: large-sample formula, n = 4 plots per group)",
+     "domain": [
+      -6,
+      7
+     ],
+     "ticks": [
+      -6,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      6
+     ],
+     "zero": true,
+     "groups": [
+      "Alligatorweed present vs removed (effect on hyacinth)",
+      "Hyacinth and lettuce present vs removed (effect on alligatorweed)"
+     ],
+     "note": "The paper reports no intervals. Positive d is a benefit to the focal plant. The intervals are wide, so only the direction of the three large effects is secure.",
+     "rows": [
+      {
+       "label": "Hyacinth establishment",
+       "value": -2.7,
+       "lo": -4.6,
+       "hi": -0.8,
+       "group": 0,
+       "src": "L-B1"
+      },
+      {
+       "label": "Hyacinth patch growth",
+       "value": 3.76,
+       "lo": 1.5,
+       "hi": 6.1,
+       "group": 0,
+       "src": "L-B2"
+      },
+      {
+       "label": "Alligatorweed establishment",
+       "value": 0.64,
+       "lo": -0.8,
+       "hi": 2.1,
+       "group": 1,
+       "src": "L-B3"
+      },
+      {
+       "label": "Alligatorweed patch growth",
+       "value": -2.53,
+       "lo": -4.4,
+       "hi": -0.7,
+       "group": 1,
+       "src": "L-B4"
+      }
+     ]
+    },
+    {
+     "id": "lab-C1",
+     "paper": "burlakova2014",
+     "title": "Native mussels carrying zebra or quagga mussels",
+     "unit": "% of unionids infested (no interval reported)",
+     "domain": [
+      0,
+      100
+     ],
+     "ticks": [
+      0,
+      25,
+      50,
+      75,
+      100
+     ],
+     "groups": [
+      "Quagga-dominated",
+      "Zebra-dominated"
+     ],
+     "note": "Dominance is confounded with lake (2 quagga-dominated lakes against 5 zebra-dominated waterbodies) and the samples are very unequal (27 to 1,914 unionids).",
+     "rows": [
+      {
+       "label": "Lake Erie",
+       "value": 33.3,
+       "group": 0,
+       "src": "L-C1"
+      },
+      {
+       "label": "Lake Ontario",
+       "value": 29.1,
+       "group": 0,
+       "src": "L-C1"
+      },
+      {
+       "label": "Lake St. Clair",
+       "value": 45.8,
+       "group": 1,
+       "src": "L-C1"
+      },
+      {
+       "label": "Burt Lake",
+       "value": 97.8,
+       "group": 1,
+       "src": "L-C1"
+      },
+      {
+       "label": "Douglas Lake",
+       "value": 97.3,
+       "group": 1,
+       "src": "L-C1"
+      },
+      {
+       "label": "Lake Paradise",
+       "value": 90.8,
+       "group": 1,
+       "src": "L-C1"
+      },
+      {
+       "label": "Detroit River",
+       "value": 85.2,
+       "group": 1,
+       "src": "L-C1"
+      }
+     ]
+    },
+    {
+     "id": "lab-C2", "dec": 3,
+     "paper": "burlakova2014",
+     "title": "Weight of attached mussels relative to the host",
+     "unit": "Median D/U ratio (1 = attached mussels weigh as much as the host)",
+     "domain": [
+      0,
+      1
+     ],
+     "ticks": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+     ],
+     "groups": [
+      "Quagga-dominated",
+      "Zebra-dominated"
+     ],
+     "note": "Medians; the paper uses medians because the distribution is strongly skewed. The Detroit River value is not reported.",
+     "rows": [
+      {
+       "label": "Lake Erie",
+       "value": 0.005,
+       "group": 0,
+       "src": "L-C2"
+      },
+      {
+       "label": "Lake Ontario",
+       "value": 0.019,
+       "group": 0,
+       "src": "L-C2"
+      },
+      {
+       "label": "Lake St. Clair",
+       "value": 0.38,
+       "group": 1,
+       "src": "L-C2"
+      },
+      {
+       "label": "Burt Lake",
+       "value": 0.67,
+       "group": 1,
+       "src": "L-C2"
+      },
+      {
+       "label": "Douglas Lake",
+       "value": 0.718,
+       "group": 1,
+       "src": "L-C2"
+      },
+      {
+       "label": "Lake Paradise",
+       "value": 0.35,
+       "group": 1,
+       "src": "L-C2"
+      }
+     ]
+    }
+   ],
+   "design_rows": [
+    {
+     "label": "Replicate (unit)",
+     "cells": {
+      "beggel2016": {
+       "text": "One aquarium trial with one goby",
+       "ref": "A-Q1"
+      },
+      "wundrow2012": {
+       "text": "One 3-m shoreline plot, n = 4 per treatment",
+       "ref": "B-Q1"
+      },
+      "burlakova2014": {
+       "text": "One location mean (7 waterbodies)",
+       "ref": "C-Q3"
+      }
+     }
+    },
+    {
+     "label": "Raw sample",
+     "cells": {
+      "beggel2016": {
+       "text": "40 amphipods per tank, 3 h",
+       "ref": "A-O5"
+      },
+      "wundrow2012": {
+       "text": "16 plots, 8 weeks",
+       "ref": "B-O4"
+      },
+      "burlakova2014": {
+       "text": "4,329 unionids, 198 sites",
+       "ref": "C-O4"
+      }
+     }
+    },
+    {
+     "label": "Main test",
+     "cells": {
+      "beggel2016": {
+       "text": "Aligned-rank factorial ANOVA",
+       "ref": "A-Q3"
+      },
+      "wundrow2012": {
+       "text": "Repeated-measures ANCOVA, Cohen's d",
+       "ref": "B-Q3"
+      },
+      "burlakova2014": {
+       "text": "t-tests on logit location means",
+       "ref": "C-Q3"
+      }
+     }
+    }
+   ]
+  },
+  "method": {
+   "steps": [
+    {
+     "title": "Hypothesis",
+     "text": "Chose Invasional meltdown from the Hi-K network and read its expert sheet."
+    },
+    {
+     "title": "Studies",
+     "text": "Picked three freshwater studies, each a row of that sheet, that differ in design (lab, field experiment, survey), in what is measured, and in what 'meltdown' is taken to mean."
+    },
+    {
+     "title": "Extraction",
+     "text": "Items were extracted under H, O, C and E, each with a paraphrase, a verbatim quote of at most 45 words and a location. A script fails if a quote is not on its cited PDF page."
+    },
+    {
+     "title": "Appraisal",
+     "text": "Per study, notes on design, replication, analysis and validity, each tied to a quote. 'Ours' marks our own reading or recomputation. Verdicts and strengths are ours, shown beside the Hi-K verdict."
+    },
+    {
+     "title": "Differences",
+     "text": "Each difference is classed as meaning (different claims under one name) or measurement (one claim, measured differently), using the seven-question rubric."
+    },
+    {
+     "title": "Reproducibility",
+     "text": "make reproduce re-verifies source checksums, rebuilds the expert-sheet extract, re-checks every quote and regenerates the exports."
+    }
+   ],
+   "limits": "The rubric and verdicts are interpretive and marked as drafts. Recomputed p-values assume the reported test statistics are right, and Burlakova et al. p-values were not recomputed. The PDF text layer prints some symbols wrongly ('=' as '5', minus as '2'); quotes keep the PDF's own characters.",
+   "ai": "Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and the README. The author reviews and takes responsibility for the content. Quotes are machine-checked against the PDFs; interpretive judgements need human review."
+  },
+ "synthesis": {
+  "note": "Our reading of the three studies together. Each point cites the items it rests on; 'ours' parts are inference, not statements from the papers.",
+  "points": [
+   {
+    "id": "S1",
+    "title": "No study tests the whole claim",
+    "text": "A measures only the impact step (one native species, individual level, hours). B tests invader-on-invader effects in both directions, but at plot scale over eight weeks. C does not test an interaction at all: it compares how heavily each invader fouls native mussels and tracks change over decades. The studies each cover a different piece of the hypothesis.",
+    "refs": ["A-E6", "B-C3", "C-H3"]
+   },
+   {
+    "id": "S2",
+    "title": "The verdicts do not share a scale",
+    "text": "A's 'supports' rests on one significant interaction, present only with shelter. B's 'neutral' combines facilitation one way with competition the other. C's 'contradicts' is inferred from a trait difference between congeners. A and C use the same impact reading yet reach opposite verdicts, so the reading alone does not explain the split; design strength differs too.",
+    "refs": ["A-E3", "B-E1", "B-E2", "C-E2", "C-Q6"]
+   },
+   {
+    "id": "S3",
+    "title": "The authors' bars for 'meltdown' differ",
+    "text": "B requires mutual, community-level facilitation and so rejects meltdown. A calls an individual-level synergy 'in line with' ecosystem-scale meltdown. By B's bar, A would not qualify either (our inference); by A's bar, B's one-way facilitation might (our inference). The verdicts are therefore partly a product of each paper's definition.",
+    "refs": ["X-1", "B-H3", "A-E7", "B-E5"]
+   },
+   {
+    "id": "S4",
+    "title": "Replicates are trials, plots and locations",
+    "text": "The number of animals is not the number of replicates: A's unit is the aquarium trial, B's the 3-m plot (four per treatment), C's the location mean. Large animal counts in A and C do not make the inference stronger than the number of independent units allows.",
+    "refs": ["A-Q1", "B-O6", "C-Q3"]
+   },
+   {
+    "id": "S5",
+    "title": "Reporting slips do not change the conclusions",
+    "text": "Recomputing p-values from the reported F and df exposed typos in Beggel et al. and Wundrow et al. (we did not do this for Burlakova et al.). None flips a significance call; they are worth knowing when quoting numbers.",
+    "refs": ["A-Q5", "A-Q6", "B-Q5"]
+   }
   ]
  },
  "differences": [
