@@ -28,7 +28,7 @@ The app is static HTML, JS and CSS with no build step and no backend.
 
 ## Code layout
 
-`js/app.js` loads the data and routes; `js/core.js` holds shared state and URL-hash state; `js/parts.js` and `js/panel.js` are shared UI pieces (item chips, glossary tooltips, source panel); each tab is one file in `js/views/`.
+`js/app.js` renders the current route and top bar; `js/store.js` loads the data and indexes items; `js/router.js` holds the URL-hash state and navigation; `js/constants.js` holds labels and routes; `js/parts.js` and `js/panel.js` are shared UI pieces (item chips, glossary tooltips, source panel); each tab is one file in `js/views/`.
 
 ## Hypothesis and studies
 

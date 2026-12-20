@@ -1,6 +1,7 @@
 // Lab: the numbers behind each verdict, re-plotted as dot plots built from plain HTML, each row linked to its source.
 import { h } from "../dom.js";
-import { items, setState, studyOf, ui } from "../core.js";
+import { openItem } from "../router.js";
+import { items, itemsOf, studyOf } from "../store.js";
 import { chip, gloss, monogram, paperHref } from "../parts.js";
 
 const num = (v, dec) => dec == null ? String(v) : v.toFixed(dec).replace("-", "−");
@@ -60,7 +61,7 @@ function chart(c) {
 function citationMap(studies, note) {
   const FACET = { H: "Hypothesis", O: "Operationalization", C: "Context", E: "Evidence", Q: "Appraisal" };
   const strip = (st) => {
-    const all = [...st.H, ...Object.values(st.O).flat(), ...st.C, ...st.E.items, ...st.appraisal];
+    const all = itemsOf(st);
     const pages = Array.from({ length: st.pdf_pages }, (_, i) => i + 1);
     return h("div.cmap", { "data-study": st.id },
       h("p.brief-study", {}, monogram(st), h("a", { href: paperHref(st) }, st.short), h("small", {}, `${all.length} items, ${st.pdf_pages} pages`)),
@@ -69,7 +70,7 @@ function citationMap(studies, note) {
         all.filter((it) => it.loc.page === pg).map((it) => {
           const f = it.id.split("-")[1][0];
           return h("button.cmap-item", { type: "button", "aria-controls": "panel", "data-facet": f, title: `${it.id} · ${FACET[f]} · ${it.loc.section}`,
-            "aria-label": `${FACET[f]} item ${it.id}, page ${pg}`, onclick: (e) => { ui.lastTrigger = e.currentTarget; setState({ item: it.id }); } }, f);
+            "aria-label": `${FACET[f]} item ${it.id}, page ${pg}`, onclick: (e) => openItem(it.id, e.currentTarget) }, f);
         })))));
   };
   return h("section", { "aria-labelledby": "cmap-t" },

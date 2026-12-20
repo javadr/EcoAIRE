@@ -1,12 +1,14 @@
-import { D, FACETS, items, studyOf } from "../core.js";
+import { FACETS } from "../constants.js";
+import { items, studyOf } from "../store.js";
 import { h, icon } from "../dom.js";
 import { chip, facetBadge, gloss, monogram, paperHref, verdictMark } from "../parts.js";
 
 // One aligned table: H-O-C-E rows x study columns, one short phrase per cell (ORKG comparison
 // pattern). Each phrase cites the item it was condensed from; the full items live on the paper pages.
-export function renderCompare(root, studies, hik) {
-  const { readings } = D.data.hypothesis;
-  const scale = D.data.meta.strength_scale;
+export function renderCompare(root, data, hik) {
+  const { studies } = data;
+  const { readings } = data.hypothesis;
+  const scale = data.meta.strength_scale;
   const ref = (id) => items.get(id).item;
   const td = (st, ...content) => h("td", { "data-study": st.id }, h("span.cell-study", { "aria-hidden": "true" }, monogram(st)), ...content);
   const phrase = (st, c) => c.ref
@@ -18,7 +20,7 @@ export function renderCompare(root, studies, hik) {
     return h("tr.facet-row", {}, h("th", { scope: "rowgroup", colspan: String(studies.length + 1) },
       h("span.facet-row-head", {}, facetBadge(key), h("span", {}, `${key} · ${name}`), h("span.dim-q", {}, question))));
   };
-  const rows = (key) => D.data.glance.rows.filter((r) => r.facet === key)
+  const rows = (key) => data.glance.rows.filter((r) => r.facet === key)
     .map((r) => row(r.label, studies.map((st) => phrase(st, r.cells[st.id])), !r.cells[studies[0].id].ref && "Our coding"));
 
   const table = h("table.glance", {},
@@ -46,8 +48,8 @@ export function renderCompare(root, studies, hik) {
     h("div.glance-wrap", {}, table),
     h("section.synthesis", { "aria-labelledby": "syn-t" },
       h("h2.section-title", { id: "syn-t" }, "Reading the three together"),
-      h("p.intro", {}, D.data.synthesis.note),
-      h("ol.syn-list", {}, D.data.synthesis.points.map((pt) => h("li", { id: `syn-${pt.id}` },
+      h("p.intro", {}, data.synthesis.note),
+      h("ol.syn-list", {}, data.synthesis.points.map((pt) => h("li", { id: `syn-${pt.id}` },
         h("h3", {}, pt.title), h("p", {}, gloss(pt.text)),
         h("ul.items", {}, pt.refs.map((id) => { const { item, paper } = items.get(id); return h("li.item", {},
           h("span.cell-study", { "aria-hidden": "true" }, monogram(studyOf(paper) || studies[0])), h("span.item-text", {}, gloss(item.text)), " ", chip(id, item.loc)); })))))));

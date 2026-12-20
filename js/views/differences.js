@@ -1,4 +1,6 @@
-import { FACET_NAME, items, setState } from "../core.js";
+import { FACET_NAME } from "../constants.js";
+import { setState } from "../router.js";
+import { items } from "../store.js";
 import { h } from "../dom.js";
 import { chip, gloss, monogram } from "../parts.js";
 

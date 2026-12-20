@@ -1,12 +1,13 @@
-import { D, FACETS, FACET_ICON, O_GROUPS, Q_GROUPS } from "../core.js";
+import { FACETS, FACET_ICON, O_GROUPS, Q_GROUPS } from "../constants.js";
+import { onLeave } from "../router.js";
 import { doiHref, h, icon, pdfHref } from "../dom.js";
 import { facetBadge, gloss, itemEl, itemList, paperHref, verdictMark } from "../parts.js";
 
 // The items of one facet for one study; shared by Compare and the study pages.
 function facetBody(st, key) {
-  if (key === "O") return Object.entries(O_GROUPS).map(([g, label]) => [h("h4.group", {}, label), itemList(st.O[g], st.id, st)]);
-  if (key === "E") return [h("p.summary", {}, verdictMark(st.E.verdict), h("span", {}, gloss(st.E.summary))), itemList(st.E.items, st.id, st)];
-  return itemList(st[key], st.id, st);
+  if (key === "O") return Object.entries(O_GROUPS).map(([g, label]) => [h("h4.group", {}, label), itemList(st.O[g])]);
+  if (key === "E") return [h("p.summary", {}, verdictMark(st.E.verdict), h("span", {}, gloss(st.E.summary))), itemList(st.E.items)];
+  return itemList(st[key]);
 }
 
 // Expert annotation, joined via hik_row -> data/hik_im.json.
@@ -25,10 +26,11 @@ function hikBlock(st, hik) {
 
 // ---- View: one study's own page (H-O-C-E as sections) ------------------------------
 
-export function renderPaper(root, studies, hik, state) {
+export function renderPaper(root, data, hik, state) {
+  const { studies } = data;
   const i = studies.findIndex((x) => x.id === state.get("paper"));
   const st = studies[i];
-  const { readings } = D.data.hypothesis;
+  const { readings } = data.hypothesis;
   const reading = readings.find((r) => r.id === st.reading);
   const section = (key, title, question, ...body) => h("section.paper-facet", { id: `paper-${key}`, "aria-labelledby": `paper-${key}-t` },
     h("header.paper-facet-head", {}, facetBadge(key),
@@ -36,7 +38,7 @@ export function renderPaper(root, studies, hik, state) {
     ...body);
 
   // Section list: every section with its item count, so the substance is visible before scrolling.
-  const nItems = { H: st.H.length, O: Object.values(st.O).flat().length, C: st.C.length, E: st.E.items.length, Q: st.appraisal.length, K: null, R: D.data.rubric.dimensions.length };
+  const nItems = { H: st.H.length, O: Object.values(st.O).flat().length, C: st.C.length, E: st.E.items.length, Q: st.appraisal.length, K: null, R: data.rubric.dimensions.length };
   const sections = [["A", "Assessment", null], ...FACETS.map(([k, n]) => [k, n, nItems[k]]), ["Q", "Appraisal", nItems.Q], ["K", "Hi-K experts", null], ["R", "Rubric", nItems.R]];
   const toc = h("nav.paper-toc", { "aria-label": "Sections" }, h("ul", {}, sections.map(([k, n, count]) =>
     h("li", {}, h("a", { href: `#paper-${k}`, "data-section": k,
@@ -61,21 +63,21 @@ export function renderPaper(root, studies, hik, state) {
     h("div.paper-body", {},
       toc,
       h("div.paper-sections", {},
-        assessment(st, hik),
-        ...FACETS.map(([k, n, q]) => section(k, n, q, k === "E" ? itemList(st.E.items, st.id, st) : facetBody(st, k))),
+        assessment(st, hik, data),
+        ...FACETS.map(([k, n, q]) => section(k, n, q, k === "E" ? itemList(st.E.items) : facetBody(st, k))),
         section("Q", "Critical appraisal", "How far do design, statistics and reporting carry the conclusion?",
           h("p.facet-note", {}, "Each point cites the passage it rests on. ", h("span.basis", { "data-basis": "ours" }, "Ours"), " marks our own reading or recomputation; the rest restates what the paper reports."),
           Object.entries(Q_GROUPS).map(([g, label]) => {
             const list = st.appraisal.filter((q) => q.aspect === g);
             return list.length && [h("h4.group", {}, label), h("ul.items", {}, list.map((q) => {
-              const li = itemEl(q, st.id, st);
+              const li = itemEl(q);
               if (q.basis === "ours") li.prepend(h("span.basis", { "data-basis": "ours" }, "Ours"), " ");
               return li;
             }))];
           })),
         section("K", "Hi-K experts", "How the expert sheet codes it", hikBlock(st, hik)),
         section("R", "Rubric", "What this study takes “meltdown” to mean",
-          h("dl.paper-rubric", {}, D.data.rubric.dimensions.map((dim) =>
+          h("dl.paper-rubric", {}, data.rubric.dimensions.map((dim) =>
             h("div", {}, h("dt", {}, h("span.dim-label", {}, dim.label), h("span.dim-q", {}, dim.question)), h("dd", {}, st.rubric[dim.id] || "–"))))),
     h("nav.paper-pager", { "aria-label": "Previous and next study" },
       i > 0 ? h("a", { href: paperHref(studies[i - 1]), rel: "prev" }, icon("chevron-left"), h("span", {}, h("small", {}, "Previous"), studies[i - 1].short)) : h("span"),
@@ -85,9 +87,9 @@ export function renderPaper(root, studies, hik, state) {
 }
 
 // The verdict first: our verdict and evidence strength, the summary, and the Hi-K experts' code beside it.
-function assessment(st, hik) {
+function assessment(st, hik, data) {
   const r = hik.get(st.hik_row);
-  const scale = D.data.meta.strength_scale;
+  const scale = data.meta.strength_scale;
   return h("section.paper-facet.assessment", { id: "paper-A", "aria-labelledby": "paper-A-t", "data-study": st.id },
     h("header.paper-facet-head", {}, facetBadge("A"),
       h("div", {}, h("h3", { id: "paper-A-t" }, "Assessment"), h("p.facet-q", {}, "Does it support invasional meltdown, and how firmly?"))),
@@ -99,16 +101,15 @@ function assessment(st, hik) {
 }
 
 // Highlight the section being read in the section list.
-let sectionObserver;
 function trackSection(toc, root) {
-  sectionObserver?.disconnect();
   const links = new Map([...toc.querySelectorAll("a")].map((a) => [`paper-${a.dataset.section}`, a]));
   links.get("paper-A")?.setAttribute("aria-current", "location"); // until a section reaches the reading band
   const visible = new Set();
-  sectionObserver = new IntersectionObserver((entries) => {
+  const sectionObserver = new IntersectionObserver((entries) => {
     for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
     const first = [...links.keys()].find((id) => visible.has(id));
     if (first) links.forEach((a, id) => (id === first ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
   }, { rootMargin: "-30% 0px -60% 0px" });
   root.querySelectorAll(".paper-facet").forEach((el) => sectionObserver.observe(el));
+  onLeave(() => sectionObserver.disconnect());
 }

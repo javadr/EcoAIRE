@@ -1,4 +1,5 @@
 // The two SVG views: the Hi-K context chart (all sheet rows) and the Hi-K network.
+import { onLeave } from "./router.js";
 import { h, s } from "./dom.js";
 
 const VERDICTS = ["Supported", "Undecided", "Questioned"];
@@ -42,10 +43,12 @@ export function renderContext(root, rows, studies, state, onState) {
 
   // Draw at the box's real width, and again whenever that width changes (layout, rotation, resize).
   let drawnW = 0;
-  new ResizeObserver(([e]) => {
+  const ro = new ResizeObserver(([e]) => {
     const w = Math.round(e.contentRect.width);
     if (w && w !== drawnW) { drawnW = w; drawContext(chartBox, tip, shown, ours); }
-  }).observe(chartBox);
+  });
+  ro.observe(chartBox);
+  onLeave(() => ro.disconnect());
   summary.replaceChildren(...placeSentence(shown, studies));
 }
 

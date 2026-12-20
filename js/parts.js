@@ -1,4 +1,6 @@
-import { D, FACET_ICON, VERDICT, VERDICT_ICON, items, setState, ui } from "./core.js";
+import { FACET_ICON, VERDICT, VERDICT_ICON } from "./constants.js";
+import { openItem } from "./router.js";
+import { D } from "./store.js";
 import { h, icon, locLabel } from "./dom.js";
 
 // ---- Small shared pieces ------------------------------------------------------
@@ -13,17 +15,16 @@ export function chip(id, loc) {
     type: "button",
     "aria-label": `Source for ${id}: ${locLabel(loc)}`,
     "aria-controls": "panel",
-    onclick: (e) => { ui.lastTrigger = e.currentTarget; setState({ item: id }); },
+    onclick: (e) => openItem(id, e.currentTarget),
   }, locLabel(loc));
 }
 
-export function itemEl(item, paper, study) {
-  items.set(item.id, { item, paper, study });
+export function itemEl(item) {
   return h("li.item", { id: `item-${item.id}`, "data-item": item.id },
     h("span.item-text", {}, gloss(item.text)), " ", chip(item.id, item.loc));
 }
 
-export const itemList = (list, paper, study) => h("ul.items", {}, list.map((it) => itemEl(it, paper, study)));
+export const itemList = (list) => h("ul.items", {}, list.map(itemEl));
 
 export const facetBadge = (key) => h("span.facet-badge", { "aria-hidden": "true", title: key }, icon(FACET_ICON[key]));
 

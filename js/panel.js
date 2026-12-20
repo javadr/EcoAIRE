@@ -1,4 +1,5 @@
-import { D, items, setState, studyOf, ui } from "./core.js";
+import { closeItem, setState } from "./router.js";
+import { D, items, studyOf } from "./store.js";
 import { doiHref, h, icon, pdfHref } from "./dom.js";
 import { monogram } from "./parts.js";
 
@@ -63,8 +64,18 @@ function copyLinkButton() {
   return btn;
 }
 
-export function closePanel() {
-  if (document.getElementById("panel").hidden) return;
-  setState({ item: "" });
-  ui.lastTrigger?.focus();
+function closePanel() {
+  if (!document.getElementById("panel").hidden) closeItem();
+}
+
+// Close button, click outside and Escape. Call once at boot.
+export function initPanel() {
+  const close = document.querySelector(".panel-close");
+  close.append(icon("x"));
+  close.addEventListener("click", closePanel);
+  // A click anywhere outside the panel closes it (its own openers excepted, or they would reopen it at once).
+  document.addEventListener("click", (e) => {
+    if (!document.getElementById("panel").hidden && !e.target.closest('#panel, [aria-controls="panel"]')) setState({ item: "" });
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
 }

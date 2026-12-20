@@ -1,6 +1,6 @@
 // Start-here page: the question, what to look for, one line per study, how to use the app, the terms.
 import { h, icon } from "../dom.js";
-import { items } from "../core.js";
+import { items } from "../store.js";
 import { chip, monogram, paperHref, verdictMark } from "../parts.js";
 
 export function renderBriefing(root, data) {

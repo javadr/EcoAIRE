@@ -1,10 +1,11 @@
-// Entry point: loads the data, owns the router and the top bar. The views live in js/views/.
-// URL state lives in the hash, e.g. #view=context&fw=1, #view=compare&item=A-E2, #view=paper&paper=beggel2016
-// (old #A-E2 still works).
+// Entry point: loads the data, renders the current route and the top bar. Data lives in store.js,
+// URL state in router.js, the views in js/views/.
 import { h, icon } from "./dom.js";
-import { D, VIEWS, items, hooks, readState, setState, studyOf, ui } from "./core.js";
+import { VIEWS } from "./constants.js";
+import { D, load, studyOf } from "./store.js";
+import { defaultTrigger, hasTrigger, notify, readState, runLeave, setState, subscribe } from "./router.js";
 import { initTerms, monogram, paperHref } from "./parts.js";
-import { showPanel, closePanel } from "./panel.js";
+import { initPanel, showPanel } from "./panel.js";
 import { renderHypothesis } from "./views/hero.js";
 import { renderBriefing } from "./views/briefing.js";
 import { renderCompare } from "./views/compare.js";
@@ -18,14 +19,14 @@ import { renderContext, renderNetwork } from "./charts.js";
 // One renderer per route: (root element, URL state) -> fills the root.
 const RENDER = {
   briefing: (root) => renderBriefing(root, D.data),
-  compare: (root) => renderCompare(root, D.studies, D.hik),
+  compare: (root) => renderCompare(root, D.data, D.hik),
   differences: (root, st) => renderDifferences(root, D.data, st),
   lab: (root) => renderLab(root, D.data),
   rubric: (root) => renderRubric(root, D.data),
   context: (root, st) => renderContext(root, D.hikRows, D.studies, st, (p) => setState(p)),
   network: (root, st) => renderNetwork(root, D.net, D.data.hypothesis.id, st, (p) => setState(p)),
   method: (root) => renderMethod(root, D.data),
-  paper: (root, st) => renderPaper(root, D.studies, D.hik, st),
+  paper: (root, st) => renderPaper(root, D.data, D.hik, st),
 };
 
 // ---- Top bar ------------------------------------------------------------------
@@ -63,6 +64,7 @@ function route() {
     renderPapersNav(view === "paper" ? st.get("paper") : null);
     // A study page is about one paper: the hypothesis hero would only push it down.
     document.getElementById("hypothesis").hidden = view !== "compare";
+    runLeave();
     RENDER[view](root, st);
     root.setAttribute("aria-label", view === "paper" ? studyOf(st.get("paper")).short : VIEWS.find(([v]) => v === view)[1]);
     document.title = (view === "paper" ? `${studyOf(st.get("paper")).short} · ` : "") + TITLE;
@@ -83,49 +85,31 @@ function route() {
     const el = document.getElementById(`item-${item}`);
     el?.classList.add("active");
     if (el && !el.getBoundingClientRect().height) el.closest("details")?.setAttribute("open", "");
-    if (!ui.lastTrigger) el?.scrollIntoView({ block: "center" });
-    ui.lastTrigger ??= el?.querySelector(".chip") || null;
+    if (!hasTrigger()) el?.scrollIntoView({ block: "center" });
+    defaultTrigger(el?.querySelector(".chip"));
   }
   showPanel(item);
 }
-hooks.route = route;
+subscribe(route);
 
 // ---- Boot -----------------------------------------------------------------
 
 async function main() {
-  const urls = ["data/studies.json", "data/hik_im.json", "data/raw/hik-network.json", "data/figures.json"];
-  const [data, hikData, net, figs] = await Promise.all(urls.map((u) => fetch(u).then((r) => {
-    if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
-    return r.json();
-  })));
-  Object.assign(D, { data, studies: data.studies, hik: new Map(hikData.rows.map((r) => [r.row, r])), hikRows: hikData.rows, net, figs });
-
-  renderHypothesis(data.hypothesis);
-  // Register every citable item once so deep links, the Differences view and the Lab work from any view.
-  data.studies.forEach((st) => [...st.H, ...Object.values(st.O).flat(), ...st.C, ...st.E.items, ...st.appraisal]
-    .forEach((it) => items.set(it.id, { item: it, paper: st.id, study: st })));
-  [...data.hypothesis.items, ...data.lab.sources]
-    .forEach((it) => items.set(it.id, { item: it, paper: it.paper, study: studyOf(it.paper) }));
+  await load();
+  renderHypothesis(D.data.hypothesis);
 
   initTerms();
-  const close = document.querySelector(".panel-close");
-  close.append(icon("x"));
-  close.addEventListener("click", closePanel);
-  // A click anywhere outside the panel closes it (its own openers excepted, or they would reopen it at once).
-  document.addEventListener("click", (e) => {
-    if (!document.getElementById("panel").hidden && !e.target.closest('#panel, [aria-controls="panel"]')) setState({ item: "" });
-  });
+  initPanel();
   // Skip link: move focus to the view without touching the hash (the hash holds the view state).
   document.querySelector(".skip").addEventListener("click", (e) => {
     e.preventDefault();
     document.getElementById("view").focus();
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", notify);
   // Sticky headers sit just under the sticky top bar, whatever height it has.
   const bar = document.querySelector(".topbar");
   new ResizeObserver(() => document.documentElement.style.setProperty("--bar-h", `${bar.offsetHeight}px`)).observe(bar);
-  route();
+  notify();
 }
 
 main().catch((err) => {

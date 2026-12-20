@@ -1,4 +1,4 @@
-// Constants, shared state and URL-hash state. No DOM code here.
+// Constants shared by the views: facets, labels, icons, routes. No state, no DOM.
 export const FACETS = [
   ["H", "Hypothesis", "What does the study claim?"],
   ["O", "Operationalization", "How is it tested?"],
@@ -29,30 +29,3 @@ export const VIEWS = [
 ];
 // Views reachable by URL but not in the tab bar: one page per study.
 export const ROUTES = [...VIEWS.map(([v]) => v), "paper"];
-
-export const items = new Map(); // item id -> {item, paper, study}
-export const D = {};            // loaded data, filled once at boot
-export const ui = { lastTrigger: null }; // the button that opened the source panel, to return focus to it
-export const hooks = { route() {} };     // set by app.js; setState re-renders through it
-export const studyOf = (id) => D.studies.find((x) => x.id === id);
-
-// ---- URL state ------------------------------------------------------------
-
-export function readState() {
-  const raw = decodeURIComponent(location.hash.slice(1));
-  if (items.has(raw)) return new URLSearchParams({ view: "compare", item: raw });
-  const st = new URLSearchParams(raw);
-  if (!ROUTES.includes(st.get("view"))) st.set("view", "briefing");
-  if (st.get("view") === "paper" && !D.studies.some((x) => x.id === st.get("paper"))) st.set("view", "briefing");
-  return st;
-}
-
-// Merge a patch into the hash state. Empty values are dropped.
-export function setState(patch, { push = false } = {}) {
-  const st = readState();
-  for (const [k, v] of Object.entries(patch)) v ? st.set(k, v) : st.delete(k);
-  const hash = `#${st.toString()}`;
-  if (hash === location.hash) return;
-  push ? history.pushState(null, "", hash) : history.replaceState(null, "", hash);
-  hooks.route();
-}
