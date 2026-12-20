@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EcoAIRE data/studies.json",
+  "description": "Structure only. Quotes and cross-references are checked by scripts/check_quotes.py and scripts/validate_data.py.",
+  "type": "object",
+  "required": [
+    "meta",
+    "hypothesis",
+    "rubric",
+    "studies",
+    "glance",
+    "glossary",
+    "briefing",
+    "lab",
+    "method",
+    "synthesis",
+    "differences"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]-[A-Z]?\\d+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loc": {
+      "type": "object",
+      "required": [
+        "page",
+        "section"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section": {
+          "$ref": "#/$defs/text"
+        },
+        "figure": {
+          "$ref": "#/$defs/text"
+        },
+        "table": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "quote",
+        "loc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "quote": {
+          "$ref": "#/$defs/text"
+        },
+        "loc": {
+          "$ref": "#/$defs/loc"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "aspect": {
+          "enum": [
+            "design",
+            "analysis",
+            "reporting",
+            "validity"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "ours",
+            "reported"
+          ]
+        },
+        "paper": {
+          "$ref": "#/$defs/paperId"
+        }
+      }
+    },
+    "appraisal": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/item"
+        }
+      ],
+      "required": [
+        "aspect",
+        "basis"
+      ]
+    },
+    "paperId": {
+      "enum": [
+        "beggel2016",
+        "wundrow2012",
+        "burlakova2014"
+      ]
+    },
+    "refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "sourced": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/item"
+        }
+      ],
+      "required": [
+        "paper"
+      ]
+    },
+    "list": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "properties": {
+    "studies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "pdf_pages",
+          "label",
+          "short",
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "doi",
+          "license",
+          "hik_row",
+          "reading",
+          "system",
+          "setting",
+          "H",
+          "O",
+          "C",
+          "E",
+          "appraisal",
+          "rubric",
+          "hik_agreement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pdf_pages": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "year": {
+            "type": "integer"
+          },
+          "hik_row": {
+            "type": "integer"
+          },
+          "doi": {
+            "type": "string",
+            "pattern": "^10\\."
+          },
+          "H": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/item"
+            }
+          },
+          "C": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/item"
+            }
+          },
+          "O": {
+            "type": "object",
+            "required": [
+              "facilitation_measure",
+              "response",
+              "design"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "facilitation_measure": {
+                "$ref": "#/$defs/list"
+              },
+              "response": {
+                "$ref": "#/$defs/list"
+              },
+              "design": {
+                "$ref": "#/$defs/list"
+              }
+            }
+          },
+          "E": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "strength",
+              "summary",
+              "items"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "supports",
+                  "neutral",
+                  "contradicts"
+                ]
+              },
+              "strength": {
+                "enum": [
+                  "direct",
+                  "conditional",
+                  "limited",
+                  "indirect"
+                ]
+              },
+              "summary": {
+                "$ref": "#/$defs/text"
+              },
+              "items": {
+                "$ref": "#/$defs/list"
+              }
+            }
+          },
+          "appraisal": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/appraisal"
+            }
+          },
+          "hik_agreement": {
+            "type": "object",
+            "required": [
+              "agree",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "agree": {
+                "enum": [
+                  "yes",
+                  "partly",
+                  "no"
+                ]
+              },
+              "note": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "definition",
+        "readings",
+        "items"
+      ],
+      "properties": {
+        "readings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "phrase",
+              "text"
+            ]
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourced"
+          }
+        }
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "facet",
+          "title",
+          "text",
+          "studies",
+          "refs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "measurement",
+              "meaning"
+            ]
+          },
+          "facet": {
+            "enum": [
+              "H",
+              "O",
+              "C",
+              "E"
+            ]
+          },
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "text": {
+            "$ref": "#/$defs/text"
+          },
+          "studies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/paperId"
+            }
+          },
+          "refs": {
+            "$ref": "#/$defs/refs"
+          }
+        }
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "required": [
+        "note",
+        "points"
+      ],
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "text",
+              "refs"
+            ],
+            "properties": {
+              "refs": {
+                "$ref": "#/$defs/refs"
+              }
+            }
+          }
+        }
+      }
+    },
+    "glance": {
+      "type": "object",
+      "required": [
+        "rows"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "facet",
+              "label",
+              "cells"
+            ],
+            "properties": {
+              "facet": {
+                "enum": [
+                  "H",
+                  "O",
+                  "C",
+                  "E"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "lab": {
+      "type": "object",
+      "required": [
+        "sources",
+        "charts",
+        "design_rows"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourced"
+          }
+        },
+        "charts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "unit",
+              "domain",
+              "ticks",
+              "groups",
+              "rows"
+            ],
+            "properties": {
+              "rows": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -24,7 +24,7 @@ RAW     := $(XLSX) data/raw/hik-network.json $(PAPERS)
 
 .PHONY: all help setup fetch verify hik quotes export figures reproduce serve
 
-all: verify hik quotes export figures ## verify sources, rebuild data/hik_im.json, check every quote, export, crop figures
+all: verify hik validate quotes export figures ## verify sources, rebuild data/hik_im.json, check every quote, export, crop figures
 
 help: ## list targets
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
@@ -79,6 +79,8 @@ hik: data/hik_im.json ## extract the Hi-K Invasional meltdown sheet
 data/hik_im.json: data/raw/hik-excel/Hi-K_Invasional_meltdown.xlsx scripts/hik_extract.py
 	$(PY) scripts/hik_extract.py
 
+validate: ## check data/studies.json against schema/ and its cross-references
+	$(PY) scripts/validate_data.py
 quotes: ## check each quote in data/studies.json is on its cited PDF page
 	$(PY) scripts/check_quotes.py
 
@@ -90,6 +92,7 @@ figures: ## crop the figures/tables listed in data/figures.json from the PDFs in
 
 reproduce: verify ## rebuild derived data from scratch and fail if it differs from the committed copy
 	$(PY) scripts/hik_extract.py
+	$(PY) scripts/validate_data.py
 	$(PY) scripts/check_quotes.py
 	$(PY) scripts/export.py
 	$(PY) scripts/crop_figures.py
