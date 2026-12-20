@@ -524,10 +524,11 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .panel-grabber { display: none; }
 .panel-close {
-  position: absolute; top: .75rem; right: .75rem;
+  /* sticky, so it stays in view while a tall figure scrolls; the negative margin lets the content start at the top */
+  position: sticky; top: 0; z-index: 1; margin: 0 -.75rem -2.75rem auto;
   width: 2.75rem; height: 2.75rem;
   display: grid; place-items: center;
-  border: 0; border-radius: 50%; background: var(--fill); cursor: pointer; color: var(--muted);
+  border: 0; border-radius: 50%; background: var(--fill); cursor: pointer; color: var(--ink);
 }
 .panel-close svg { width: 1.2rem; height: 1.2rem; }
 .panel-study { display: flex; align-items: center; gap: .5rem; font-size: var(--t13); color: var(--muted); font-weight: 600; margin: .5rem 3rem 1rem 0; }
@@ -592,7 +593,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
     padding: .5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
   }
   .panel-grabber { display: block; width: 2.25rem; height: .3rem; border-radius: 3px; background: var(--rule); margin: 0 auto .75rem; }
-  .panel-close { top: .9rem; right: .9rem; }
+  .panel-close { top: .25rem; }
 }
 @media (max-width: 40rem) and (prefers-reduced-transparency: reduce) { .tabs { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 
@@ -664,7 +665,8 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .dp-range { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--s-fg); opacity: .45; border-radius: 2px; }
 .dp-zero { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
 .dp-dot { position: absolute; top: 50%; width: .85rem; height: .85rem; margin: -.425rem 0 0 -.425rem; border-radius: 50%; background: var(--s-fg); border: 2px solid var(--s-fg); }
-.dp-row[data-group="1"] .dp-dot, .legend [data-group="1"] .dp-dot { background: var(--card); }
+.dp-dot[data-group="1"] { background: var(--card); }
+.dp-dot[data-group="2"] { border-radius: 2px; transform: rotate(45deg); }
 .legend-dot { position: static; margin: 0; display: inline-block; flex: none; }
 .dp-axis { min-height: 1.4rem; color: var(--muted); }
 .dp-axis .dp-track { border: 0; height: 1.2rem; }
@@ -702,3 +704,16 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .term-panel { background: var(--card); border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 10px 10px; padding: .75rem 1rem; }
 .term-panel h4 { font-size: var(--t15); margin: 0 0 .25rem; }
 .term-panel p { margin: 0; font-size: var(--t15); line-height: 1.55; }
+
+/* Citation map: one cell per PDF page, one lettered button per cited item */
+.cmap { margin: 1rem 0; max-width: 56rem; }
+.cmap-pages { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+.cmap-pages li { display: flex; flex-direction: column; gap: 2px; align-items: stretch; background: var(--fill); border-radius: 4px; padding: 2px; min-height: 5.5rem; }
+.cmap-page { font-size: .65rem; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cmap-item { font: inherit; font-size: .7rem; font-weight: 700; line-height: 1; padding: .2rem 0; border: 1px solid var(--s-fg); border-radius: 4px; background: var(--card); color: var(--s-fg); cursor: pointer; }
+.cmap-item[data-facet="E"] { background: var(--s-fg); color: var(--card); }
+.cmap-item[data-facet="Q"] { border-style: dashed; }
+.cmap-item:hover { box-shadow: 0 0 0 2px var(--s-fg); }
+.cmap-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cmap .brief-study small { margin-left: .5rem; }
+@media (max-width: 40rem) { .cmap-pages { grid-template-columns: repeat(10, minmax(0, 1fr)); } .cmap-pages li { min-height: 3.5rem; } }

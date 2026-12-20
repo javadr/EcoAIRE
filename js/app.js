@@ -108,7 +108,13 @@ async function main() {
     .forEach((it) => items.set(it.id, { item: it, paper: it.paper, study: studyOf(it.paper) }));
 
   initTerms();
-  document.querySelector(".panel-close").addEventListener("click", closePanel);
+  const close = document.querySelector(".panel-close");
+  close.append(icon("x"));
+  close.addEventListener("click", closePanel);
+  // A click anywhere outside the panel closes it (its own openers excepted, or they would reopen it at once).
+  document.addEventListener("click", (e) => {
+    if (!document.getElementById("panel").hidden && !e.target.closest('#panel, [aria-controls="panel"]')) setState({ item: "" });
+  });
   // Skip link: move focus to the view without touching the hash (the hash holds the view state).
   document.querySelector(".skip").addEventListener("click", (e) => {
     e.preventDefault();

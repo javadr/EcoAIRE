@@ -76,6 +76,7 @@
  "studies": [
   {
    "id": "beggel2016",
+   "pdf_pages": 13,
    "label": "A",
    "short": "Beggel et al. 2016",
    "title": "Synergistic impacts by an invasive amphipod and an invasive fish explain native gammarid extinction",
@@ -312,6 +313,7 @@
   },
   {
    "id": "wundrow2012",
+   "pdf_pages": 8,
    "label": "B",
    "short": "Wundrow et al. 2012",
    "title": "Facilitation and competition among invasive plants: a field experiment with alligatorweed and water hyacinth",
@@ -543,6 +545,7 @@
   },
   {
    "id": "burlakova2014",
+   "pdf_pages": 20,
    "label": "C",
    "short": "Burlakova et al. 2014",
    "title": "Competitive replacement of invasive congeners may relax impact on native species: interactions among zebra, quagga, and native unionid mussels",
@@ -738,7 +741,8 @@
      "text": "Strongest piece: where both congeners co-occur, 90% of infested unionids carry more zebra than quagga mussels (paired t-test, P < 0.001). This within-host comparison is not confounded by lake. Since zebra mussels make up only 5% and 1% of dreissenids in lakes Erie and Ontario (Table 1), it suggests a per-capita difference in fouling (our inference). It is a trait difference, not a test of interaction between the invaders.",
      "quote": "most of the infested unionids (90%) had more zebra than quagga mussels attached to their shells",
      "loc": {"page": 8, "section": "Results", "table": "Table 2"}
-    }
+    },
+    {"id": "C-Q7", "aspect": "reporting", "basis": "ours", "text": "The 1990–92 column of Table 3 is total dry weight, while the 2011–12 columns are total wet weight. The before/after ratios are therefore not on one scale, and the 'ten-fold' fall cannot be read straight from them. The 2011–12 zebra-versus-quagga contrast uses the same unit.", "quote": "total dry weight was used.", "loc": {"page": 10, "section": "Results", "table": "Table 3"}, "url": "https://doi.org/10.1371/journal.pone.0114926.t003"}
    ],
    "rubric": {
     "facilitated": "Nothing facilitated: the second invader replaces the first; the combined impact on natives is assessed",
@@ -900,7 +904,7 @@
     "Terms with a dotted underline have a short definition on hover, focus or tap."
    ]
   },
-  "lab": {
+   "lab": {
    "intro": "The numbers behind each study's headline result, re-plotted on one visual scheme. Values are copied from the papers. Intervals marked 'ours' are our own computation. Each row links to the passage it comes from.",
    "sources": [
     {
@@ -1002,14 +1006,221 @@
       "table": "Table 1"
      },
      "url": "https://doi.org/10.1371/journal.pone.0114926.t001"
+    },
+    {
+     "id": "L-C3",
+     "paper": "burlakova2014",
+     "text": "Mean D/U for Elliptio: zebra-dominated 1990/92, zebra-dominated 2011–12, quagga-dominated 2011–12 (Table 3 row).",
+     "quote": "Elliptio spp. 0.674 0.416 0.072",
+     "loc": {
+      "page": 10,
+      "section": "Results",
+      "table": "Table 3"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "L-C4",
+     "paper": "burlakova2014",
+     "text": "Mean D/U for Lampsilis: zebra-dominated 1990/92, zebra-dominated 2011–12, quagga-dominated 2011–12 (Table 3 row).",
+     "quote": "Lampsilis spp. 0.734 0.672 0.083",
+     "loc": {
+      "page": 10,
+      "section": "Results",
+      "table": "Table 3"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "L-C5",
+     "paper": "burlakova2014",
+     "text": "Mean D/U for Leptodea fragilis: zebra-dominated 1990/92, zebra-dominated 2011–12, quagga-dominated 2011–12 (Table 3 row).",
+     "quote": "Leptodea fragilis 1.357 0.003 0.102",
+     "loc": {
+      "page": 10,
+      "section": "Results",
+      "table": "Table 3"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "L-C6",
+     "paper": "burlakova2014",
+     "text": "Mean D/U for Ligumia: zebra-dominated 1990/92, zebra-dominated 2011–12, quagga-dominated 2011–12 (Table 3 row).",
+     "quote": "Ligumia spp. 0.510 0.915 0.005",
+     "loc": {
+      "page": 10,
+      "section": "Results",
+      "table": "Table 3"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "L-C7",
+     "paper": "burlakova2014",
+     "text": "Mean D/U for Potamilus alatus: zebra-dominated 1990/92, zebra-dominated 2011–12, quagga-dominated 2011–12 (Table 3 row).",
+     "quote": "Potamilus alatus 0.377 0.493 0.126",
+     "loc": {
+      "page": 10,
+      "section": "Results",
+      "table": "Table 3"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "L-C8",
+     "paper": "burlakova2014",
+     "text": "Mean D/U for Amblema plicata: zebra-dominated 1990/92, zebra-dominated 2011–12, quagga-dominated 2011–12 (Table 3 row).",
+     "quote": "Amblema plicata 0.537 0.017 0.080",
+     "loc": {
+      "page": 10,
+      "section": "Results",
+      "table": "Table 3"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "L-C9",
+     "paper": "burlakova2014",
+     "text": "Mean D/U for Pyganodon grandis: zebra-dominated 1990/92, zebra-dominated 2011–12, quagga-dominated 2011–12 (Table 3 row).",
+     "quote": "Pyganodon grandis 1.936 0.119 0.039",
+     "loc": {
+      "page": 10,
+      "section": "Results",
+      "table": "Table 3"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t003"
+    },
+    {
+     "id": "L-C10",
+     "paper": "burlakova2014",
+     "text": "A standard survey site: 100 × 50 m (0.5 ha). The PDF text prints the multiplication sign as '6'.",
+     "quote": "A standard collection site was an area of 100650 m (0.5 ha).",
+     "loc": {
+      "page": 4,
+      "section": "Methods: Study area and survey methods"
+     }
     }
    ],
    "charts": [
     {
+     "id": "lab-T",
+     "paper": null,
+     "log": true,
+     "title": "Time scale: from three hours to two decades",
+     "unit": "How long the interaction was observed (log scale)",
+     "domain": [
+      0,
+      6
+     ],
+     "ticks": [
+      {
+       "v": 1,
+       "label": "1 h"
+      },
+      {
+       "v": 24,
+       "label": "1 day"
+      },
+      {
+       "v": 730,
+       "label": "1 month"
+      },
+      {
+       "v": 8760,
+       "label": "1 year"
+      },
+      {
+       "v": 87600,
+       "label": "10 yr"
+      }
+     ],
+     "groups": [],
+     "note": "The time-scale difference is a difference of measurement, not of meaning (D7). C's span is our arithmetic from 1990–1993 vs 2011–2012, about two decades.",
+     "rows": [
+      {
+       "label": "A · Beggel",
+       "study": "beggel2016",
+       "value": 3,
+       "display": "3 hours",
+       "src": "A-O5"
+      },
+      {
+       "label": "B · Wundrow",
+       "study": "wundrow2012",
+       "value": 1344,
+       "display": "8 weeks",
+       "src": "B-O6"
+      },
+      {
+       "label": "C · Burlakova",
+       "study": "burlakova2014",
+       "value": 175200,
+       "display": "≈ 20 years",
+       "src": "C-O1"
+      }
+     ]
+    },
+    {
+     "id": "lab-G",
+     "paper": null,
+     "log": true,
+     "title": "Spatial grain: tank, plot, site",
+     "unit": "Size of one sampling unit, not the extent of the study (log scale)",
+     "domain": [
+      -1,
+      2.5
+     ],
+     "ticks": [
+      {
+       "v": 0.1,
+       "label": "10 cm"
+      },
+      {
+       "v": 1,
+       "label": "1 m"
+      },
+      {
+       "v": 10,
+       "label": "10 m"
+      },
+      {
+       "v": 100,
+       "label": "100 m"
+      }
+     ],
+     "groups": [],
+     "note": "Grain is not extent: B's plots all lie in one bayou, while C's 198 sites span seven waterbodies.",
+     "rows": [
+      {
+       "label": "A · Beggel",
+       "study": "beggel2016",
+       "value": 0.4,
+       "display": "tank, 40 cm long",
+       "src": "A-O4"
+      },
+      {
+       "label": "B · Wundrow",
+       "study": "wundrow2012",
+       "value": 3,
+       "display": "plot, 3 m shoreline",
+       "src": "B-O4"
+      },
+      {
+       "label": "C · Burlakova",
+       "study": "burlakova2014",
+       "value": 100,
+       "display": "site, 100 × 50 m",
+       "src": "L-C10"
+      }
+     ]
+    },
+    {
      "id": "lab-A",
      "paper": "beggel2016",
-     "title": "Native amphipod eaten by the goby",
-     "unit": "% of G. pulex eaten, mean ± SD (bars clipped at 0)",
+     "connect": true,
+     "title": "Does adding the invasive amphipod raise the share eaten?",
+     "unit": "% of G. pulex eaten, single-species vs mixed trials (table gives mean ± SD)",
      "domain": [
       0,
       100
@@ -1025,40 +1236,51 @@
       "Single species",
       "Mixed with D. villosus"
      ],
-     "note": "Mixed trials held half as many G. pulex (A-C6), so the gap is not a clean interaction estimate. Only the shelter contrast was significant.",
+     "note": "The raw shifts are similar (our arithmetic: +21.2 and +18.7 points), yet only the shelter contrast is significant in the paper (A-E3); the spread and group sizes differ between the two. Mixed trials also held half as many G. pulex (A-C6).",
      "rows": [
       {
-       "label": "No shelter, single",
-       "value": 37,
-       "sd": 14.7,
-       "group": 0,
-       "src": "L-A2"
+       "label": "No shelter",
+       "src": "L-A2",
+       "display": "37 → 58.2",
+       "points": [
+        {
+         "label": "single",
+         "value": 37,
+         "sd": 14.7,
+         "group": 0
+        },
+        {
+         "label": "mixed",
+         "value": 58.2,
+         "sd": 24.9,
+         "group": 1
+        }
+       ]
       },
       {
-       "label": "No shelter, mixed",
-       "value": 58.2,
-       "sd": 24.9,
-       "group": 1,
-       "src": "L-A2"
-      },
-      {
-       "label": "Shelter, single",
-       "value": 8.6,
-       "sd": 12.8,
-       "group": 0,
-       "src": "L-A1"
-      },
-      {
-       "label": "Shelter, mixed",
-       "value": 27.3,
-       "sd": 18.2,
-       "group": 1,
-       "src": "L-A1"
+       "label": "Shelter",
+       "src": "L-A1",
+       "display": "8.6 → 27.3",
+       "points": [
+        {
+         "label": "single",
+         "value": 8.6,
+         "sd": 12.8,
+         "group": 0
+        },
+        {
+         "label": "mixed",
+         "value": 27.3,
+         "sd": 18.2,
+         "group": 1
+        }
+       ]
       }
      ]
     },
     {
-     "id": "lab-B", "dec": 2,
+     "id": "lab-B",
+     "dec": 2,
      "paper": "wundrow2012",
      "title": "Effect sizes of removing the other plant group",
      "unit": "Cohen's d, with approximate 95% CI (ours: large-sample formula, n = 4 plots per group)",
@@ -1183,7 +1405,8 @@
      ]
     },
     {
-     "id": "lab-C2", "dec": 3,
+     "id": "lab-C2",
+     "dec": 3,
      "paper": "burlakova2014",
      "title": "Weight of attached mussels relative to the host",
      "unit": "Median D/U ratio (1 = attached mussels weigh as much as the host)",
@@ -1241,6 +1464,165 @@
        "src": "L-C2"
       }
      ]
+    },
+    {
+     "id": "lab-C3", "hideVals": true,
+     "paper": "burlakova2014",
+     "dec": 3,
+     "title": "Native mussels before and after, species by species",
+     "unit": "Mean D/U per unionid species (Table 3; only the 7 of 11 species present in all three columns)",
+     "domain": [
+      0,
+      2
+     ],
+     "ticks": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+     ],
+     "groups": [
+      "Zebra-dominated, 1990/92 (dry weight)",
+      "Zebra-dominated, 2011–12 (wet weight)",
+      "Quagga-dominated, 2011–12 (wet weight)"
+     ],
+     "note": "In the quagga-dominated column all seven species stay at or below 0.126; in the zebra-dominated 2011–12 column they range from 0.003 to 0.915. The first column uses dry weight and the other two wet weight (C-Q7), so compare columns two and three directly and read column one as a rough guide.",
+     "rows": [
+      {
+       "label": "Elliptio",
+       "src": "L-C3",
+       "points": [
+        {
+         "value": 0.674,
+         "group": 0
+        },
+        {
+         "value": 0.416,
+         "group": 1
+        },
+        {
+         "value": 0.072,
+         "group": 2
+        }
+       ],
+       "display": "0.674 · 0.416 · 0.072"
+      },
+      {
+       "label": "Lampsilis",
+       "src": "L-C4",
+       "points": [
+        {
+         "value": 0.734,
+         "group": 0
+        },
+        {
+         "value": 0.672,
+         "group": 1
+        },
+        {
+         "value": 0.083,
+         "group": 2
+        }
+       ],
+       "display": "0.734 · 0.672 · 0.083"
+      },
+      {
+       "label": "Leptodea fragilis",
+       "src": "L-C5",
+       "points": [
+        {
+         "value": 1.357,
+         "group": 0
+        },
+        {
+         "value": 0.003,
+         "group": 1
+        },
+        {
+         "value": 0.102,
+         "group": 2
+        }
+       ],
+       "display": "1.357 · 0.003 · 0.102"
+      },
+      {
+       "label": "Ligumia",
+       "src": "L-C6",
+       "points": [
+        {
+         "value": 0.51,
+         "group": 0
+        },
+        {
+         "value": 0.915,
+         "group": 1
+        },
+        {
+         "value": 0.005,
+         "group": 2
+        }
+       ],
+       "display": "0.51 · 0.915 · 0.005"
+      },
+      {
+       "label": "Potamilus alatus",
+       "src": "L-C7",
+       "points": [
+        {
+         "value": 0.377,
+         "group": 0
+        },
+        {
+         "value": 0.493,
+         "group": 1
+        },
+        {
+         "value": 0.126,
+         "group": 2
+        }
+       ],
+       "display": "0.377 · 0.493 · 0.126"
+      },
+      {
+       "label": "Amblema plicata",
+       "src": "L-C8",
+       "points": [
+        {
+         "value": 0.537,
+         "group": 0
+        },
+        {
+         "value": 0.017,
+         "group": 1
+        },
+        {
+         "value": 0.08,
+         "group": 2
+        }
+       ],
+       "display": "0.537 · 0.017 · 0.08"
+      },
+      {
+       "label": "Pyganodon grandis",
+       "src": "L-C9",
+       "points": [
+        {
+         "value": 1.936,
+         "group": 0
+        },
+        {
+         "value": 0.119,
+         "group": 1
+        },
+        {
+         "value": 0.039,
+         "group": 2
+        }
+       ],
+       "display": "1.936 · 0.119 · 0.039"
+      }
+     ]
     }
    ],
    "design_rows": [
@@ -1295,9 +1677,10 @@
       }
      }
     }
-   ]
+   ],
+   "map_note": "Each button is one extracted item placed on the page of the paper it cites. The letter is its facet: H hypothesis, O operationalization, C context, E evidence, Q our appraisal. Click one to open its quote."
   },
-  "method": {
+ "method": {
    "steps": [
     {
      "title": "Hypothesis",

@@ -1117,6 +1117,20 @@
       "im:table": "Table 2",
       "im:pdf": "data/raw/papers/burlakova2014.pdf#page=8",
       "im:group": "validity"
+     },
+     {
+      "@id": "im:C-Q7",
+      "@type": "im:Statement",
+      "identifier": "C-Q7",
+      "im:facet": "appraisal",
+      "description": "The 1990–92 column of Table 3 is total dry weight, while the 2011–12 columns are total wet weight. The before/after ratios are therefore not on one scale, and the 'ten-fold' fall cannot be read straight from them. The 2011–12 zebra-versus-quagga contrast uses the same unit.",
+      "im:quote": "total dry weight was used.",
+      "im:page": 10,
+      "im:section": "Results",
+      "im:table": "Table 3",
+      "im:pdf": "data/raw/papers/burlakova2014.pdf#page=10",
+      "url": "https://doi.org/10.1371/journal.pone.0114926.t003",
+      "im:group": "reporting"
      }
     ],
     "im:hikAnnotation": {

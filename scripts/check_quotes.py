@@ -98,7 +98,7 @@ def check():
     lab_ids = {it["id"] for it in data["lab"]["sources"]}
     for c in data["lab"]["charts"]:
         for r in c["rows"]:
-            if r["src"] not in lab_ids:
+            if r["src"] not in lab_ids | set(item_ids):
                 errors.append(f"lab {c['id']}: unknown source {r['src']}")
     for row in data["lab"]["design_rows"]:
         for c in row["cells"].values():

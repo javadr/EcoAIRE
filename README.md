@@ -22,7 +22,7 @@ The app is static HTML, JS and CSS with no build step and no backend.
 - **Compare**: H-O-C-E rows by study columns, then a cross-study synthesis. Each phrase has a chip that opens the verbatim quote, its figure or table crop, and the PDF at that page.
 - **Paper pages**: per study, the H-O-C-E items, an assessment (verdict and evidence strength), a critical appraisal (design, statistics, reporting checks, validity), the Hi-K expert coding and a rubric.
 - **Differences**: ten differences, each labelled *meaning* (the studies claim different things) or *measurement* (the same claim measured differently).
-- **Lab**: the key numbers behind each verdict re-plotted as dot plots (with a values table), and what counts as a replicate in each study. Every row links to its source passage.
+- **Lab**: the key numbers behind each verdict re-plotted as dot plots (with a values table), rulers for time scale and spatial grain, a before/after view of Burlakova's Table 3, a citation map showing which page of each paper every extracted item comes from, and what counts as a replicate. Every plotted value links to its source passage; intervals and arithmetic that are ours are labelled.
 - **Rubric, Experts, Network**: seven questions on what each study means by "meltdown"; all 208 expert-sheet rows; neighbouring hypotheses.
 - **Method**: how the studies were chosen and read, limits, AI disclosure, references and data files.
 
