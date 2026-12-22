@@ -14,8 +14,8 @@ export const O_GROUPS = {
 // Critical appraisal groups; basis "ours" marks our own reading or recomputation, "reported" what the paper states.
 export const Q_GROUPS = { design: "Design and replication", analysis: "Statistical analysis", reporting: "Reporting checks", validity: "Validity" };
 export const FACET_ICON = { Q: "binoculars", A: "clipboard-check", H: "lightbulb", O: "flask-conical", C: "map-pin", E: "list-checks", K: "users", R: "ruler" };
-export const VERDICT = { supports: "Supports", neutral: "Neutral", contradicts: "Contradicts" };
-export const VERDICT_ICON = { supports: "circle-check", neutral: "circle-minus", contradicts: "circle-x" };
+export const VERDICT = { supports: "Supports", neutral: "Neutral", contradicts: "Contradicts", mixed: "Mixed", untested: "Not tested" };
+export const VERDICT_ICON = { supports: "circle-check", neutral: "circle-minus", contradicts: "circle-x", mixed: "circle-minus", untested: "circle-help" };
 // Single-word tab labels (HIG tab-bars: "Use single words whenever possible"). [route, label, tooltip, icon]
 export const VIEWS = [
   ["briefing", "Briefing", "The hypothesis in two minutes", "sprout"],

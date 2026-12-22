@@ -1,6 +1,7 @@
 // The two SVG views: the Hi-K context chart (all sheet rows) and the Hi-K network.
 import { onLeave } from "./router.js";
 import { h, s } from "./dom.js";
+import { paperHref } from "./parts.js";
 
 const VERDICTS = ["Supported", "Undecided", "Questioned"];
 const INTERACTIONS = ["A - B", "A = B", "Multi species interaction"];
@@ -18,17 +19,31 @@ export function renderContext(root, rows, studies, state, onState) {
   const ours = new Map(studies.map((st) => [st.hik_row, st]));
   const fw = state.get("fw") === "1";
   const inter = state.get("int") || "";
-  const shown = rows.filter((r) => (!fw || r.freshwater_only) && (!inter || r.interaction === inter));
+  const oc = state.get("oc") || "";
+  const picked = rows.find((r) => String(r.row) === state.get("row"));
+  // The outcome table keeps every outcome, so another one can be picked from it.
+  const beforeOutcome = rows.filter((r) => (!fw || r.freshwater_only) && (!inter || r.interaction === inter));
+  const shown = beforeOutcome.filter((r) => !oc || firstOutcome(r.outcome) === oc);
+  const tableOpen = root.querySelector(".table-view")?.open; // picking a row re-renders; keep the table open
+  const pick = (r) => {
+    onState({ row: r ? String(r.row) : "" });
+    document.getElementById("picked-row")?.scrollIntoView({ block: "nearest" });
+  };
 
   const filters = h("div.filters", { role: "group", "aria-label": "Filter sheet rows" },
     h("label.check", {},
-      h("input", { type: "checkbox", checked: fw, onchange: (e) => onState({ fw: e.target.checked ? "1" : "" }) }),
+      h("input", { type: "checkbox", id: "f-fw", checked: fw, onchange: (e) => onState({ fw: e.target.checked ? "1" : "" }) }),
       " Freshwater-only rows"),
     h("label", {}, "Interaction ",
-      h("select", { onchange: (e) => onState({ int: e.target.value }) },
+      h("select", { id: "f-int", onchange: (e) => onState({ int: e.target.value }) },
         h("option", { value: "" }, "All types"),
         INTERACTIONS.map((i) => h("option", { value: i, selected: i === inter }, INTERACTION_LABEL[i])))),
-    h("span.count", {}, `${shown.length} of ${rows.length} rows`));
+    h("label", {}, "Outcome ",
+      h("select", { id: "f-oc", onchange: (e) => onState({ oc: e.target.value }) },
+        h("option", { value: "" }, "All outcomes"),
+        [...new Set(rows.map((r) => firstOutcome(r.outcome)))].sort().map((o) => h("option", { value: o, selected: o === oc }, o)))),
+    (fw || inter || oc) && h("button.linklike", { type: "button", onclick: () => onState({ fw: "", int: "", oc: "" }) }, "Clear filters"),
+    h("span.count", { role: "status" }, `${shown.length} of ${rows.length} rows`));
 
   const chartBox = h("div.chart");
   const tip = h("div.tip", { role: "status", hidden: true });
@@ -38,14 +53,15 @@ export function renderContext(root, rows, studies, state, onState) {
     h("p.intro", {},
       "Every annotated row of the Hi-Knowledge invasional meltdown sheet, placed by the experts' verdict and their evidence weight ",
       h("span.formula", {}, "(method × √species × interaction × level)"),
-      ". Grey dots are other studies; A, B and C are ours."),
-    filters, summary, chartBox, tip, outcomeTable(shown, ours), tableView(shown, ours));
+      ". Grey dots are other studies; A, B and C are ours. Select a dot to read how the experts coded it."),
+    filters, summary, chartBox, tip, picked && rowCard(picked, ours, () => pick(null)),
+    outcomeTable(beforeOutcome, ours, oc, onState), tableView(shown, ours, pick, tableOpen));
 
   // Draw at the box's real width, and again whenever that width changes (layout, rotation, resize).
   let drawnW = 0;
   const ro = new ResizeObserver(([e]) => {
     const w = Math.round(e.contentRect.width);
-    if (w && w !== drawnW) { drawnW = w; drawContext(chartBox, tip, shown, ours); }
+    if (w && w !== drawnW) { drawnW = w; drawContext(chartBox, tip, shown, ours, picked, pick); }
   });
   ro.observe(chartBox);
   onLeave(() => ro.disconnect());
@@ -66,7 +82,7 @@ function placeSentence(shown, studies) {
   return out.length ? out : [h("span", {}, "None of the three papers matches this filter.")];
 }
 
-function drawContext(box, tip, shown, ours) {
+function drawContext(box, tip, shown, ours, picked, pick) {
   const W = Math.max(300, box.clientWidth);
   const narrow = W < 560;
   const M = { l: narrow ? 84 : 104, r: 46, t: 12, b: 44 };
@@ -76,7 +92,7 @@ function drawContext(box, tip, shown, ours) {
   const X = (w) => M.l + ((Math.log10(w) - x0) / (x1 - x0)) * (W - M.l - M.r);
   const Y = (v) => M.t + band * VERDICTS.indexOf(v) + band / 2;
 
-  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+  const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group",
     "aria-label": `Dot plot of ${shown.length} sheet rows by verdict and evidence weight; the table below lists them.` });
 
   for (const [i, v] of VERDICTS.entries()) {
@@ -106,16 +122,19 @@ function drawContext(box, tip, shown, ours) {
   const hide = () => { tip.hidden = true; };
 
   // Other rows first, our three on top.
+  const placed = [];
   const sorted = [...shown].sort((a, b) => ours.has(a.row) - ours.has(b.row));
   for (const r of sorted) {
     const st = ours.get(r.row);
     const cx = X(r.weight), cy = Y(r.verdict) + (st ? 0 : jitter(r.row) * band * 0.3);
-    const g = s("g", { class: st ? "dot ours" : "dot", "data-study": st?.id,
-      onmouseenter: () => show(r, cx, cy), onmouseleave: hide });
-    g.append(s("circle", { cx, cy, r: 10, class: "hit" }),
-      s("circle", { cx, cy, r: st ? 7 : 4, class: "mark" }));
+    const g = s("g", { class: `dot${st ? " ours" : ""}${r === picked ? " picked" : ""}`, "data-study": st?.id },
+      s("circle", { cx, cy, r: st ? 7 : r === picked ? 6 : 4, class: "mark" }));
+    placed.push({ r, cx, cy, g });
     if (st) {
       g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      g.id = `dot-${r.row}`;
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(r); } });
       g.setAttribute("aria-label", `${st.label}, ${st.short}: ${r.verdict}, weight ${r.weight.toFixed(1)}`);
       g.addEventListener("focus", () => show(r, cx, cy));
       g.addEventListener("blur", hide);
@@ -123,14 +142,45 @@ function drawContext(box, tip, shown, ours) {
     }
     svg.append(g);
   }
+  // Overlapping dots are hard to hit: the pointer takes the nearest dot within 40 px (Observable Plot's default reach).
+  const nearest = (e) => {
+    const b = svg.getBoundingClientRect();
+    const x = ((e.clientX - b.left) * W) / b.width, y = ((e.clientY - b.top) * H) / b.height;
+    let best = null, reach = 40;
+    for (const p of placed) { const d = Math.hypot(p.cx - x, p.cy - y); if (d < reach) { reach = d; best = p; } }
+    return best;
+  };
+  const point = (p) => {
+    placed.forEach((q) => q.g.classList.toggle("near", q === p));
+    svg.style.cursor = p ? "pointer" : "";
+    p ? show(p.r, p.cx, p.cy) : hide();
+  };
+  svg.addEventListener("pointermove", (e) => point(nearest(e)));
+  svg.addEventListener("pointerleave", () => point(null));
+  svg.addEventListener("click", (e) => { const p = nearest(e); if (p) pick(p.r); });
   box.replaceChildren(svg);
+}
+
+// The expert coding of one selected row.
+function rowCard(r, ours, onClose) {
+  const st = ours.get(r.row);
+  return h("section.definition-box.row-card", { id: "picked-row", "aria-label": "Selected sheet row", "data-study": st?.id },
+    h("p.kicker", {}, `Sheet row ${r.row}`),
+    h("h3", {}, `${r.authors} (${r.year})`),
+    h("p", {}, `${r.title}. ${r.journal}`),
+    h("p", {}, "Expert note: ", h("q", {}, r.effect)),
+    h("dl.hik", {}, [["Verdict", r.verdict], ["Weight", r.weight.toFixed(1)], ["Species", r.species], ["Habitat", r.habitat],
+      ["Interaction", INTERACTION_LABEL[r.interaction] || r.interaction], ["Level", r.level], ["Outcome", r.outcome], ["Design", `${r.design}, ${r.setting}`]]
+      .filter(([, v]) => v).map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))),
+    st && h("p", {}, h("a", { href: paperHref(st) }, `Full review of ${st.short}`)),
+    h("button.linklike", { type: "button", onclick: onClose }, "Close"));
 }
 
 // Verdict counts by what each study measured. The sheet often lists several outcomes ("Resource/ Dispersal");
 // a row counts under its first one, which the caption says. Counts only: no rates, no test.
 const firstOutcome = (o) => o.split("/")[0].trim().replace(/^Abundance$/, "Abundance and or Density");
 
-function outcomeTable(shown, ours) {
+function outcomeTable(shown, ours, oc, onState) {
   const counts = new Map();
   for (const r of shown) {
     const o = firstOutcome(r.outcome);
@@ -143,22 +193,22 @@ function outcomeTable(shown, ours) {
   return h("section.outcome-split", { "aria-labelledby": "outcome-title" },
     h("h3", { id: "outcome-title" }, "Does the verdict depend on what was measured?"),
     h("p.intro", {}, "The same rows, counted by the outcome the experts coded. A study with several outcomes counts under its first. ",
-      "These are descriptive counts with no statistical test, and the groups are small."),
+      "These are descriptive counts with no statistical test, and the groups are small. Select an outcome to show only its rows in the chart."),
     h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Verdict by outcome table (scrolls sideways)" },
       h("table.outcomes", {},
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "First coded outcome"),
           VERDICTS.map((v) => h("th.num", { scope: "col" }, v)), h("th.num", { scope: "col" }, "Rows"))),
-        h("tbody", {}, rows.map(([o, c]) => h("tr", {},
-          h("th", { scope: "row" }, o, c.ours.map((st) =>
+        h("tbody", {}, rows.map(([o, c]) => h("tr", { class: o === oc ? "on" : null },
+          h("th", { scope: "row" }, h("button.linklike", { type: "button", id: `oc-${o.replace(/\W+/g, "-")}`, "aria-pressed": String(o === oc), onclick: () => onState({ oc: o === oc ? "" : o }) }, o), c.ours.map((st) =>
             h("span.ours-tag", { "data-study": st.id, title: st.short }, " ", h("span.monogram", { "aria-hidden": "true" }, st.label),
               h("span.visually-hidden", {}, ` (${st.short}, one of our three)`)))),
           VERDICTS.map((v) => h("td.num", {}, String(c[v]))),
           h("td.num", {}, String(c.total))))))));
 }
 
-function tableView(shown, ours) {
+function tableView(shown, ours, pick, open) {
   const rows = [...shown].sort((a, b) => b.weight - a.weight);
-  return h("details.table-view", {},
+  return h("details.table-view", { open },
     h("summary", {}, `Table view (${rows.length} rows, heaviest first)`),
     h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Sheet rows table (scrolls sideways)" },
       h("table", {},
@@ -168,7 +218,8 @@ function tableView(shown, ours) {
           const st = ours.get(r.row);
           return h("tr", { class: st ? "ours" : null, "data-study": st?.id },
             h("td", {}, String(r.row)),
-            h("td", {}, st ? h("b", {}, `${st.label} · `) : "", `${r.authors} ${r.year}`),
+            h("td", {}, st ? h("b", {}, `${st.label} · `) : "",
+              h("button.linklike", { type: "button", id: `row-${r.row}`, onclick: () => pick(r) }, `${r.authors} ${r.year}`)),
             h("td", {}, r.verdict), h("td.num", {}, r.weight.toFixed(1)),
             h("td", {}, r.habitat), h("td", {}, r.interaction), h("td", {}, r.level), h("td", {}, r.outcome));
         })))));
@@ -197,13 +248,19 @@ export function renderNetwork(root, net, focusId, state, onState) {
     const [a, b] = [pos.get(l.source), pos.get(l.target)];
     const on = l.source === focusId || l.target === focusId;
     svg.append(s("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1],
-      class: on ? "edge on" : "edge", "stroke-width": l.value === 3 ? 4 : 1.5 }));
+      class: on ? "edge on" : "edge", "data-ends": `${l.source} ${l.target}`, "stroke-width": l.value === 3 ? 4 : 1.5 }));
   }
+  // Darken the links of one hypothesis: the one pointed at or focused, else the selected one.
+  const edges = [...svg.querySelectorAll(".edge")];
+  const light = (id) => edges.forEach((e) => e.classList.toggle("hot", e.dataset.ends.split(" ").includes(id)));
+  light(selected);
+  const linked = links.flatMap((l) => (l.source === selected ? [l.target] : l.target === selected ? [l.source] : [])).map(name);
   for (const id of nodes) {
     const [x, y] = pos.get(id);
     const role = id === focusId ? "focus" : nbr.has(id) ? "nbr" : "far";
     const right = x >= cx;
-    const g = s("g", { class: `node ${role}${id === selected ? " sel" : ""}`, tabindex: "0", role: "button",
+    const g = s("g", { class: `node ${role}${id === selected ? " sel" : ""}`, id: `node-${id}`, tabindex: "0", role: "button",
+      onmouseenter: () => light(id), onmouseleave: () => light(selected), onfocus: () => light(id), onblur: () => light(selected),
       "aria-label": `${name(id)}: show definition`, "aria-pressed": String(id === selected),
       onclick: () => onState({ node: id }),
       onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onState({ node: id }); } } },
@@ -221,7 +278,7 @@ export function renderNetwork(root, net, focusId, state, onState) {
     h("h2.section-title", {}, "Where the hypothesis sits in the Hi-Knowledge network"),
     h("p.intro", {}, "The twelve hypotheses of the Hi-Knowledge invasion biology network and the links the network draws between them. ",
       "Invasional meltdown and its four direct neighbours are in focus; thick lines are links of strength 3, thin ones strength 1 (as given in the network file). ",
-      "Click a hypothesis to read its definition."),
+      "Point at a hypothesis to see its links; select it to read its definition."),
     h("div.network-wrap", {},
       h("div.network-box", {}, svg),
       h("div.network-side", {},
@@ -233,6 +290,7 @@ export function renderNetwork(root, net, focusId, state, onState) {
           h("p.kicker", {}, selected === focusId ? "Focus hypothesis" : nbr.has(selected) ? "Neighbour" : "Not directly linked"),
           h("h3", {}, selNode.name),
           h("p", {}, defs.get(selected) || "No definition in the network file."),
+          h("p", {}, h("b", {}, "Linked to: "), linked.join(", ") || "none"),
           h("p.src", {}, "Source: ", h("a", { href: "data/raw/hik-network.json" }, "hik-network.json"),
             selNode.excel_filename && [" · expert sheet ", hasSheet(selNode.excel_filename)
               ? h("a", { href: `data/raw/hik-excel/${selNode.excel_filename}` }, selNode.excel_filename)

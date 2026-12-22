@@ -1,4 +1,4 @@
-import { closeItem, setState } from "./router.js";
+import { closeItem, readState, setState } from "./router.js";
 import { D, items, studyOf } from "./store.js";
 import { doiHref, h, icon, pdfHref } from "./dom.js";
 import { monogram } from "./parts.js";
@@ -30,10 +30,23 @@ export function showPanel(id) {
       copyLinkButton()),
     h("p.note", {}, "Verbatim quote, checked against this page of the PDF. Section names are ours."),
   );
+  const list = passagesOf(paper);
+  panel.querySelector(".step-count").textContent = `Passage ${list.indexOf(id) + 1} of ${list.length}`;
   const wasHidden = panel.hidden;
   panel.hidden = false;
   document.body.classList.add("sheet-open");
   if (wasHidden) panel.querySelector(".panel-close").focus();
+}
+
+// Every passage of one paper in display order; the panel steps through them and wraps at the ends.
+const passagesOf = (paper) => [...items].filter(([, e]) => e.paper === paper).map(([id]) => id);
+
+function step(by) {
+  const id = readState().get("item");
+  const list = passagesOf(items.get(id).paper);
+  const next = list[(list.indexOf(id) + by + list.length) % list.length];
+  setState({ item: next });
+  document.getElementById(`item-${next}`)?.scrollIntoView({ block: "center" });
 }
 
 // Crops of the cited figure or table (data/figures.json), each linking to its full PDF page.
@@ -73,6 +86,15 @@ export function initPanel() {
   const close = document.querySelector(".panel-close");
   close.append(icon("x"));
   close.addEventListener("click", closePanel);
+  const panel = document.getElementById("panel");
+  close.after(h("div.panel-step", {},
+    h("button", { type: "button", "aria-label": "Previous passage", onclick: () => step(-1) }, icon("chevron-left")),
+    h("button", { type: "button", "aria-label": "Next passage", onclick: () => step(1) }, icon("chevron-right")),
+    h("span.step-count", { role: "status" })));
+  panel.addEventListener("keydown", (e) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (by && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest("input")) { e.preventDefault(); step(by); }
+  });
   // A click anywhere outside the panel closes it (its own openers excepted, or they would reopen it at once).
   document.addEventListener("click", (e) => {
     if (!document.getElementById("panel").hidden && !e.target.closest('#panel, [aria-controls="panel"]')) setState({ item: "" });

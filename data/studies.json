@@ -901,11 +901,13 @@
     "Click a paper pill in the top bar for a full review of one study, including a critical appraisal of its design and statistics.",
     "Differences sorts the contrasts into meaning (different claims) and measurement (same claim, measured differently).",
     "Lab re-plots the key numbers behind each verdict. Every point links to its source.",
+    "In Differences, set your own definition of meltdown and see which studies still test it.",
+    "Search every quote from any page: press / or use the Search button.",
     "Terms with a dotted underline have a short definition on hover, focus or tap."
    ]
   },
    "lab": {
-   "intro": "The numbers behind each study's headline result, re-plotted on one visual scheme. Values are copied from the papers. Intervals marked 'ours' are our own computation. Each row links to the passage it comes from.",
+   "intro": "The numbers behind each study's headline result, re-plotted on one visual scheme. Values are copied from the papers. Intervals marked 'ours' are our own computation. Select a dot to open the passage it comes from. Point at a row to find the same study or lake in the other charts.",
    "sources": [
     {
      "id": "L-A1",
@@ -1232,6 +1234,13 @@
       75,
       100
      ],
+     "counts": {
+      "unit": "G. pulex eaten per trial, in animals (ours: % × number offered, 40 single and 20 mixed)",
+      "domain": [0, 20],
+      "ticks": [0, 5, 10, 15, 20],
+      "note": "Same trials, other unit. In animals, the no-shelter effect changes direction (14.8 to 11.6) and the shelter effect shrinks to about two animals, because mixed trials offered half as many G. pulex.",
+      "src": "A-C6"
+     },
      "groups": [
       "Single species",
       "Mixed with D. villosus"
@@ -1246,12 +1255,14 @@
         {
          "label": "single",
          "value": 37,
+         "held": 40,
          "sd": 14.7,
          "group": 0
         },
         {
          "label": "mixed",
          "value": 58.2,
+         "held": 20,
          "sd": 24.9,
          "group": 1
         }
@@ -1265,12 +1276,14 @@
         {
          "label": "single",
          "value": 8.6,
+         "held": 40,
          "sd": 12.8,
          "group": 0
         },
         {
          "label": "mixed",
          "value": 27.3,
+         "held": 20,
          "sd": 18.2,
          "group": 1
         }
@@ -1298,6 +1311,7 @@
       6
      ],
      "zero": true,
+     "whatIfN": {"reported": 4, "max": 40},
      "groups": [
       "Alligatorweed present vs removed (effect on hyacinth)",
       "Hyacinth and lettuce present vs removed (effect on alligatorweed)"
@@ -1421,6 +1435,7 @@
       0.75,
       1
      ],
+     "logScale": {"domain": [-3, 0], "ticks": [0.001, 0.01, 0.1, 1]},
      "groups": [
       "Quagga-dominated",
       "Zebra-dominated"
@@ -1482,6 +1497,7 @@
       1.5,
       2
      ],
+     "logScale": {"domain": [-3, 0.5], "ticks": [0.001, 0.01, 0.1, 1]},
      "groups": [
       "Zebra-dominated, 1990/92 (dry weight)",
       "Zebra-dominated, 2011–12 (wet weight)",
@@ -1743,6 +1759,27 @@
     "text": "Recomputing p-values from the reported F and df exposed typos in Beggel et al. and Wundrow et al. (we did not do this for Burlakova et al.). None flips a significance call; they are worth knowing when quoting numbers.",
     "refs": ["A-Q5", "A-Q6", "B-Q5"]
    }
+  ]
+ },
+ "explorer": {
+  "note": "Our reading, not the authors' or Hi-K's. Each result says what this study's data can show under the definition you pick, and links the passages it rests on.",
+  "questions": [
+   {"id": "outcome", "label": "What has to increase?", "options": [{"id": "impact", "label": "Harm to native species"}, {"id": "survival", "label": "Success of another invader"}]},
+   {"id": "direction", "label": "Who has to help whom?", "options": [{"id": "one", "label": "One invader helping is enough"}, {"id": "mutual", "label": "Both must help each other"}]}
+  ],
+  "cells": [
+   {"outcome": "impact", "direction": "one", "study": "beggel2016", "result": "supports", "text": "With shelter, the share of natives eaten rises when the second invader is present. A prey-density effect is not ruled out.", "refs": ["A-E2", "A-C6"]},
+   {"outcome": "impact", "direction": "one", "study": "wundrow2012", "result": "untested", "text": "The focus is the other invader. Native plants were recorded, but their only signal was read by eye, without contrast tests.", "refs": ["B-Q6"]},
+   {"outcome": "impact", "direction": "one", "study": "burlakova2014", "result": "contradicts", "text": "Infestation of natives fell as the second invader replaced the first. The evidence is indirect: dominance is confounded with lake.", "refs": ["C-E1", "C-E4", "C-Q1"]},
+   {"outcome": "impact", "direction": "mutual", "study": "beggel2016", "result": "untested", "text": "Only the amphipod's effect on goby predation was measured. That it helps the goby spread is inferred.", "refs": ["A-E6"]},
+   {"outcome": "impact", "direction": "mutual", "study": "wundrow2012", "result": "untested", "text": "The focus is the other invader. Native plants were recorded, but their only signal was read by eye, without contrast tests.", "refs": ["B-Q6"]},
+   {"outcome": "impact", "direction": "mutual", "study": "burlakova2014", "result": "untested", "text": "The two mussels are compared trait by trait. Their interaction is not tested in either direction.", "refs": ["C-Q6"]},
+   {"outcome": "survival", "direction": "one", "study": "beggel2016", "result": "untested", "text": "Only the amphipod's effect on goby predation was measured. That it helps the goby spread is inferred.", "refs": ["A-E6"]},
+   {"outcome": "survival", "direction": "one", "study": "wundrow2012", "result": "mixed", "text": "Alligatorweed hinders the arrival of hyacinth but boosts its patch growth. The authors call the net effect positive.", "refs": ["B-E1"]},
+   {"outcome": "survival", "direction": "one", "study": "burlakova2014", "result": "untested", "text": "Quagga mussels replaced zebra mussels. Whether one helped the other to establish was not tested.", "refs": ["C-C1", "C-O1"]},
+   {"outcome": "survival", "direction": "mutual", "study": "beggel2016", "result": "untested", "text": "Only the amphipod's effect on goby predation was measured. That it helps the goby spread is inferred.", "refs": ["A-E6"]},
+   {"outcome": "survival", "direction": "mutual", "study": "wundrow2012", "result": "contradicts", "text": "Help runs one way only: in return, hyacinth suppresses alligatorweed.", "refs": ["B-E2", "B-E4"]},
+   {"outcome": "survival", "direction": "mutual", "study": "burlakova2014", "result": "untested", "text": "Quagga mussels replaced zebra mussels. Whether one helped the other to establish was not tested.", "refs": ["C-C1", "C-O1"]}
   ]
  },
  "differences": [

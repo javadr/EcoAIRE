@@ -30,6 +30,7 @@ export const facetBadge = (key) => h("span.facet-badge", { "aria-hidden": "true"
 
 // ---- Glossary: dotted terms with a floating definition ----------------------------
 
+// Any element with data-def shows it in the shared tooltip (glossary terms, Lab dots).
 // Wraps the first occurrence of each glossary term in a text with a focusable .term span.
 export function gloss(text) {
   const terms = [...D.data.glossary].sort((a, b) => b.term.length - a.term.length);
@@ -56,7 +57,7 @@ export function initTerms() {
     tip.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`;
     tip.style.top = `${r.bottom + tip.offsetHeight + 12 > innerHeight ? r.top - tip.offsetHeight - 6 : r.bottom + 6}px`;
   };
-  const termOf = (e) => e.target.closest?.(".term");
+  const termOf = (e) => e.target.closest?.("[data-def]");
   for (const [ev, fn] of [["mouseover", show], ["focusin", show], ["click", show]]) {
     document.addEventListener(ev, (e) => { const t = termOf(e); if (t) fn(t); });
   }

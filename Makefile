@@ -81,6 +81,7 @@ data/hik_im.json: data/raw/hik-excel/Hi-K_Invasional_meltdown.xlsx scripts/hik_e
 
 validate: ## check data/studies.json against schema/ and its cross-references
 	$(PY) scripts/validate_data.py
+	@if command -v node >/dev/null; then node scripts/check_lab.mjs; else echo "node not found: Lab self-check skipped"; fi
 quotes: ## check each quote in data/studies.json is on its cited PDF page
 	$(PY) scripts/check_quotes.py
 
@@ -93,6 +94,7 @@ figures: ## crop the figures/tables listed in data/figures.json from the PDFs in
 reproduce: verify ## rebuild derived data from scratch and fail if it differs from the committed copy
 	$(PY) scripts/hik_extract.py
 	$(PY) scripts/validate_data.py
+	@if command -v node >/dev/null; then node scripts/check_lab.mjs; else echo "node not found: Lab self-check skipped"; fi
 	$(PY) scripts/check_quotes.py
 	$(PY) scripts/export.py
 	$(PY) scripts/crop_figures.py

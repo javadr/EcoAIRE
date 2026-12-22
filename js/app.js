@@ -6,6 +6,7 @@ import { D, load, studyOf } from "./store.js";
 import { defaultTrigger, hasTrigger, notify, readState, runLeave, setState, subscribe } from "./router.js";
 import { initTerms, monogram, paperHref } from "./parts.js";
 import { initPanel, showPanel } from "./panel.js";
+import { initSearch, searchButton } from "./search.js";
 import { renderHypothesis } from "./views/hero.js";
 import { renderBriefing } from "./views/briefing.js";
 import { renderCompare } from "./views/compare.js";
@@ -19,7 +20,7 @@ import { renderContext, renderNetwork } from "./charts.js";
 // One renderer per route: (root element, URL state) -> fills the root.
 const RENDER = {
   briefing: (root) => renderBriefing(root, D.data),
-  compare: (root) => renderCompare(root, D.data, D.hik),
+  compare: (root, st) => renderCompare(root, D.data, D.hik, st),
   differences: (root, st) => renderDifferences(root, D.data, st),
   lab: (root) => renderLab(root, D.data),
   rubric: (root) => renderRubric(root, D.data),
@@ -36,7 +37,7 @@ function renderPapersNav(currentPaper) {
   document.getElementById("papers-nav").replaceChildren(h("span.papers-label", {}, "Papers"), h("ul", {}, D.studies.map((st) =>
     h("li", {}, h("a.paper-pill", { href: paperHref(st), "data-study": st.id, title: st.title,
       "aria-current": st.id === currentPaper ? "page" : null },
-      monogram(st), h("span.pill-name", {}, st.short.replace(" et al.", "")))))));
+      monogram(st), h("span.pill-name", {}, st.short.replace(" et al.", "")))))), searchButton());
 }
 
 // Tab icons (Lucide), always beside a text label.
@@ -65,7 +66,10 @@ function route() {
     // A study page is about one paper: the hypothesis hero would only push it down.
     document.getElementById("hypothesis").hidden = view !== "compare";
     runLeave();
+    // A filter re-renders the view it sits in: put focus back on the same control (by id).
+    const focused = root.contains(document.activeElement) ? document.activeElement.id : "";
     RENDER[view](root, st);
+    if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
     root.setAttribute("aria-label", view === "paper" ? studyOf(st.get("paper")).short : VIEWS.find(([v]) => v === view)[1]);
     document.title = (view === "paper" ? `${studyOf(st.get("paper")).short} · ` : "") + TITLE;
     // Switching view from the tab bar: bring the view's heading to the top, keep focus sensible.
@@ -100,6 +104,7 @@ async function main() {
 
   initTerms();
   initPanel();
+  initSearch();
   // Skip link: move focus to the view without touching the hash (the hash holds the view state).
   document.querySelector(".skip").addEventListener("click", (e) => {
     e.preventDefault();

@@ -3,6 +3,7 @@ import { setState } from "../router.js";
 import { items } from "../store.js";
 import { h } from "../dom.js";
 import { chip, gloss, monogram } from "../parts.js";
+import { definitionExplorer } from "./explorer.js";
 
 // ---- View: Differences (measurement vs meaning) ------------------------------------
 
@@ -15,7 +16,7 @@ export function renderDifferences(root, data, state) {
   const toggle = h("div.segmented", { role: "group", "aria-label": "Kind of difference" },
     [["", "All", data.differences.length], ["meaning", "Meaning", counts.meaning], ["measurement", "Measurement", counts.measurement]]
       .map(([k, label, n]) => h("button", {
-        type: "button", "aria-pressed": String(k === kind), "data-kind": k || "all",
+        type: "button", id: `kind-${k || "all"}`, "aria-pressed": String(k === kind), "data-kind": k || "all",
         onclick: () => setState({ kind: k }),
       }, label, h("span.count-badge", {}, String(n)))));
 
@@ -23,6 +24,8 @@ export function renderDifferences(root, data, state) {
     h("div.view-head", {},
       h("h2.section-title", {}, "Differences"),
       h("p.intro", {}, "Where the studies part ways, and whether it is about what they mean or only about how they measure.")),
+    definitionExplorer(data, state),
+    h("h3.sub-title", {}, "Ten differences, sorted"),
     h("div.kind-key", {},
       h("p", { "data-kind": "meaning" }, h("b", {}, "Meaning"),
         "Different claims under the same name. Matching the methods would not make them agree."),

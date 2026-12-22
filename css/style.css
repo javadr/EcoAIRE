@@ -436,9 +436,9 @@ thead th .monogram { width: 1.5rem; height: 1.5rem; vertical-align: -6px; margin
 .chart .xlab, .chart .ysub { font-size: 12px; fill: var(--muted); }
 .chart .ylab { font-size: 13px; font-weight: 600; fill: var(--ink); }
 .chart .xtitle { font-size: 12px; fill: var(--muted); }
-.dot .hit { fill: transparent; }
 .dot .mark { fill: var(--dot); stroke: var(--card); stroke-width: 1.5; }
-.dot:hover .mark { fill: var(--ink); }
+.dot.near .mark, .dot.picked .mark { fill: var(--ink); }
+.dot.ours.near .mark, .dot.ours.picked .mark { fill: var(--s-fg); stroke: var(--ink); }
 .dot.ours .mark { fill: var(--s-fg, var(--river)); stroke: var(--card); stroke-width: 2.5; }
 .dot.ours:focus { outline: none; }
 .dot.ours:focus .mark { stroke: var(--ink); }
@@ -462,6 +462,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .network { display: block; width: 100%; height: auto; font: 13px var(--font); }
 .edge { stroke: var(--rule); }
 .edge.on { stroke: var(--river); }
+.edge.hot { stroke: var(--ink); }
 .node { cursor: pointer; }
 .node circle { fill: var(--card); stroke: var(--dot); stroke-width: 2; }
 .node text { fill: var(--muted); }
@@ -695,3 +696,90 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .cmap-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cmap .brief-study small { margin-left: 0.5rem; }
 @media (max-width: 40rem) { .cmap-pages { grid-template-columns: repeat(10, minmax(0, 1fr)); } .cmap-pages li { min-height: 3.5rem; } }
+
+/* ---- Interactions ------------------------------------------------------------------------- */
+/* The chart's tooltip is placed inside the view, not the window. */
+.chart + .tip { position: absolute; }
+
+/* Lab: dots are buttons with a larger invisible target; legend entries switch a group on and off. */
+button.dp-dot { padding: 0; cursor: pointer; }
+button.dp-dot::after { content: ""; position: absolute; inset: -.5rem; }
+button.dp-dot:hover, button.dp-dot:focus-visible { z-index: 1; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); outline: none; }
+.dp-row[data-row] { margin: 0 -.5rem; padding: 0 .5rem; border-radius: 6px; }
+.dp-row.dp-axis { margin: 0 -.5rem; padding: 0 .5rem; }
+.dp-row.linked { background: var(--active); }
+.dp-row.linked .dp-val { color: var(--ink); }
+.legend-btn { display: flex; align-items: center; gap: 0.25rem; min-height: 1.75rem; padding: 0 0.25rem; border: 0; border-radius: 6px; background: none; cursor: pointer; text-align: left; }
+.legend-btn:hover { background: var(--fill); }
+.legend-btn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.legend-btn[aria-pressed="false"] .dp-dot { opacity: .35; }
+.lab-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+.lab-controls .segmented { margin: 0; }
+.lab-controls .segmented button { min-height: 2rem; padding: 0 0.75rem; font-size: var(--t13); }
+.whatif { margin: 0.75rem 0; padding: 0.75rem 1rem; background: var(--fill); border-radius: 10px; font-size: var(--t13); }
+.whatif label { font-weight: 600; }
+.whatif input { display: block; width: 100%; min-height: 2rem; margin: 0; accent-color: var(--river); cursor: pointer; }
+.whatif-out { display: block; font-variant-numeric: tabular-nums; margin-bottom: 0.25rem; }
+@media (prefers-reduced-motion: no-preference) { button.dp-dot { transition: left .25s cubic-bezier(.2, .8, .2, 1); } }
+
+/* Segmented controls: hover and disabled */
+.segmented button:hover { color: var(--ink); }
+.segmented button:disabled { cursor: default; }
+.segmented button[data-study][aria-pressed="false"] .monogram { background: none; color: var(--muted); box-shadow: inset 0 0 0 1px var(--dot); }
+.compare-controls { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+@media (hover: hover) { .glance tbody tr:not(.facet-row):hover > * { background: var(--fill); } }
+
+/* Definition explorer */
+.explorer { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); margin-bottom: 2rem; }
+.explorer h3 { font-size: var(--t24); margin-bottom: 1rem; }
+.explorer-qs { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.explorer-q { font-size: var(--t15); font-weight: 600; margin-bottom: 0.25rem; }
+.explorer-sum { font-size: var(--t20); margin-bottom: 1rem; }
+.explorer-cells { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; }
+.explorer-cells li { padding: 1rem; border-radius: 12px; background: var(--fill); }
+.explorer-cells li[data-result="untested"] { background: none; box-shadow: inset 0 0 0 1px var(--rule); }
+.explorer-cells p { font-size: var(--t15); }
+.explorer-cells li > p:not([class]) { margin: 0.25rem 0 0.5rem; }
+.verdict-mark[data-verdict="mixed"], .verdict-mark[data-verdict="untested"] { color: var(--neutral); }
+.brief-try { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem; }
+
+/* Experts: selected row and outcome */
+.row-card { margin-top: 1rem; }
+.row-card .hik { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+.outcomes tr.on > * { background: var(--active); }
+.outcomes .linklike, .table-view .linklike { min-height: 1.75rem; text-align: left; text-decoration-color: var(--dot); }
+
+/* Source panel: step through the passages of one paper */
+.panel-step { display: flex; align-items: center; gap: 0.25rem; min-height: 2.75rem; margin-right: 3rem; }
+.panel-step button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--fill); cursor: pointer; }
+.panel-step button:hover { background: var(--river-soft); color: var(--river); }
+.step-count { margin-left: 0.5rem; font-size: var(--t13); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Search */
+.search-open { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; margin-left: auto; padding: 0 0.75rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--muted); font-size: var(--t15); cursor: pointer; }
+.search-open:hover { color: var(--ink); border-color: var(--dot); }
+kbd { font: var(--t13) var(--mono); padding: 0 0.35rem; border-radius: 4px; background: var(--fill); }
+.search { width: min(44rem, 100vw - 2rem); max-height: min(80vh, 44rem); margin: 10vh auto auto; padding: 0; border: 0; border-radius: var(--r); background: var(--card); color: var(--ink); box-shadow: var(--sheet-shadow); }
+.search[open] { display: flex; flex-direction: column; }
+.search::backdrop { background: rgba(39, 37, 30, .4); }
+.search-head { display: flex; gap: 0.5rem; padding: 0.75rem 0.75rem 0; }
+.search-head input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 0.75rem; font: inherit; color: inherit; border: 1px solid var(--dot); border-radius: 10px; background: var(--card); }
+.search-close { width: 2.75rem; height: 2.75rem; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--fill); cursor: pointer; }
+.search-count { padding: 0.5rem 1rem; font-size: var(--t13); color: var(--muted); }
+.search-list { list-style: none; margin: 0; padding: 0 0.5rem 0.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.search-list button { display: flex; align-items: flex-start; gap: 0.75rem; width: 100%; padding: 0.5rem; border: 0; border-radius: 10px; background: none; text-align: left; font-size: var(--t15); line-height: 1.45; cursor: pointer; }
+.search-list button:hover, .search-list button:focus-visible { background: var(--fill); }
+.search-hit { flex: 1; min-width: 0; display: grid; gap: 0.125rem; }
+.search-hit q { color: var(--muted); font-size: var(--t13); }
+.search-loc { font-size: var(--t13); color: var(--river); font-weight: 600; max-width: 7rem; text-align: right; }
+.search mark { background: var(--active); color: inherit; box-shadow: 0 1px 0 var(--active-line); }
+@media (max-width: 40rem) {
+  .search-label, .search-open kbd { display: none; }
+  .search-open { width: 2.5rem; padding: 0; justify-content: center; }
+  .search { margin-top: 1rem; max-height: calc(100dvh - 2rem); }
+}
+@media print { .search-open, .explorer .segmented, .lab-controls, .whatif { display: none; } }
+@media (forced-colors: active) { button.dp-dot { forced-color-adjust: none; } .segmented button[aria-pressed="true"], .dp-row.linked { outline: 2px solid Highlight; } }
+.filters label { max-width: 100%; }
+.filters select { max-width: 100%; }
+@media (max-width: 40rem) { .brand-mark { display: none; } .topbar-inner { column-gap: 0.5rem; } .papers-nav { gap: 0.25rem; } .papers-nav ul { gap: 0.25rem; } }

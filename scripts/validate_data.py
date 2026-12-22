@@ -41,6 +41,16 @@ if not errors:  # the checks below assume the shape the schema just confirmed
         for r in q.get("refs", []):
             if r not in item_ids:
                 errors.append(f"briefing: unknown ref {r}")
+    # Every definition the explorer offers needs exactly one sourced result per study.
+    opts = {q["id"]: [o["id"] for o in q["options"]] for q in data["explorer"]["questions"]}
+    want = sorted((o, d, s) for o in opts["outcome"] for d in opts["direction"] for s in ids)
+    if sorted((c["outcome"], c["direction"], c["study"]) for c in data["explorer"]["cells"]) != want:
+        errors.append("explorer.cells do not cover each definition x study exactly once")
+    label = {s["id"]: s["label"] for s in data["studies"]}
+    for c in data["explorer"]["cells"]:
+        for r in c["refs"]:
+            if r not in item_ids or not r.startswith(f"{label[c['study']]}-"):
+                errors.append(f"explorer: {r} is not an item of {c['study']}")
     by_id = {f["id"]: f for f in figs["figures"]}
     for i, f in by_id.items():
         if f["paper"] not in ids:

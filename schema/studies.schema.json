@@ -14,7 +14,8 @@
     "lab",
     "method",
     "synthesis",
-    "differences"
+    "differences",
+    "explorer"
   ],
   "$defs": {
     "id": {
@@ -446,6 +447,85 @@
               "rows": {
                 "type": "array",
                 "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "explorer": {
+      "type": "object",
+      "required": [
+        "note",
+        "questions",
+        "cells"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "options"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "outcome",
+                  "direction"
+                ]
+              }
+            }
+          }
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "outcome",
+              "direction",
+              "study",
+              "result",
+              "text",
+              "refs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "impact",
+                  "survival"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "one",
+                  "mutual"
+                ]
+              },
+              "study": {
+                "$ref": "#/$defs/paperId"
+              },
+              "result": {
+                "enum": [
+                  "supports",
+                  "mixed",
+                  "contradicts",
+                  "untested"
+                ]
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "refs": {
+                "$ref": "#/$defs/refs"
               }
             }
           }
