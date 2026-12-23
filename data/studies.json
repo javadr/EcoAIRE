@@ -1697,6 +1697,28 @@
    "map_note": "Each button is one extracted item placed on the page of the paper it cites. The letter is its facet: H hypothesis, O operationalization, C context, E evidence, Q our appraisal. Click one to open its quote."
   },
  "method": {
+  "selection": {
+   "message": "Same kind of interaction, three different expert verdicts, three different designs, and both meanings of \"meltdown\".",
+   "funnel": [
+    {"n": 208, "label": "expert entries", "why": "the whole Hi-K sheet"},
+    {"n": 46, "label": "freshwater only", "why": "comparable ecosystems"},
+    {"n": 14, "label": "two-way interaction", "why": "two invaders, each affecting the other"},
+    {"n": 8, "label": "confirmed free to read", "why": "so you can check every quote"},
+    {"n": 3, "label": "chosen", "why": "one per verdict and design"}
+   ],
+   "papers": [
+    {"row": 207, "name": "Beggel 2016", "verdict": "Supported", "design": "Lab experiment", "measures": "Impact", "harm": "Yes, a native amphipod", "decision": "Tests harm in a controlled setting", "study": "beggel2016"},
+    {"row": 198, "name": "Rosewarne 2016", "verdict": "Supported", "design": "Outdoor tanks", "measures": "Impact", "harm": "Yes, groups of prey animals", "decision": "Closest alternative; Beggel follows one native species"},
+    {"row": 205, "name": "Kobak 2016", "verdict": "Supported", "design": "Lab experiment", "measures": "Dispersal", "harm": "No", "decision": "Only how invaders spread"},
+    {"row": 133, "name": "Chucholl 2013", "verdict": "Supported", "design": "Mixed", "measures": "Food use, abundance", "harm": "Not coded", "decision": "No single design"},
+    {"row": 119, "name": "Wundrow 2012", "verdict": "Undecided", "design": "Field experiment", "measures": "Growth, abundance", "harm": "No, success of the other invader", "decision": "The only undecided paper", "study": "wundrow2012"},
+    {"row": 156, "name": "Burlakova 2014", "verdict": "Questioned", "design": "Field survey", "measures": "Abundance", "harm": "Yes, native mussels", "decision": "Same harm question as Beggel", "study": "burlakova2014"},
+    {"row": 147, "name": "Hasegawa 2014", "verdict": "Questioned", "design": "Field survey", "measures": "Abundance", "harm": "No", "decision": "Only the two invaders"},
+    {"row": 75, "name": "Platvoet 2009", "verdict": "Questioned", "design": "Mixed", "measures": "Growth, abundance", "harm": "Not coded", "decision": "No single design"}
+   ],
+   "takeaway": "Beggel and Burlakova both ask if natives suffer more, with opposite answers. Wundrow asks if one invader helps the next.",
+   "note": "Verdict, design and measure: Hi-Knowledge expert sheet. Harm to natives: our reading of the sheet and abstracts. Free to read: OpenAlex, 23 Dec 2026. Choosing Beggel over Rosewarne is a judgement call."
+  },
    "steps": [
     {
      "title": "Hypothesis",
@@ -1704,7 +1726,7 @@
     },
     {
      "title": "Studies",
-     "text": "Picked three freshwater studies, each a row of that sheet, that differ in design (lab, field experiment, survey), in what is measured, and in what 'meltdown' is taken to mean."
+     "text": "Of the sheet's 208 entries, 46 are freshwater only, 14 of those study two invaders affecting each other, and 8 of those were confirmed free to read. From these we picked one per expert verdict, each with a different design: Beggel (supported, lab experiment), Wundrow (undecided, field experiment) and Burlakova (questioned, field survey). Beggel and Burlakova both ask whether native species suffer more; Wundrow asks whether one invader helps the next."
     },
     {
      "title": "Extraction",

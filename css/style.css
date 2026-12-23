@@ -613,11 +613,45 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Briefing, Method: prose sections */
 .sub-title { font-size: var(--t17); margin: 2rem 0 0.5rem; }
-.view section > p, .plain, .look-for, .method-steps { max-width: 46rem; line-height: 1.6; }
+.view section > p, .plain, .look-for, .method-steps p { max-width: 46rem; line-height: 1.6; }
 .plain { padding-left: 1.25rem; }
 .look-for { padding-left: 1.25rem; display: grid; gap: 0.5rem; }
-.method-steps { padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+.method-steps { padding-left: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; line-height: 1.6; }
+.selection summary { cursor: pointer; color: var(--river); font-weight: 500; min-height: 2.75rem; display: flex; align-items: center; gap: 0.5rem; width: fit-content; }
+.selection summary::before { content: "+"; width: 0.75rem; }
+.selection[open] summary::before { content: "\2212"; }
 .method-steps p { margin: 0.125rem 0 0; color: var(--muted); }
+.funnel { list-style: none; margin: 1rem 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem; line-height: 1.35; }
+.funnel li { position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem 1rem; border-radius: var(--r); background: var(--fill); }
+.funnel li + li::before { content: "\2192"; position: absolute; right: 100%; top: 50%; width: 1.75rem; text-align: center; transform: translateY(-50%); color: var(--muted); }
+.funnel b { font-size: var(--t30); line-height: 1.1; }
+.funnel span { font-weight: 600; font-size: var(--t15); }
+.funnel small { font-size: var(--t13); color: var(--muted); }
+.funnel li:last-child { background: var(--river); color: var(--on-strong); }
+.funnel li:last-child small { color: inherit; }
+.finalists { border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+.finalists tbody th { font-weight: 400; white-space: nowrap; }
+.finalists tbody .verdict-group th { background: var(--fill); font-weight: 600; padding-block: 0.5rem; }
+.finalists tr:not(.chosen) td, .finalists tbody tr:not(.chosen, .verdict-group) th { color: var(--muted); }
+.finalists .chosen { background: var(--s-bg); }
+.finalists .chosen th { font-weight: 600; box-shadow: inset 4px 0 0 var(--s-fg); }
+.finalists .chosen a { color: inherit; }
+.finalists .monogram { background: var(--s-fg); color: var(--card); margin-right: 0.5rem; vertical-align: middle; }
+.chosen-tag { margin-left: 0.5rem; font-size: var(--t13); color: var(--s-fg); }
+.selection .selection-takeaway { margin: 1rem 0 0.5rem; color: var(--ink); font-weight: 600; }
+/* Narrow: the funnel stacks and each paper becomes a short labelled list. */
+@media (max-width: 52rem) {
+  .funnel { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .funnel li + li::before { content: "\2193"; right: auto; left: 1rem; top: -0.75rem; width: auto; }
+  .finalists, .finalists tbody, .finalists tr, .finalists th, .finalists td { display: block; }
+  .finalists thead { display: none; }
+  .finalists tbody tr:not(.verdict-group) { padding: 0.75rem 1rem; border-bottom: 1px solid var(--rule); }
+  .finalists tbody tr:not(.verdict-group) > * { padding: 0.125rem 0; border: 0; }
+  .finalists .chosen { box-shadow: inset 4px 0 0 var(--s-fg); }
+  .finalists .chosen th { box-shadow: none; }
+  .finalists td { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.5rem; }
+  .finalists td::before { content: attr(data-label); font-size: var(--t13); color: var(--muted); }
+}
 .brief-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .brief-card { background: var(--card); border-radius: 12px; padding: 1rem 1rem; box-shadow: inset 0 4px 0 var(--s-fg), var(--shadow); }
 .brief-card h3 { font-size: var(--t17); margin: 0.5rem 0 0.5rem; }

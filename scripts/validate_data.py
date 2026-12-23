@@ -51,6 +51,19 @@ if not errors:  # the checks below assume the shape the schema just confirmed
         for r in c["refs"]:
             if r not in item_ids or not r.startswith(f"{label[c['study']]}-"):
                 errors.append(f"explorer: {r} is not an item of {c['study']}")
+    # The paper-selection funnel and finalists must match the expert sheet they summarise.
+    sel = data["method"]["selection"]
+    hik = {r["row"]: r for r in json.loads((ROOT / "data/hik_im.json").read_text())["rows"]}
+    fresh = [r for r in hik.values() if r["freshwater_only"]]
+    counts = [len(hik), len(fresh), sum(r["interaction"] == "A = B" for r in fresh), len(sel["papers"]), len(ids)]
+    if [f["n"] for f in sel["funnel"]] != counts:
+        errors.append(f"method.selection: funnel counts are not {counts}")
+    if {p["study"]: p["row"] for p in sel["papers"] if "study" in p} != {s["id"]: s["hik_row"] for s in data["studies"]}:
+        errors.append("method.selection: chosen papers differ from the studies")
+    for p in sel["papers"]:
+        r = hik.get(p["row"], {})
+        if (r.get("verdict"), r.get("interaction"), r.get("freshwater_only"), str(r.get("year"))) != (p["verdict"], "A = B", True, p["name"][-4:]):
+            errors.append(f"method.selection: {p['name']} does not match sheet row {p['row']}")
     by_id = {f["id"]: f for f in figs["figures"]}
     for i, f in by_id.items():
         if f["paper"] not in ids:

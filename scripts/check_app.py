@@ -148,6 +148,17 @@ async def the_expert_chart_keeps_keyboard_focus(page):
     await focused(page, "f-fw")
 
 
+@test("view=method")
+async def the_finalists_open_on_demand_and_fit_a_phone(page):
+    table = page.locator(".finalists")
+    await expect(table).to_be_hidden()
+    await page.locator(".selection summary").press("Enter")
+    await expect(table).to_be_visible()
+    await expect(table.locator("tr.chosen")).to_have_count(3)
+    await page.set_viewport_size({"width": 360, "height": 700})
+    assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

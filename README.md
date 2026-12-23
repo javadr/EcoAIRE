@@ -63,7 +63,7 @@ The app is static HTML, JS and CSS with no build step and no backend.
 ## Methodology (one page)
 
 1. **Hypothesis.** Chose *Invasional meltdown* from the Hi-K network and read its expert sheet (`data/raw/hik-excel/`).
-2. **Studies.** Picked three freshwater studies (each a row of that sheet) that differ in design (lab, field experiment, survey), in the organisms measured, and in what "meltdown" is taken to mean.
+2. **Studies.** Narrowed the sheet's 208 entries to 46 freshwater-only, 14 with two-way interaction and 8 confirmed free to read, then picked one per expert verdict, each with a different design (lab, field experiment, survey). Together they cover both meanings of "meltdown". The eight finalists are compared in [`docs/paper-selection.md`](docs/paper-selection.md).
 3. **Extraction.** For each study, items were extracted under H, O, C and E. Each item has a paraphrase, a verbatim quote of at most 45 words, and a location (page, section, figure, table). `scripts/check_quotes.py` fails the build if any quote is absent from its cited PDF page.
 4. **Appraisal.** Per study, notes on design, replication, analysis and validity, each tied to a quote. Items marked **Ours** are our own reading or recomputation (for example p-values recomputed from reported F and df, approximate confidence intervals for Cohen's d). Verdict and evidence strength are also ours; the Hi-K verdict is shown beside them with a statement of agreement.
 5. **Differences.** Each difference is classified as *meaning* (the studies make different claims under one name) or *measurement* (one claim, measured differently), using the seven-question rubric.
