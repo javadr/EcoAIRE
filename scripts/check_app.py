@@ -1,0 +1,187 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["playwright>=1.50"]
+# ///
+"""Check the app's interactions in headless Chrome, each test on its own page, all at once.
+
+Usage: uv run scripts/check_app.py   (needs an installed Google Chrome)
+"""
+import asyncio
+import sys
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.async_api import async_playwright, expect
+
+ROOT = Path(__file__).resolve().parent.parent
+TIP = "body > .tip"
+TESTS = []
+
+
+def test(view):
+    def add(fn):
+        TESTS.append((view, fn))
+        return fn
+    return add
+
+
+def focused(page, id_):
+    return expect(page.locator(f"#{id_}")).to_be_focused()
+
+
+@test("view=differences")
+async def explorer_shows_the_result_of_each_definition(page):
+    want = {("impact", "one"): ["Supports", "Not tested", "Contradicts"],
+            ("impact", "mutual"): ["Not tested"] * 3,
+            ("survival", "one"): ["Not tested", "Mixed", "Not tested"],
+            ("survival", "mutual"): ["Not tested", "Contradicts", "Not tested"]}
+    for (outcome, direction), results in want.items():
+        await page.click(f"#ex-outcome-{outcome}")
+        await page.click(f"#ex-direction-{direction}")
+        await expect(page.locator(".explorer .verdict-mark")).to_have_text(results)
+    await focused(page, "ex-direction-mutual")
+
+
+@test("view=differences")
+async def explorer_reports_the_native_plant_test_of_wundrow(page):
+    await expect(page.locator(".explorer li[data-study=wundrow2012]")).to_contain_text("p = 0.04")
+
+
+@test("view=lab")
+async def every_lab_dot_shows_its_own_value(page):
+    # Every dot whose centre is not hidden behind another visible dot must answer for itself.
+    wrong = await page.evaluate("""() => [...document.querySelectorAll('button.dp-dot')].flatMap((dot) => {
+      dot.scrollIntoView({ block: 'center' });
+      const mid = (d) => { const r = d.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const [x, y] = mid(dot);
+      const covered = [...dot.parentElement.querySelectorAll('button.dp-dot')].some((d) => d !== dot && Math.abs(mid(d)[0] - x) < 8);
+      const hit = document.elementFromPoint(x, y);
+      return covered || hit === dot ? [] : [`${dot.dataset.def} -> ${hit?.dataset?.def ?? hit?.className}`];
+    })""")
+    assert not wrong, wrong
+    dot = page.locator("[data-key='Amblema plicata|1']")
+    await dot.scroll_into_view_if_needed()
+    box = await dot.bounding_box()
+    await page.wait_for_timeout(200)  # the tooltip hides while the page scrolls
+    await page.mouse.move(box["x"] + 3, box["y"] + box["height"] / 2)
+    await expect(page.locator(TIP)).to_contain_text("0.017")
+
+
+@test("view=lab")
+async def slider_updates_the_caption(page):
+    chart = page.locator("section[aria-labelledby=lab-B-t]")
+    await chart.get_by_role("slider").fill("20")
+    await expect(chart.locator(".unit")).to_contain_text("n = 20")
+    await expect(chart.locator("output")).to_contain_text("4 of 4")
+    await chart.get_by_role("slider").fill("4")
+    await expect(chart.locator(".unit")).to_contain_text("n = 4 plots per group)")
+
+
+@test("view=lab")
+async def opening_a_dot_by_keyboard_leaves_no_tooltip(page):
+    dot = page.locator("[data-key='Shelter|1']")
+    await dot.scroll_into_view_if_needed()
+    await page.wait_for_timeout(300)  # scrolling hides the tooltip too, which would mask the bug
+    await dot.focus()
+    await expect(page.locator(TIP)).to_be_visible()
+    await page.keyboard.press("Enter")
+    await expect(page.locator("#panel")).to_be_visible()
+    await page.wait_for_timeout(200)
+    await expect(page.locator(TIP)).to_be_hidden()
+
+
+@test("view=compare&item=A-E2")
+async def search_leaves_an_open_source_open(page):
+    search = page.locator("dialog.search")
+    await page.keyboard.press("/")
+    await search.locator("input").click()
+    await page.keyboard.press("Escape")
+    await expect(search).to_be_hidden()
+    await expect(page.locator("#panel")).to_be_visible()
+    await page.keyboard.press("/")
+    await search.get_by_role("button", name="Close search").click()
+    await expect(page.locator("#panel")).to_be_visible()
+    await page.locator("#panel .panel-close").focus()
+    await page.keyboard.press("Escape")
+    await expect(page.locator("#panel")).to_be_hidden()
+
+
+@test("view=compare")
+async def search_treats_plain_and_typographic_characters_alike(page):
+    await page.keyboard.press("/")
+    for plain, fancy in (("Manly's", "Manly’s"), ("-2.53", "−2.53")):
+        counts = []
+        for query in (plain, fancy):
+            await page.fill(".search input", query)
+            counts.append(await page.inner_text(".search-count"))
+        assert counts[0] == counts[1] and not counts[0].startswith("No"), counts
+        marks = await page.locator(".search mark").all_inner_texts()
+        assert fancy in marks and set(marks) <= {plain, fancy}, marks
+
+
+@test("view=context")
+async def picking_a_dot_brings_its_details_into_view(page):
+    box = await page.locator(".chart svg").bounding_box()
+    await page.mouse.wheel(0, box["y"] + box["height"] - 690)
+    await page.wait_for_timeout(200)
+    box = await page.locator(".chart svg").bounding_box()
+    await page.mouse.click(box["x"] + box["width"] * .6, box["y"] + 60)
+    await expect(page.locator("#picked-row")).to_be_in_viewport(ratio=.95)
+
+
+@test("view=context")
+async def the_expert_chart_keeps_keyboard_focus(page):
+    await page.focus("#dot-119")
+    await page.keyboard.press("Enter")
+    await expect(page.locator("#picked-row")).to_be_visible()
+    await focused(page, "dot-119")
+    await page.locator("#picked-row").get_by_role("button", name="Close").press("Enter")
+    await focused(page, "dot-119")
+    await page.click(".table-view summary")
+    await page.press("#row-4", "Enter")
+    await page.locator("#picked-row").get_by_role("button", name="Close").press("Enter")
+    await focused(page, "row-4")
+    await page.click("#oc-Dispersal")
+    await page.get_by_role("button", name="Clear filters").press("Enter")
+    await focused(page, "f-fw")
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+async def main():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=ROOT))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    failed = 0
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(channel="chrome")
+
+        async def run(view, fn):
+            nonlocal failed
+            page = await browser.new_page(viewport={"width": 1280, "height": 700})
+            page.set_default_timeout(10_000)
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            try:
+                await page.goto(f"http://127.0.0.1:{server.server_port}/#{view}")
+                await page.locator("#view > *").first.wait_for()
+                await page.evaluate("document.fonts.ready")
+                await fn(page)
+                assert not errors, errors
+                print("ok  ", fn.__name__)
+            except Exception as e:
+                failed += 1
+                print("FAIL", fn.__name__, str(e)[:400])
+
+        await asyncio.gather(*(run(*t) for t in TESTS))
+        await browser.close()
+    server.shutdown()
+    print(f"check_app: {len(TESTS) - failed} of {len(TESTS)} passed")
+    return failed
+
+
+sys.exit(1 if asyncio.run(main()) else 0)

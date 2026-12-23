@@ -79,5 +79,6 @@ Claude Code (Anthropic) assisted with code, data extraction, the appraisal text 
 
 ```
 make serve   # http://localhost:8000
+make test    # check the interactions in headless Chrome
 make         # verify sources, check quotes, export
 ```

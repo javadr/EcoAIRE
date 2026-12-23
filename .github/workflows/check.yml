@@ -10,3 +10,5 @@ jobs:
       # `make reproduce` = verify sources, validate schema, check every quote, rebuild exports and fail on any diff.
       # GS= keeps the publisher PDFs only if a checksum is missing; the committed PDFs are used as-is.
       - run: make reproduce
+      # Drives the app in the Chrome that is preinstalled on the runner.
+      - run: make test

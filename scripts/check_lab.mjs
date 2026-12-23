@@ -21,6 +21,9 @@ for (const c of lab.charts.filter((x) => x.logScale)) {
   const [lo, hi] = c.logScale.domain;
   for (const p of c.rows.flatMap((r) => r.points || [r])) assert.ok(p.value > 0 && Math.log10(p.value) >= lo && Math.log10(p.value) <= hi, `${c.id}: ${p.value} is off the log axis`);
 }
+// With another n, the chart's own caption says so.
+assert.match(chartWith(b, { n: 20 }).unit, /n = 20 .*hypothetical/);
+assert.equal(chartWith(b, { n: b.whatIfN.reported }).unit, b.unit);
 // Settings never change the data they start from.
 const before = JSON.stringify(lab);
 lab.charts.forEach((c) => chartWith(c, { sort: true, n: c.whatIfN && 20, hidden: new Set([0]) }));

@@ -1769,10 +1769,10 @@
   ],
   "cells": [
    {"outcome": "impact", "direction": "one", "study": "beggel2016", "result": "supports", "text": "With shelter, the share of natives eaten rises when the second invader is present. A prey-density effect is not ruled out.", "refs": ["A-E2", "A-C6"]},
-   {"outcome": "impact", "direction": "one", "study": "wundrow2012", "result": "untested", "text": "The focus is the other invader. Native plants were recorded, but their only signal was read by eye, without contrast tests.", "refs": ["B-Q6"]},
+   {"outcome": "impact", "direction": "one", "study": "wundrow2012", "result": "untested", "text": "The focus is the other invader. Native plants varied with treatment over time (p = 0.04), but whether two invaders together harm them more was not contrasted.", "refs": ["B-Q6"]},
    {"outcome": "impact", "direction": "one", "study": "burlakova2014", "result": "contradicts", "text": "Infestation of natives fell as the second invader replaced the first. The evidence is indirect: dominance is confounded with lake.", "refs": ["C-E1", "C-E4", "C-Q1"]},
    {"outcome": "impact", "direction": "mutual", "study": "beggel2016", "result": "untested", "text": "Only the amphipod's effect on goby predation was measured. That it helps the goby spread is inferred.", "refs": ["A-E6"]},
-   {"outcome": "impact", "direction": "mutual", "study": "wundrow2012", "result": "untested", "text": "The focus is the other invader. Native plants were recorded, but their only signal was read by eye, without contrast tests.", "refs": ["B-Q6"]},
+   {"outcome": "impact", "direction": "mutual", "study": "wundrow2012", "result": "untested", "text": "The focus is the other invader. Native plants varied with treatment over time (p = 0.04), but whether two invaders together harm them more was not contrasted.", "refs": ["B-Q6"]},
    {"outcome": "impact", "direction": "mutual", "study": "burlakova2014", "result": "untested", "text": "The two mussels are compared trait by trait. Their interaction is not tested in either direction.", "refs": ["C-Q6"]},
    {"outcome": "survival", "direction": "one", "study": "beggel2016", "result": "untested", "text": "Only the amphipod's effect on goby predation was measured. That it helps the goby spread is inferred.", "refs": ["A-E6"]},
    {"outcome": "survival", "direction": "one", "study": "wundrow2012", "result": "mixed", "text": "Alligatorweed hinders the arrival of hyacinth but boosts its patch growth. The authors call the net effect positive.", "refs": ["B-E1"]},

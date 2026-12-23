@@ -23,6 +23,8 @@ export function chartWith(c, { counts, log, n, sort, hidden = new Set() }) {
   if (log) Object.assign(out, c.logScale, { log: true });
   if (c.whatIfN && n !== c.whatIfN.reported) {
     for (const r of out.rows) r.points = r.points.map((p) => ({ ...p, ...ciOfD(p.value, n) }));
+    out.unit = `Cohen's d, with the approximate 95% CI that n = ${n} plots per group would give (hypothetical)`;
+    out.note = `Hypothetical intervals: the study had ${c.whatIfN.reported} plots per group. Positive d is a benefit to the focal plant.`;
   }
   for (const r of out.rows) {
     const all = r.points.length;

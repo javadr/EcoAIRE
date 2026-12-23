@@ -22,7 +22,7 @@ PAPERS  := data/raw/papers/beggel2016.pdf data/raw/papers/wundrow2012.pdf \
            data/raw/papers/burlakova2014.pdf
 RAW     := $(XLSX) data/raw/hik-network.json $(PAPERS)
 
-.PHONY: all help setup fetch verify hik quotes export figures reproduce serve
+.PHONY: all help setup fetch verify hik quotes export figures reproduce serve test
 
 all: verify hik validate quotes export figures ## verify sources, rebuild data/hik_im.json, check every quote, export, crop figures
 
@@ -100,6 +100,9 @@ reproduce: verify ## rebuild derived data from scratch and fail if it differs fr
 	$(PY) scripts/crop_figures.py
 	@# PNG bytes can differ between poppler versions, so the crops are rebuilt and self-checked but not diffed.
 	git diff --exit-code -- data/hik_im.json data/export && echo "reproduced: derived data unchanged"
+
+test: ## check the app's interactions in headless Chrome (needs uv and Google Chrome)
+	uv run scripts/check_app.py
 
 serve: ## run the app locally at http://localhost:8000
 	$(PY) -m http.server 8000

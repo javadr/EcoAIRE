@@ -42,7 +42,7 @@ export function renderContext(root, rows, studies, state, onState) {
       h("select", { id: "f-oc", onchange: (e) => onState({ oc: e.target.value }) },
         h("option", { value: "" }, "All outcomes"),
         [...new Set(rows.map((r) => firstOutcome(r.outcome)))].sort().map((o) => h("option", { value: o, selected: o === oc }, o)))),
-    (fw || inter || oc) && h("button.linklike", { type: "button", onclick: () => onState({ fw: "", int: "", oc: "" }) }, "Clear filters"),
+    (fw || inter || oc) && h("button.linklike", { type: "button", onclick: () => { onState({ fw: "", int: "", oc: "" }); focusFirst("f-fw"); } }, "Clear filters"),
     h("span.count", { role: "status" }, `${shown.length} of ${rows.length} rows`));
 
   const chartBox = h("div.chart");
@@ -54,15 +54,17 @@ export function renderContext(root, rows, studies, state, onState) {
       "Every annotated row of the Hi-Knowledge invasional meltdown sheet, placed by the experts' verdict and their evidence weight ",
       h("span.formula", {}, "(method × √species × interaction × level)"),
       ". Grey dots are other studies; A, B and C are ours. Select a dot to read how the experts coded it."),
-    filters, summary, chartBox, tip, picked && rowCard(picked, ours, () => pick(null)),
+    filters, summary, chartBox, tip, picked && rowCard(picked, ours, () => { pick(null); focusFirst(`dot-${picked.row}`, `row-${picked.row}`, "f-fw"); }),
     outcomeTable(beforeOutcome, ours, oc, onState), tableView(shown, ours, pick, tableOpen));
 
-  // Draw at the box's real width, and again whenever that width changes (layout, rotation, resize).
+  // Draw now, so focus and scroll find the chart at its real height; redraw when the box width changes.
   let drawnW = 0;
-  const ro = new ResizeObserver(([e]) => {
-    const w = Math.round(e.contentRect.width);
+  const draw = () => {
+    const w = chartBox.clientWidth;
     if (w && w !== drawnW) { drawnW = w; drawContext(chartBox, tip, shown, ours, picked, pick); }
-  });
+  };
+  draw();
+  const ro = new ResizeObserver(draw);
   ro.observe(chartBox);
   onLeave(() => ro.disconnect());
   summary.replaceChildren(...placeSentence(shown, studies));
@@ -159,6 +161,11 @@ function drawContext(box, tip, shown, ours, picked, pick) {
   svg.addEventListener("pointerleave", () => point(null));
   svg.addEventListener("click", (e) => { const p = nearest(e); if (p) pick(p.r); });
   box.replaceChildren(svg);
+}
+
+// A button that removes itself hands focus to the first of these elements that is on show.
+function focusFirst(...ids) {
+  ids.map((id) => document.getElementById(id)).find((el) => el?.getClientRects().length)?.focus({ preventScroll: true });
 }
 
 // The expert coding of one selected row.

@@ -11,11 +11,19 @@ export function searchButton() {
     icon("search"), h("span.search-label", {}, "Search quotes"), h("kbd", { "aria-hidden": "true" }, "/"));
 }
 
+// The data mixes typographic and plain quotes, dashes and minus signs; readers type the plain ones.
+// One character for one character, so positions in the folded text match the original.
+const fold = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑–—−]/g, "-");
+
 // Marks the matched words; strings stay text nodes.
 function marked(text, words) {
   if (!words.length) return text;
   const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
-  return text.split(re).map((part, i) => (i % 2 ? h("mark", {}, part) : part));
+  let at = 0;
+  return fold(text).split(re).map((part, i) => {
+    const original = text.slice(at, at += part.length);
+    return i % 2 ? h("mark", {}, original) : original;
+  });
 }
 
 function openSearch() {
@@ -31,9 +39,9 @@ export function initSearch() {
   const input = h("input", { type: "search", "aria-label": "Search quotes and findings", placeholder: "Try “shelter” or “Cohen”", autocomplete: "off", oninput: () => draw() });
   const all = [...items.values()];
   const draw = () => {
-    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const words = fold(input.value).trim().toLowerCase().split(/\s+/).filter(Boolean);
     const hits = all.filter(({ item }) => {
-      const hay = `${item.id} ${item.text} ${item.quote}`.toLowerCase();
+      const hay = fold(`${item.id} ${item.text} ${item.quote}`).toLowerCase();
       return words.every((w) => hay.includes(w));
     });
     count.textContent = hits.length ? `${hits.length} of ${all.length} passages` : "No passage contains all these words.";

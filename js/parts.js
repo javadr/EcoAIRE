@@ -58,7 +58,9 @@ export function initTerms() {
     tip.style.top = `${r.bottom + tip.offsetHeight + 12 > innerHeight ? r.top - tip.offsetHeight - 6 : r.bottom + 6}px`;
   };
   const termOf = (e) => e.target.closest?.("[data-def]");
-  for (const [ev, fn] of [["mouseover", show], ["focusin", show], ["click", show]]) {
+  // An element that opens the source panel has done its job on click: its tooltip would cover the panel.
+  const onClick = (el) => (el.matches('[aria-controls="panel"]') ? hide() : show(el));
+  for (const [ev, fn] of [["mouseover", show], ["focusin", show], ["click", onClick]]) {
     document.addEventListener(ev, (e) => { const t = termOf(e); if (t) fn(t); });
   }
   for (const ev of ["mouseout", "focusout"]) document.addEventListener(ev, (e) => { if (termOf(e)) hide(); });

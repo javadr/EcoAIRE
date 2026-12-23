@@ -95,9 +95,9 @@ export function initPanel() {
     const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (by && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest("input")) { e.preventDefault(); step(by); }
   });
-  // A click anywhere outside the panel closes it (its own openers excepted, or they would reopen it at once).
+  // A click anywhere outside the panel closes it, except on its own openers (they would reopen it at once) and in the search dialog.
   document.addEventListener("click", (e) => {
-    if (!document.getElementById("panel").hidden && !e.target.closest('#panel, [aria-controls="panel"]')) setState({ item: "" });
+    if (!document.getElementById("panel").hidden && !e.target.closest('#panel, [aria-controls="panel"], #search-open, dialog')) setState({ item: "" });
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.target.closest?.("dialog")) closePanel(); });
 }

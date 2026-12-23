@@ -645,8 +645,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .dp-zero { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
 .dp-dot { position: absolute; top: 50%; width: .85rem; height: .85rem; margin: -.425rem 0 0 -.425rem; border-radius: 50%; background: var(--s-fg); border: 2px solid var(--s-fg); }
 .dp-dot[data-group="1"] { background: var(--card); }
-.dp-dot[data-group="2"] { border-radius: 2px; transform: rotate(45deg); }
-.legend-dot { position: static; margin: 0; display: inline-block; flex: none; }
+/* The diamond is drawn by ::before: a transform on the button would lift its click target above its neighbours. */
+.dp-dot[data-group="2"] { background: none; border-color: transparent; }
+.dp-dot[data-group="2"]::before { content: ""; position: absolute; inset: -2px; background: var(--s-fg); border-radius: 2px; transform: rotate(45deg) scale(.75); }
+.legend-dot { position: relative; top: auto; margin: 0; display: inline-block; flex: none; }
 .dp-axis { min-height: 1.4rem; color: var(--muted); }
 .dp-axis .dp-track { border: 0; height: 1.2rem; }
 .dp-axis .dp-track::before { display: none; }
@@ -703,8 +705,11 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Lab: dots are buttons with a larger invisible target; legend entries switch a group on and off. */
 button.dp-dot { padding: 0; cursor: pointer; }
-button.dp-dot::after { content: ""; position: absolute; inset: -.5rem; }
-button.dp-dot:hover, button.dp-dot:focus-visible { z-index: 1; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); outline: none; }
+/* Enlarged targets lie under every visible dot of the row, so a close neighbour never covers a dot. */
+.dp-track { isolation: isolate; }
+.dp-track::before, .dp-range, .dp-zero { pointer-events: none; }
+button.dp-dot::after { content: ""; position: absolute; inset: -.5rem; z-index: -1; }
+button.dp-dot:hover, button.dp-dot:focus-visible { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); outline: none; }
 .dp-row[data-row] { margin: 0 -.5rem; padding: 0 .5rem; border-radius: 6px; }
 .dp-row.dp-axis { margin: 0 -.5rem; padding: 0 .5rem; }
 .dp-row.linked { background: var(--active); }
