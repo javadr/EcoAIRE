@@ -15,7 +15,8 @@
     "method",
     "synthesis",
     "differences",
-    "explorer"
+    "explorer",
+    "interactions"
   ],
   "$defs": {
     "id": {
@@ -447,6 +448,163 @@
               "rows": {
                 "type": "array",
                 "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "interactions": {
+      "type": "object",
+      "required": [
+        "note",
+        "signs",
+        "maps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "signs": {
+          "type": "object",
+          "required": [
+            "up",
+            "down",
+            "none",
+            "untested"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "up": {
+              "$ref": "#/$defs/text"
+            },
+            "down": {
+              "$ref": "#/$defs/text"
+            },
+            "none": {
+              "$ref": "#/$defs/text"
+            },
+            "untested": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "maps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "study",
+              "question",
+              "nodes",
+              "conditions"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "study": {
+                "$ref": "#/$defs/paperId"
+              },
+              "question": {
+                "$ref": "#/$defs/text"
+              },
+              "nodes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "enum": [
+                        "one",
+                        "two",
+                        "native"
+                      ]
+                    },
+                    "label": {
+                      "$ref": "#/$defs/text"
+                    }
+                  }
+                }
+              },
+              "conditions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "arrows"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "label": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "arrows": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "from",
+                          "to",
+                          "outcome",
+                          "sign",
+                          "text",
+                          "src"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "from": {
+                            "enum": [
+                              "one",
+                              "two",
+                              "native"
+                            ]
+                          },
+                          "to": {
+                            "enum": [
+                              "one",
+                              "two",
+                              "native"
+                            ]
+                          },
+                          "outcome": {
+                            "enum": [
+                              "impact",
+                              "survival"
+                            ]
+                          },
+                          "sign": {
+                            "enum": [
+                              "up",
+                              "down",
+                              "none",
+                              "untested"
+                            ]
+                          },
+                          "text": {
+                            "$ref": "#/$defs/text"
+                          },
+                          "src": {
+                            "$ref": "#/$defs/text"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }

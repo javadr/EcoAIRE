@@ -1804,6 +1804,225 @@
    {"outcome": "survival", "direction": "mutual", "study": "burlakova2014", "result": "untested", "text": "Quagga mussels replaced zebra mussels. Whether one helped the other to establish was not tested.", "refs": ["C-C1", "C-O1"]}
   ]
  },
+ "interactions": {
+  "note": "Our drawing of what each study tested. Signs give direction only: the three studies use different measures, so arrows cannot be compared for size.",
+  "signs": {
+   "up": "Raises",
+   "down": "Lowers",
+   "none": "No clear effect",
+   "untested": "Not tested"
+  },
+  "maps": [
+   {
+    "study": "beggel2016",
+    "question": "Shelter in the tank",
+    "nodes": [
+     {
+      "id": "one",
+      "label": "D. villosus (amphipod)"
+     },
+     {
+      "id": "two",
+      "label": "Round goby"
+     },
+     {
+      "id": "native",
+      "label": "Native G. pulex"
+     }
+    ],
+    "conditions": [
+     {
+      "id": "shelter",
+      "label": "Shelter",
+      "arrows": [
+       {
+        "from": "one",
+        "to": "native",
+        "outcome": "impact",
+        "sign": "up",
+        "text": "Adding D. villosus raises the share of G. pulex eaten by the goby, from 8.6% to 27.3%.",
+        "src": "A-E2"
+       },
+       {
+        "from": "one",
+        "to": "two",
+        "outcome": "survival",
+        "sign": "untested",
+        "text": "That D. villosus helps the goby spread is inferred, not measured.",
+        "src": "A-E6"
+       }
+      ]
+     },
+     {
+      "id": "bare",
+      "label": "No shelter",
+      "arrows": [
+       {
+        "from": "one",
+        "to": "native",
+        "outcome": "impact",
+        "sign": "none",
+        "text": "The share of G. pulex eaten (37% against 58.2%) does not differ significantly.",
+        "src": "A-E3"
+       },
+       {
+        "from": "one",
+        "to": "two",
+        "outcome": "survival",
+        "sign": "untested",
+        "text": "That D. villosus helps the goby spread is inferred, not measured.",
+        "src": "A-E6"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "study": "wundrow2012",
+    "question": "Stage of invasion",
+    "nodes": [
+     {
+      "id": "one",
+      "label": "Alligatorweed (rooted)"
+     },
+     {
+      "id": "two",
+      "label": "Water hyacinth (floating)"
+     },
+     {
+      "id": "native",
+      "label": "Native plants"
+     }
+    ],
+    "conditions": [
+     {
+      "id": "growth",
+      "label": "Patch growth",
+      "arrows": [
+       {
+        "from": "one",
+        "to": "two",
+        "outcome": "survival",
+        "sign": "up",
+        "text": "Alligatorweed boosts the growth of hyacinth patches (d = +3.76).",
+        "src": "L-B2"
+       },
+       {
+        "from": "two",
+        "to": "one",
+        "outcome": "survival",
+        "sign": "down",
+        "text": "Hyacinth and lettuce suppress the growth of alligatorweed patches (d = −2.53).",
+        "src": "L-B4"
+       },
+       {
+        "from": "two",
+        "to": "native",
+        "outcome": "impact",
+        "sign": "untested",
+        "text": "Whether the invaders together harm native plants more was not contrasted.",
+        "src": "B-Q6"
+       }
+      ]
+     },
+     {
+      "id": "arrival",
+      "label": "Arrival",
+      "arrows": [
+       {
+        "from": "one",
+        "to": "two",
+        "outcome": "survival",
+        "sign": "down",
+        "text": "Alligatorweed hinders the establishment of new hyacinth patches (d = −2.70).",
+        "src": "L-B1"
+       },
+       {
+        "from": "two",
+        "to": "one",
+        "outcome": "survival",
+        "sign": "none",
+        "text": "Alligatorweed establishment did not depend on hyacinth and lettuce (d = +0.64).",
+        "src": "L-B3"
+       },
+       {
+        "from": "two",
+        "to": "native",
+        "outcome": "impact",
+        "sign": "untested",
+        "text": "Whether the invaders together harm native plants more was not contrasted.",
+        "src": "B-Q6"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "study": "burlakova2014",
+    "question": "Dominant invader",
+    "nodes": [
+     {
+      "id": "one",
+      "label": "Zebra mussel"
+     },
+     {
+      "id": "two",
+      "label": "Quagga mussel"
+     },
+     {
+      "id": "native",
+      "label": "Native unionid mussels"
+     }
+    ],
+    "conditions": [
+     {
+      "id": "quagga",
+      "label": "Quagga",
+      "arrows": [
+       {
+        "from": "two",
+        "to": "native",
+        "outcome": "impact",
+        "sign": "down",
+        "text": "Where quagga mussels dominate, attached mass on natives is about ten times lower than where zebra mussels do.",
+        "src": "C-E2"
+       },
+       {
+        "from": "two",
+        "to": "one",
+        "outcome": "survival",
+        "sign": "untested",
+        "text": "Quagga mussels replaced zebra mussels as the dominant species. How they affect each other was not tested.",
+        "src": "C-C1"
+       }
+      ]
+     },
+     {
+      "id": "zebra",
+      "label": "Zebra",
+      "arrows": [
+       {
+        "from": "one",
+        "to": "native",
+        "outcome": "impact",
+        "sign": "up",
+        "text": "Where zebra mussels dominate, attached mass on natives is about ten times higher than where quagga mussels do.",
+        "src": "C-E2"
+       },
+       {
+        "from": "one",
+        "to": "two",
+        "outcome": "survival",
+        "sign": "untested",
+        "text": "Quagga mussels replaced zebra mussels as the dominant species. How they affect each other was not tested.",
+        "src": "C-C1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "differences": [
   {
    "id": "D1",

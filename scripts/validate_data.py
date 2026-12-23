@@ -51,6 +51,14 @@ if not errors:  # the checks below assume the shape the schema just confirmed
         for r in c["refs"]:
             if r not in item_ids or not r.startswith(f"{label[c['study']]}-"):
                 errors.append(f"explorer: {r} is not an item of {c['study']}")
+    # One interaction map per study; every arrow cites that study.
+    if sorted(m["study"] for m in data["interactions"]["maps"]) != sorted(ids):
+        errors.append("interactions.maps do not cover each study exactly once")
+    src_ids = item_ids | {it["id"] for it in data["lab"]["sources"]}
+    for m in data["interactions"]["maps"]:
+        for a in [a for c in m["conditions"] for a in c["arrows"]]:
+            if a["src"] not in src_ids or not a["src"].removeprefix("L-").startswith(label[m["study"]]):
+                errors.append(f"interactions: {a['src']} is not a source of {m['study']}")
     # The paper-selection funnel and finalists must match the expert sheet they summarise.
     sel = data["method"]["selection"]
     hik = {r["row"]: r for r in json.loads((ROOT / "data/hik_im.json").read_text())["rows"]}

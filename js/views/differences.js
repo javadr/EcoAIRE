@@ -3,7 +3,8 @@ import { setState } from "../router.js";
 import { items } from "../store.js";
 import { h } from "../dom.js";
 import { chip, gloss, monogram } from "../parts.js";
-import { definitionExplorer } from "./explorer.js";
+import { definitionExplorer, definitionGrid } from "./explorer.js";
+import { interactionMaps } from "./interactions.js";
 
 // ---- View: Differences (measurement vs meaning) ------------------------------------
 
@@ -25,6 +26,8 @@ export function renderDifferences(root, data, state) {
       h("h2.section-title", {}, "Differences"),
       h("p.intro", {}, "Where the studies part ways, and whether it is about what they mean or only about how they measure.")),
     definitionExplorer(data, state),
+    definitionGrid(data, state),
+    interactionMaps(data, state),
     h("h3.sub-title", {}, "Ten differences, sorted"),
     h("div.kind-key", {},
       h("p", { "data-kind": "meaning" }, h("b", {}, "Meaning"),

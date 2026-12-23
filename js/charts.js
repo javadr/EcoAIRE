@@ -20,6 +20,7 @@ export function renderContext(root, rows, studies, state, onState) {
   const fw = state.get("fw") === "1";
   const inter = state.get("int") || "";
   const oc = state.get("oc") || "";
+  const byYear = state.get("x") === "year";
   const picked = rows.find((r) => String(r.row) === state.get("row"));
   // The outcome table keeps every outcome, so another one can be picked from it.
   const beforeOutcome = rows.filter((r) => (!fw || r.freshwater_only) && (!inter || r.interaction === inter));
@@ -43,6 +44,8 @@ export function renderContext(root, rows, studies, state, onState) {
         h("option", { value: "" }, "All outcomes"),
         [...new Set(rows.map((r) => firstOutcome(r.outcome)))].sort().map((o) => h("option", { value: o, selected: o === oc }, o)))),
     (fw || inter || oc) && h("button.linklike", { type: "button", onclick: () => { onState({ fw: "", int: "", oc: "" }); focusFirst("f-fw"); } }, "Clear filters"),
+    h("div.segmented", { role: "group", "aria-label": "Horizontal axis" }, [["", "Evidence weight"], ["year", "Year"]].map(([v, text]) =>
+      h("button", { type: "button", id: `x-${v || "weight"}`, "aria-pressed": String(byYear === (v === "year")), onclick: () => onState({ x: v }) }, text))),
     h("span.count", { role: "status" }, `${shown.length} of ${rows.length} rows`));
 
   const chartBox = h("div.chart");
@@ -51,17 +54,17 @@ export function renderContext(root, rows, studies, state, onState) {
   root.replaceChildren(
     h("h2.section-title", {}, "Where do the three papers sit in the expert sheet?"),
     h("p.intro", {},
-      "Every annotated row of the Hi-Knowledge invasional meltdown sheet, placed by the experts' verdict and their evidence weight ",
+      "Every annotated row of the Hi-Knowledge invasional meltdown sheet, placed by the experts' verdict and, as you choose, their evidence weight ",
       h("span.formula", {}, "(method × √species × interaction × level)"),
-      ". Grey dots are other studies; A, B and C are ours. Select a dot to read how the experts coded it."),
-    filters, summary, chartBox, tip, picked && rowCard(picked, ours, () => { pick(null); focusFirst(`dot-${picked.row}`, `row-${picked.row}`, "f-fw"); }),
+      " or the year of publication. Grey dots are other studies; A, B and C are ours. Select a dot to read how the experts coded it."),
+    filters, summary, chartBox, tip, picked ? rowCard(picked, ours, () => { pick(null); focusFirst(`dot-${picked.row}`, `row-${picked.row}`, "f-fw"); }) : "",
     outcomeTable(beforeOutcome, ours, oc, onState), tableView(shown, ours, pick, tableOpen));
 
   // Draw now, so focus and scroll find the chart at its real height; redraw when the box width changes.
   let drawnW = 0;
   const draw = () => {
     const w = chartBox.clientWidth;
-    if (w && w !== drawnW) { drawnW = w; drawContext(chartBox, tip, shown, ours, picked, pick); }
+    if (w && w !== drawnW) { drawnW = w; drawContext(chartBox, tip, shown, ours, picked, pick, byYear); }
   };
   draw();
   const ro = new ResizeObserver(draw);
@@ -84,18 +87,19 @@ function placeSentence(shown, studies) {
   return out.length ? out : [h("span", {}, "None of the three papers matches this filter.")];
 }
 
-function drawContext(box, tip, shown, ours, picked, pick) {
+function drawContext(box, tip, shown, ours, picked, pick, byYear) {
   const W = Math.max(300, box.clientWidth);
   const narrow = W < 560;
   const M = { l: narrow ? 84 : 104, r: 46, t: 12, b: 44 };
   const band = narrow ? 70 : 84;
   const H = M.t + band * VERDICTS.length + M.b;
-  const x0 = Math.log10(2), x1 = Math.log10(1500);
-  const X = (w) => M.l + ((Math.log10(w) - x0) / (x1 - x0)) * (W - M.l - M.r);
+  // Year limits come from the sheet's range (2001 to 2016), not the filter, so dots keep their place.
+  const [x0, x1] = byYear ? [2000.4, 2016.6] : [Math.log10(2), Math.log10(1500)];
+  const X = (v) => M.l + (((byYear ? v : Math.log10(v)) - x0) / (x1 - x0)) * (W - M.l - M.r);
   const Y = (v) => M.t + band * VERDICTS.indexOf(v) + band / 2;
 
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group",
-    "aria-label": `Dot plot of ${shown.length} sheet rows by verdict and evidence weight; the table below lists them.` });
+    "aria-label": `Dot plot of ${shown.length} sheet rows by verdict and ${byYear ? "publication year" : "evidence weight"}; the table below lists them.` });
 
   for (const [i, v] of VERDICTS.entries()) {
     const n = shown.filter((r) => r.verdict === v).length;
@@ -103,12 +107,12 @@ function drawContext(box, tip, shown, ours, picked, pick) {
     svg.append(s("text", { x: M.l - 12, y: Y(v) - 4, "text-anchor": "end", class: "ylab" }, v),
       s("text", { x: M.l - 12, y: Y(v) + 12, "text-anchor": "end", class: "ysub" }, `n = ${n}`));
   }
-  for (const t of [3, 10, 30, 100, 300, 1000]) {
+  for (const t of byYear ? [2001, 2004, 2007, 2010, 2013, 2016] : [3, 10, 30, 100, 300, 1000]) {
     svg.append(s("line", { x1: X(t), x2: X(t), y1: M.t, y2: H - M.b, class: "grid" }),
       s("text", { x: X(t), y: H - M.b + 18, "text-anchor": "middle", class: "xlab" }, String(t)));
   }
   svg.append(s("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", class: "xtitle" },
-    "Hi-K evidence weight (log scale)"));
+    byYear ? "Publication year (dots spread within each year)" : "Hi-K evidence weight (log scale)"));
 
   const show = (r, cx, cy) => {
     const st = ours.get(r.row);
@@ -128,7 +132,7 @@ function drawContext(box, tip, shown, ours, picked, pick) {
   const sorted = [...shown].sort((a, b) => ours.has(a.row) - ours.has(b.row));
   for (const r of sorted) {
     const st = ours.get(r.row);
-    const cx = X(r.weight), cy = Y(r.verdict) + (st ? 0 : jitter(r.row) * band * 0.3);
+    const cx = X(byYear ? r.year + (st ? 0 : jitter(r.row + 500) * 0.35) : r.weight), cy = Y(r.verdict) + (st ? 0 : jitter(r.row) * band * 0.3);
     const g = s("g", { class: `dot${st ? " ours" : ""}${r === picked ? " picked" : ""}`, "data-study": st?.id },
       s("circle", { cx, cy, r: st ? 7 : r === picked ? 6 : 4, class: "mark" }));
     placed.push({ r, cx, cy, g });

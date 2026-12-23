@@ -49,6 +49,46 @@ async def explorer_reports_the_native_plant_test_of_wundrow(page):
     await expect(page.locator(".explorer li[data-study=wundrow2012]")).to_contain_text("p = 0.04")
 
 
+@test("view=differences")
+async def the_definition_grid_sets_the_definition(page):
+    await page.click("#def-survival-mutual")
+    await focused(page, "def-survival-mutual")
+    await expect(page.locator("#ex-outcome-survival")).to_have_attribute("aria-pressed", "true")
+    await expect(page.locator("#ex-direction-mutual")).to_have_attribute("aria-pressed", "true")
+    await expect(page.locator(".def-grid tr.on .verdict-mark")).to_have_text(["Not tested", "Contradicts", "Not tested"])
+
+
+@test("view=differences")
+async def interaction_maps_follow_condition_and_definition(page):
+    wundrow = page.locator(".ia-card[data-study=wundrow2012]")
+    signs = wundrow.locator("button.ia-sign")
+    await expect(signs).to_have_text(["+", "−", "?"])
+    await expect(wundrow.locator(".ia-arrow.on")).to_have_count(1)
+    await page.click("#ex-outcome-survival")
+    await expect(wundrow.locator(".ia-arrow.on")).to_have_count(2)
+    await page.click("#ifB-arrival")
+    await focused(page, "ifB-arrival")
+    await expect(signs).to_have_text(["−", "0", "?"])
+    await signs.first.press("Enter")
+    await expect(page.locator("#panel")).to_contain_text("22.70")
+    await page.set_viewport_size({"width": 360, "height": 700})
+    assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
+
+
+@test("view=context")
+async def the_expert_chart_can_run_by_year(page):
+    x = "() => +document.querySelector('#dot-119 circle').getAttribute('cx')"
+    before = await page.evaluate(x)
+    await page.click("#x-year")
+    await focused(page, "x-year")
+    await expect(page.locator(".chart .xtitle")).to_contain_text("Publication year")
+    assert await page.evaluate(x) != before
+    outside = await page.evaluate("""() => { const W = document.querySelector('.chart svg').viewBox.baseVal.width;
+      return [...document.querySelectorAll('.chart circle')].filter((c) => !(+c.getAttribute('cx') > 80 && +c.getAttribute('cx') < W)).length; }""")
+    assert outside == 0, outside
+    await expect(page.locator("#view")).not_to_contain_text("undefined")
+
+
 @test("view=lab")
 async def every_lab_dot_shows_its_own_value(page):
     # Every dot whose centre is not hidden behind another visible dot must answer for itself.

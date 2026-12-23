@@ -23,9 +23,11 @@ The app is static HTML, JS and CSS with no build step and no backend.
 - **Paper pages**: per study, the H-O-C-E items, an assessment (verdict and evidence strength), a critical appraisal (design, statistics, reporting checks, validity), the Hi-K expert coding and a rubric.
 - **Differences**: ten differences, each labelled *meaning* (the studies claim different things) or *measurement* (the same claim measured differently).
 - **Set your own definition** (in Differences): choose what has to increase (harm to natives, or success of another invader) and whether one-way help is enough. The app shows which studies test that definition and what they find. The choice is kept in the URL, so it can be shared.
+- **All four definitions at once** (in Differences): a grid of definition by study; selecting a row sets the definition.
+- **Who affects whom** (in Differences): one diagram per study with the two invaders and the natives. Switch the condition (shelter, stage of invasion, dominant invader) to see which arrows change; arrows your definition looks at are heavy, untested ones dashed, and each sign opens its source.
 - **Search** (press `/`): every extracted passage, from any page. In the source panel, the arrow keys step through the passages of one paper.
 - **Lab**: the key numbers behind each verdict re-plotted as dot plots (with a values table), rulers for time scale and spatial grain, a before/after view of Burlakova's Table 3, a citation map showing which page of each paper every extracted item comes from, and what counts as a replicate. Every plotted value links to its source passage; intervals and arithmetic that are ours are labelled. The charts respond: switch percent to animals, linear to log, sort, hide a group, or move a slider to see how the confidence intervals of B would shrink with more plots.
-- **Rubric, Experts, Network**: seven questions on what each study means by "meltdown"; all 208 expert-sheet rows; neighbouring hypotheses. The expert chart filters by habitat, interaction and outcome, and each dot opens its coding.
+- **Rubric, Experts, Network**: seven questions on what each study means by "meltdown"; all 208 expert-sheet rows; neighbouring hypotheses. The expert chart runs by evidence weight or publication year, filters by habitat, interaction and outcome, and each dot opens its coding.
 - **Method**: how the studies were chosen and read, limits, AI disclosure, references and data files.
 
 ## Code layout
