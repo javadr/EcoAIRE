@@ -71,7 +71,7 @@ The app is static HTML, JS and CSS with no build step and no backend.
 5. **Differences.** Each difference is classified as *meaning* (the studies make different claims under one name) or *measurement* (one claim, measured differently), using the seven-question rubric.
 6. **Reproducibility.** `make reproduce` re-verifies source checksums, rebuilds `hik_im.json`, re-checks every quote and regenerates the exports, failing on any difference. `make serve` runs the app at http://localhost:8000.
 
-**Limits.** The rubric and verdicts are interpretive and marked as drafts for the author to own. Recomputed p-values assume the reported test statistics are correct. Burlakova et al. p-values were not recomputed. The PDF text layer renders some symbols wrongly ("=" as "5", "−" as "2"); quotes keep the PDF's own characters.
+**Limits.** The rubric and verdicts are interpretive: they are our own reading, not the papers' or Hi-K's. Recomputed p-values assume the reported test statistics are correct. Burlakova et al. p-values were not recomputed. The PDF text layer renders some symbols wrongly ("=" as "5", "−" as "2"); quotes keep the PDF's own characters.
 
 ## AI-assisted tools
 
@@ -81,6 +81,6 @@ Claude Code (Anthropic) assisted with code, data extraction, the appraisal text 
 
 ```
 make serve   # http://localhost:8000
-make test    # check the interactions in headless Chrome
+make test    # check the interactions in headless Chrome (CHROME=/path/to/browser for another Chromium)
 make         # verify sources, check quotes, export
 ```

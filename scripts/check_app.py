@@ -4,9 +4,11 @@
 # ///
 """Check the app's interactions in headless Chrome, each test on its own page, all at once.
 
-Usage: uv run scripts/check_app.py   (needs an installed Google Chrome)
+Usage: uv run scripts/check_app.py   (needs an installed Google Chrome,
+or another Chromium browser named in the CHROME environment variable)
 """
 import asyncio
+import os
 import sys
 import threading
 from functools import partial
@@ -199,6 +201,26 @@ async def the_finalists_open_on_demand_and_fit_a_phone(page):
     assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
 
 
+@test("view=context&oc=100%")
+async def a_cut_off_link_still_opens_its_view(page):
+    await expect(page.locator(".chart svg")).to_be_visible()
+
+
+@test("view=network&node=ZZZ")
+async def an_unknown_hypothesis_falls_back_to_the_focus(page):
+    await expect(page.locator(".definition-box .kicker")).to_have_text("Focus hypothesis")
+
+
+@test("view=compare")
+async def each_synthesis_passage_shows_its_study(page):
+    for width in (1280, 360):
+        await page.set_viewport_size({"width": width, "height": 700})
+        stray = await page.evaluate("""() => [...document.querySelectorAll('.syn-list .item')].filter((li) => {
+          const a = li.getBoundingClientRect(), b = li.querySelector('.monogram').getBoundingClientRect();
+          return !b.width || b.top < a.top - 1 || b.bottom > a.bottom + 1; }).length""")
+        assert stray == 0, (width, stray)
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -209,7 +231,8 @@ async def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failed = 0
     async with async_playwright() as p:
-        browser = await p.chromium.launch(channel="chrome")
+        exe = os.environ.get("CHROME")
+        browser = await p.chromium.launch(executable_path=exe, channel=None if exe else "chrome")
 
         async def run(view, fn):
             nonlocal failed

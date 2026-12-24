@@ -62,7 +62,6 @@
   ]
  },
  "rubric": {
-  "status": "DRAFT proposed by the assistant; to be reviewed, edited and owned by the author before Phase 3.",
   "dimensions": [
    {"id": "facilitated", "label": "What is facilitated", "question": "What does the presence of the second invader make more likely?"},
    {"id": "measured_on", "label": "Measured on", "question": "Whose performance is the response variable measured on: invaders or natives?"},
@@ -189,7 +188,7 @@
    "E": {
     "verdict": "supports",
     "strength": "conditional",
-    "summary": "Conditional support: with shelter available, a larger share of native amphipods is eaten when the invasive amphipod is present; without shelter there is no effect. The substitutive design (half as many native prey in mixed trials) means a true interaction cannot be separated from a prey-density effect. The authors read this as in line with invasional meltdown.",
+    "summary": "Conditional support: with shelter available, a larger share of native amphipods is eaten when the invasive amphipod is present; without shelter the difference is not significant. The substitutive design (half as many native prey in mixed trials) means a true interaction cannot be separated from a prey-density effect. The authors read this as in line with invasional meltdown.",
     "items": [
      {
       "id": "A-E1",
@@ -1745,7 +1744,7 @@
      "text": "make reproduce re-verifies source checksums, rebuilds the expert-sheet extract, re-checks every quote and regenerates the exports."
     }
    ],
-   "limits": "The rubric and verdicts are interpretive and marked as drafts. Recomputed p-values assume the reported test statistics are right, and Burlakova et al. p-values were not recomputed. The PDF text layer prints some symbols wrongly ('=' as '5', minus as '2'); quotes keep the PDF's own characters.",
+   "limits": "The rubric and verdicts are interpretive: they are our own reading, not the papers' or Hi-K's. Recomputed p-values assume the reported test statistics are right, and Burlakova et al. p-values were not recomputed. The PDF text layer prints some symbols wrongly ('=' as '5', minus as '2'); quotes keep the PDF's own characters.",
    "ai": "Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and the README. The author reviews and takes responsibility for the content. Quotes are machine-checked against the PDFs; interpretive judgements need human review."
   },
  "synthesis": {

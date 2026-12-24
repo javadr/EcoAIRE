@@ -15,7 +15,8 @@ export const onLeave = (fn) => leavers.push(fn);
 export const runLeave = () => leavers.splice(0).forEach((fn) => fn());
 
 export function readState() {
-  const raw = decodeURIComponent(location.hash.slice(1));
+  let raw = location.hash.slice(1);
+  try { raw = decodeURIComponent(raw); } catch { /* a cut-off link ("100%"): URLSearchParams reads it as it is */ }
   if (items.has(raw)) return new URLSearchParams({ view: "compare", item: raw });
   const st = new URLSearchParams(raw);
   if (!ROUTES.includes(st.get("view"))) st.set("view", "briefing");
@@ -24,12 +25,12 @@ export function readState() {
 }
 
 // Merge a patch into the hash state. Empty values are dropped.
-export function setState(patch, { push = false } = {}) {
+export function setState(patch) {
   const st = readState();
   for (const [k, v] of Object.entries(patch)) v ? st.set(k, v) : st.delete(k);
   const hash = `#${st.toString()}`;
   if (hash === location.hash) return;
-  push ? history.pushState(null, "", hash) : history.replaceState(null, "", hash);
+  history.replaceState(null, "", hash);
   notify();
 }
 

@@ -92,7 +92,8 @@ def jsonld(data, hik):
                 "im:verdictSummary": s["E"]["summary"],
                 "im:evidenceStrength": s["E"]["strength"],
                 "im:rubric": s["rubric"],
-                "im:statements": [statement(s["id"], f, g, it) for f, g, it in facet_items(s)],
+                "im:statements": [statement(s["id"], f, g, it) for f, g, it in facet_items(s)]
+                                 + [statement(s["id"], "lab", None, it) for it in data["lab"]["sources"] if it["paper"] == s["id"]],
                 "im:hikAnnotation": {
                     "im:sheetRow": row["row"], "im:verdict": row["verdict"],
                     "im:interaction": row["interaction"], "im:level": row["level"],
@@ -139,25 +140,18 @@ CSV_COLS = ["item_id", "study", "study_label", "facet", "group", "text", "quote"
 
 def csv_rows(data):
     by_id = {s["id"]: s for s in data["studies"]}
-    for it in data["hypothesis"]["items"]:
-        s, loc = by_id[it["paper"]], it["loc"]
+    found = [(by_id[it["paper"]], "definition", "", it) for it in data["hypothesis"]["items"]]
+    found += [(s, FACETS[f], g or "", it) for s in data["studies"] for f, g, it in facet_items(s)]
+    found += [(by_id[it["paper"]], "lab", "", it) for it in data["lab"]["sources"]]
+    for s, facet, group, it in found:
+        loc = it["loc"]
         yield {
             "item_id": it["id"], "study": s["short"], "study_label": s["label"],
-            "facet": "definition", "group": "", "text": it["text"], "quote": it["quote"],
+            "facet": facet, "group": group, "text": it["text"], "quote": it["quote"],
             "page": loc["page"], "section": loc.get("section", ""),
             "figure": loc.get("figure", ""), "table": loc.get("table", ""),
             "pdf": pdf_link(s["id"], loc["page"]), "url": it.get("url", ""), "doi": s["doi"],
         }
-    for s in data["studies"]:
-        for f, g, it in facet_items(s):
-            loc = it["loc"]
-            yield {
-                "item_id": it["id"], "study": s["short"], "study_label": s["label"],
-                "facet": FACETS[f], "group": g or "", "text": it["text"], "quote": it["quote"],
-                "page": loc["page"], "section": loc.get("section", ""),
-                "figure": loc.get("figure", ""), "table": loc.get("table", ""),
-                "pdf": pdf_link(s["id"], loc["page"]), "url": it.get("url", ""), "doi": s["doi"],
-            }
 
 
 def main():
@@ -180,6 +174,7 @@ def main():
     stmts = {st["identifier"] for p in doc["@graph"]
              for st in (p.get("im:contribution") or p).get("im:statements", [])}
     assert stmts == set(ids)
+    assert {r["src"] for c in data["lab"]["charts"] for r in c["rows"]} <= set(ids), "a Lab source is not exported"
     refs = {e["@id"][3:] for d in doc["@graph"] if d.get("@type") == "im:Difference" for e in d["im:evidence"]}
     assert refs <= stmts, f"differences cite unknown items: {refs - stmts}"
     print(f"{len(rows)} items, {len(data['differences'])} differences -> data/export/studies.jsonld, studies.csv")

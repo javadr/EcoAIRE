@@ -242,7 +242,7 @@ export function renderNetwork(root, net, focusId, state, onState) {
   const defs = new Map(net.descr1.map((d) => [d.id, d.descr1]));
   const links = net.links;
   const nbr = new Set(links.flatMap((l) => (l.source === focusId ? [l.target] : l.target === focusId ? [l.source] : [])));
-  const selected = state.get("node") || focusId;
+  const selected = net.nodes.some((n) => n.id === state.get("node")) ? state.get("node") : focusId;
 
   // Circle layout, focus hypothesis at the top; the file's own x/y overlap (PP / TEN).
   const nodes = [focusId, ...net.nodes.map((n) => n.id).filter((id) => id !== focusId)];

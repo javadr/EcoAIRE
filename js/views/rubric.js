@@ -5,13 +5,11 @@ import { monogram } from "../parts.js";
 
 export function renderRubric(root, data) {
   const { rubric, studies } = data;
-  const draft = /draft/i.test(rubric.status || "");
   root.replaceChildren(
     h("div.view-head", {},
       h("h2.section-title", {}, "Rubric"),
       h("p.intro", {}, "Seven questions that pin down what each study takes “invasional meltdown” to mean. ",
         "The rubric is our own reading, coded from the H-O-C-E items; the expert sheet has no equivalent.")),
-    draft && h("p.draft", { role: "note" }, `Status: ${rubric.status}`),
     h("div.table-scroll", { tabindex: "0", role: "region", "aria-label": "Rubric table (scrolls sideways)" },
       h("table.rubric", {},
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Question"),
