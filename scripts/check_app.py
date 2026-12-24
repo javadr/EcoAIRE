@@ -201,9 +201,18 @@ async def the_finalists_open_on_demand_and_fit_a_phone(page):
     assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
 
 
-@test("view=context&oc=100%")
-async def a_cut_off_link_still_opens_its_view(page):
-    await expect(page.locator(".chart svg")).to_be_visible()
+@test("view=context&int=zzz&oc=100%")
+async def a_cut_off_link_shows_every_row(page):
+    await expect(page.locator(".filters .count")).to_have_text("208 of 208 rows")
+    await page.select_option("#f-oc", "Dispersal")
+    await expect(page.locator(".filters .count")).not_to_have_text("208 of 208 rows")
+
+
+@test("view=paper&paper=beggel2016")
+async def the_reading_and_the_licence_stand_apart(page):
+    a = await page.locator(".study-meta .reading-mark").bounding_box()
+    b = await page.locator(".study-meta .license").bounding_box()
+    assert b["x"] - a["x"] - a["width"] >= 8, (a, b)
 
 
 @test("view=network&node=ZZZ")

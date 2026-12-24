@@ -75,7 +75,7 @@ The app is static HTML, JS and CSS with no build step and no backend.
 
 ## AI-assisted tools
 
-Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and this README. The author reviews and takes responsibility for the content; quotes are machine-checked against the PDFs, but interpretive judgements (verdicts, rubric, appraisal) need human review.
+Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and this README. The author reviews and takes responsibility for the content; quotes are machine-checked against the PDFs. The verdicts, rubric and appraisal are interpretive judgements, which no script can check.
 
 ## Run locally
 

@@ -1745,7 +1745,7 @@
     }
    ],
    "limits": "The rubric and verdicts are interpretive: they are our own reading, not the papers' or Hi-K's. Recomputed p-values assume the reported test statistics are right, and Burlakova et al. p-values were not recomputed. The PDF text layer prints some symbols wrongly ('=' as '5', minus as '2'); quotes keep the PDF's own characters.",
-   "ai": "Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and the README. The author reviews and takes responsibility for the content. Quotes are machine-checked against the PDFs; interpretive judgements need human review."
+   "ai": "Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and the README. The author reviews and takes responsibility for the content. Quotes are machine-checked against the PDFs. The verdicts, rubric and appraisal are interpretive judgements, which no script can check."
   },
  "synthesis": {
   "note": "Our reading of the three studies together. Each point cites the items it rests on; 'ours' parts are inference, not statements from the papers.",

@@ -161,15 +161,8 @@ mark.reading-mark[data-reading="survival"] { text-decoration-style: dotted; text
 mark.reading-mark[data-reading="impact"] { text-decoration-style: solid; }
 .definition mark.reading-mark { color: var(--river); }
 
-.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; margin-top: 2rem; }
-.reading { background: var(--card); border-radius: var(--r); padding: 1.25rem 1.25rem 0.5rem; box-shadow: var(--shadow); }
-.reading h2 { font-size: var(--t20); margin-bottom: 0.25rem; }
-.reading > p { color: var(--muted); font-size: var(--t15); margin-bottom: 0.5rem; }
 .chevron { color: var(--muted); width: 1.25rem; height: 1.25rem; }
 
-.papers { margin-top: 2.5rem; }
-.papers > h2 { font-size: var(--t24); letter-spacing: -.015em; }
-.papers > p { color: var(--muted); margin: 0.25rem 0 1rem; max-width: 46rem; }
 
 /* ---- Shared pieces ---------------------------------------------------------- */
 [data-study="beggel2016"] { --s-bg: var(--A-bg); --s-fg: var(--A-fg); }
@@ -241,7 +234,7 @@ mark.reading-mark[data-reading="impact"] { text-decoration-style: solid; }
 .paper-cite { color: var(--muted); font-size: var(--t15); }
 .paper-system { display: flex; gap: 0.5rem; align-items: baseline; font-size: var(--t15); }
 .paper-system .icon { color: var(--muted); transform: translateY(.15em); }
-.paper-head .study-meta { font-size: var(--t15); align-items: center; gap: 0.5rem 1rem; }
+.paper-head .study-meta { display: flex; flex-wrap: wrap; font-size: var(--t15); align-items: center; gap: 0.5rem 1rem; }
 .license { color: var(--muted); }
 .paper-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 .paper-actions .button { min-width: 8rem; }

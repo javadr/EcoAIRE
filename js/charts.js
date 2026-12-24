@@ -18,8 +18,10 @@ const jitter = (n) => {
 export function renderContext(root, rows, studies, state, onState) {
   const ours = new Map(studies.map((st) => [st.hik_row, st]));
   const fw = state.get("fw") === "1";
-  const inter = state.get("int") || "";
-  const oc = state.get("oc") || "";
+  // A value the menus do not offer (a cut-off link) counts as no filter.
+  const outcomes = [...new Set(rows.map((r) => firstOutcome(r.outcome)))].sort();
+  const inter = INTERACTIONS.find((i) => i === state.get("int")) || "";
+  const oc = outcomes.find((o) => o === state.get("oc")) || "";
   const byYear = state.get("x") === "year";
   const picked = rows.find((r) => String(r.row) === state.get("row"));
   // The outcome table keeps every outcome, so another one can be picked from it.
@@ -42,7 +44,7 @@ export function renderContext(root, rows, studies, state, onState) {
     h("label", {}, "Outcome ",
       h("select", { id: "f-oc", onchange: (e) => onState({ oc: e.target.value }) },
         h("option", { value: "" }, "All outcomes"),
-        [...new Set(rows.map((r) => firstOutcome(r.outcome)))].sort().map((o) => h("option", { value: o, selected: o === oc }, o)))),
+        outcomes.map((o) => h("option", { value: o, selected: o === oc }, o)))),
     (fw || inter || oc) && h("button.linklike", { type: "button", onclick: () => { onState({ fw: "", int: "", oc: "" }); focusFirst("f-fw"); } }, "Clear filters"),
     h("div.segmented", { role: "group", "aria-label": "Horizontal axis" }, [["", "Evidence weight"], ["year", "Year"]].map(([v, text]) =>
       h("button", { type: "button", id: `x-${v || "weight"}`, "aria-pressed": String(byYear === (v === "year")), onclick: () => onState({ x: v }) }, text))),
