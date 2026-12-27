@@ -6,15 +6,33 @@ EcoAIRE screening task (TIB, Ref. 44/2026): one hypothesis from the Hi Knowledge
 
 The app is static HTML, JS and CSS with no build step and no backend.
 
-## Screenshots
+## The idea in four figures
 
-| Briefing | Compare | One paper |
-|---|---|---|
-| ![Briefing](assets/screenshots/briefing.png) | ![Compare](assets/screenshots/compare.png) | ![Paper review](assets/screenshots/paper.png) |
+**One sentence, two meanings, three verdicts.** The hypothesis allows two outcomes, and each study tests only one of them. The scenes are the app's own, shown before and after the switch.
 
-| Lab | Differences | Story, step 5 |
-|---|---| --- |
-| ![Lab](assets/screenshots/lab.png) | ![Differences](assets/screenshots/differences.png) | ![Story](assets/screenshots/story.png) |
+![The hypothesis with its two readings marked. Under facilitated establishment: Wundrow et al., help in one direction, neutral. Under amplified impact: Beggel et al., the share of natives eaten rises from 8.6% to 27.3%, supports; Burlakova et al., attached mussels weigh 0.55 to 1.09 times their host in zebra lakes and 0.061 to 0.065 times in quagga lakes, contradicts.](assets/screenshots/claim.png)
+
+<sub>B: arrows give direction only, not size. A: trials with shelter; dashed rings are eaten natives, diamonds the invasive amphipod. C: circle areas are to scale; these are different lakes, not one lake before and after.</sub>
+
+**The definition decides the verdict.** Change what counts as a meltdown and the verdicts change with it. No definition is tested by all three studies.
+
+![Grid of four definitions by three studies. Harm to natives with one-way help: Beggel supports, Burlakova contradicts. Success of another invader: Wundrow is mixed if one-way help is enough and contradicts if help must be mutual. Every other cell is not tested.](assets/screenshots/definitions.png)
+
+**The studies test different links.** Two invaders on top, natives below. A and C follow harm to natives, B follows what the invaders do to each other.
+
+![One diagram per study. Beggel: the invasive amphipod raises harm to native amphipods. Wundrow: alligatorweed raises water hyacinth, which lowers alligatorweed. Burlakova: quagga mussels lower harm to native mussels. The remaining links are not tested.](assets/screenshots/interactions.png)
+
+<sub>On arrows to natives, + means more harm. In C the two mussels are compared with each other.</sub>
+
+**Every claim leads back to its page.** One click goes from a claim to the verbatim quote, highlighted where the paper prints it.
+
+![A claim from Beggel et al., the quote it rests on, and that quote highlighted on page 6 of the paper.](assets/screenshots/trace.png)
+
+<sub>Page image: Beggel et al. 2016, CC BY 4.0. `uv run scripts/readme_figures.py` rebuilds these images from the app.</sub>
+
+**The interface.** The Compare view: H-O-C-E rows by study columns, with a source chip on each extracted phrase.
+
+![The Compare view: top bar with the three papers and the tabs, and the table that sets the three studies side by side.](assets/screenshots/compare.png)
 
 ## What the app shows
 
