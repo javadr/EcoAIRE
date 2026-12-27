@@ -87,7 +87,7 @@ function route() {
 
   // Panel follows ?item=
   const item = st.get("item");
-  document.querySelectorAll(".item.active").forEach((el) => el.classList.remove("active"));
+  document.querySelectorAll("[data-item].active").forEach((el) => el.classList.remove("active"));
   if (item) {
     const el = document.getElementById(`item-${item}`);
     el?.classList.add("active");

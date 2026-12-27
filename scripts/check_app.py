@@ -456,6 +456,18 @@ async def a_table_reference_shows_the_table_first(page):
     assert missing == [], missing
 
 
+@test("view=compare")
+async def only_the_open_source_is_marked(page):
+    chips = page.locator(".glance .chip")
+    marked = page.locator(".glance [data-item].active")
+    for i in (0, 1):
+        await chips.nth(i).click()
+        await expect(marked).to_have_count(1)
+        await expect(chips.nth(i)).to_have_css("background-color", "rgb(1, 106, 113)")
+    await page.keyboard.press("Escape")
+    await expect(marked).to_have_count(0)
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

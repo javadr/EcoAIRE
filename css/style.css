@@ -60,6 +60,7 @@
 
 @media (prefers-contrast: more) {
   :root { --muted: var(--ink); --rule: var(--muted); --dot: var(--ink); --bar: var(--paper); }
+  button.chip { box-shadow: inset 0 0 0 1px var(--river); }
 }
 
 /* ---- Base ---------------------------------------------------------------- */
@@ -200,16 +201,18 @@ mark.reading-mark[data-reading="impact"] { text-decoration-style: solid; }
 .item { margin: 0 -.5rem 0.5rem; padding: 0.5rem 0.5rem; border-radius: 8px; font-size: var(--t17); line-height: 1.6; }
 .item.active { background: var(--active); box-shadow: inset 0 0 0 2px var(--active-line); }
 .chip {
-  display: inline-flex; align-items: center;
-  min-height: 1.75rem;                 /* 28px: the HIG mobile minimum */
+  position: relative; display: inline-flex; align-items: center;
+  min-height: 1.5rem;
   max-width: 100%;
   padding: 0.125rem 0.5rem;
-  border: 0; border-radius: 8px;
-  background: var(--river-soft); color: var(--river);
+  border: 0; border-radius: 6px;
+  background: #d5e8e8; color: #01555b;  /* 6.75:1 */
+  box-shadow: inset 0 0 0 1px rgba(1, 106, 113, .22);
   font-size: var(--t13); font-weight: 600; line-height: 1.2;
   text-align: left; cursor: pointer; vertical-align: baseline;
 }
-.chip:hover { background: var(--river); color: var(--on-strong); }
+.chip::after { content: ""; position: absolute; inset: -2px; }  /* 24px to look at, 28px to tap: the HIG mobile minimum */
+.chip:hover, .item.active > .chip, .glance .active + .chip { background: var(--river); color: var(--on-strong); }  /* solid while its source is open */
 
 .linklike { background: none; border: 0; padding: 0; color: var(--river); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 2.75rem; }
 
