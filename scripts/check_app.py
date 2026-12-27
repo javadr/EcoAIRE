@@ -215,6 +215,34 @@ async def the_reading_and_the_licence_stand_apart(page):
     assert b["x"] - a["x"] - a["width"] >= 8, (a, b)
 
 
+@test("view=paper&paper=wundrow2012")
+async def a_clicked_section_is_the_highlighted_one(page):
+    for width, height in ((1280, 700), (1280, 1400), (390, 800)):
+        await page.set_viewport_size({"width": width, "height": height})
+        for key in "HOCEQKRA":
+            await page.click(f".paper-toc a[data-section={key}]")
+            await page.wait_for_timeout(100)  # let the scroll observer report
+            await expect(page.locator(".paper-toc a[aria-current]")).to_have_attribute("data-section", key)
+            top, nav = await page.evaluate("""(k) => { const nav = document.querySelector('.paper-toc').getBoundingClientRect();
+              return [document.getElementById(`paper-${k}`).getBoundingClientRect().top, innerWidth < 1024 ? nav.bottom
+                : document.querySelector('.topbar').getBoundingClientRect().bottom]; }""", key)
+            assert top >= nav - 1, (width, key, top, nav)
+    await page.set_viewport_size({"width": 1280, "height": 700})
+    await page.click(".paper-toc a[data-section=H]")
+    await page.mouse.move(800, 400)
+    await page.mouse.wheel(0, 20000)
+    await expect(page.locator(".paper-toc a[aria-current]")).not_to_have_attribute("data-section", "H")
+
+
+@test("view=lab")
+async def the_title_leads_to_the_first_page(page):
+    await page.click(".brand")
+    await expect(page.locator("#views-nav [aria-current=page]")).to_have_text("Briefing")
+    await page.evaluate("scrollTo(0, 600)")
+    await page.click(".brand")
+    await page.wait_for_function("scrollY === 0")
+
+
 @test("view=network&node=ZZZ")
 async def an_unknown_hypothesis_falls_back_to_the_focus(page):
     await expect(page.locator(".definition-box .kicker")).to_have_text("Focus hypothesis")

@@ -110,6 +110,8 @@ async function main() {
     e.preventDefault();
     document.getElementById("view").focus();
   });
+  // Already on the first page, the link changes no state: still go to the top.
+  document.querySelector(".brand").addEventListener("click", () => scrollTo(0, 0));
   window.addEventListener("hashchange", notify);
   // Sticky headers sit just under the sticky top bar, whatever height it has.
   const bar = document.querySelector(".topbar");

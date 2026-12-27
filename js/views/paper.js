@@ -40,9 +40,10 @@ export function renderPaper(root, data, hik, state) {
   // Section list: every section with its item count, so the substance is visible before scrolling.
   const nItems = { H: st.H.length, O: Object.values(st.O).flat().length, C: st.C.length, E: st.E.items.length, Q: st.appraisal.length, K: null, R: data.rubric.dimensions.length };
   const sections = [["A", "Assessment", null], ...FACETS.map(([k, n]) => [k, n, nItems[k]]), ["Q", "Appraisal", nItems.Q], ["K", "Hi-K experts", null], ["R", "Rubric", nItems.R]];
+  let pick; // set by trackSection
   const toc = h("nav.paper-toc", { "aria-label": "Sections" }, h("ul", {}, sections.map(([k, n, count]) =>
     h("li", {}, h("a", { href: `#paper-${k}`, "data-section": k,
-      onclick: (e) => { e.preventDefault(); document.getElementById(`paper-${k}`).scrollIntoView({ block: "start" }); } },
+      onclick: (e) => { e.preventDefault(); pick(`paper-${k}`); document.getElementById(`paper-${k}`).scrollIntoView({ block: "start" }); } },
       icon(FACET_ICON[k]), h("span.toc-name", {}, n), count != null && h("span.toc-count", { "aria-label": `${count} items` }, String(count)))))));
 
   root.replaceChildren(
@@ -83,7 +84,7 @@ export function renderPaper(root, data, hik, state) {
       i > 0 ? h("a", { href: paperHref(studies[i - 1]), rel: "prev" }, icon("chevron-left"), h("span", {}, h("small", {}, "Previous"), studies[i - 1].short)) : h("span"),
       i < studies.length - 1 ? h("a.next", { href: paperHref(studies[i + 1]), rel: "next" }, h("span", {}, h("small", {}, "Next"), studies[i + 1].short), icon("chevron-right")) : h("span")))),
   );
-  trackSection(toc, root);
+  pick = trackSection(toc, root);
 }
 
 // The verdict first: our verdict and evidence strength, the summary, and the Hi-K experts' code beside it.
@@ -100,16 +101,24 @@ function assessment(st, hik, data) {
     h("p.hik-line", {}, icon("users"), h("span", {}, "Hi-K experts: ", h("b", {}, r.verdict), ` · we agree: ${st.hik_agreement.agree}`)));
 }
 
-// Highlight the section being read in the section list.
+// Highlight the section being read in the section list. Returns pick(id), which highlights a clicked section
+// until the reader scrolls: the last sections may be too near the page end to reach the reading band.
 function trackSection(toc, root) {
   const links = new Map([...toc.querySelectorAll("a")].map((a) => [`paper-${a.dataset.section}`, a]));
-  links.get("paper-A")?.setAttribute("aria-current", "location"); // until a section reaches the reading band
+  const mark = (current) => links.forEach((a, id) => (id === current ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+  let picked = false;
+  mark("paper-A"); // until a section reaches the reading band
   const visible = new Set();
   const sectionObserver = new IntersectionObserver((entries) => {
     for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
     const first = [...links.keys()].find((id) => visible.has(id));
-    if (first) links.forEach((a, id) => (id === first ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+    if (first && !picked) mark(first);
   }, { rootMargin: "-30% 0px -60% 0px" });
   root.querySelectorAll(".paper-facet").forEach((el) => sectionObserver.observe(el));
-  onLeave(() => sectionObserver.disconnect());
+  const listeners = new AbortController();
+  for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) {
+    window.addEventListener(type, () => { picked = false; }, { passive: true, signal: listeners.signal });
+  }
+  onLeave(() => { sectionObserver.disconnect(); listeners.abort(); });
+  return (id) => { picked = true; mark(id); };
 }

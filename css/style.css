@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; }
   .papers-label, .pill-name { display: none; }
   .paper-pill { padding: 0 0.25rem; }
 }
-.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: var(--t17); min-width: 0; }
+.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: var(--t17); min-width: 0; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
 .brand-sub { color: var(--muted); font-weight: 400; }
 .brand-mark { width: 1.5rem; height: 1.5rem; border-radius: 7px; background: var(--river); flex: none; }
 
@@ -273,7 +273,8 @@ mark.reading-mark[data-reading="impact"] { text-decoration-style: solid; }
 .hik-line { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: var(--t15); color: var(--muted); }
 .hik-line b { color: var(--ink); }
 
-.paper-facet { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); margin-top: 1rem; scroll-margin-top: calc(var(--bar-h, 3.5rem) + 4rem); }
+.paper-facet { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: clamp(1rem, 3vw, 1.75rem); margin-top: 1rem; scroll-margin-top: 3rem; } /* the section list; html's scroll-padding clears the top bar */
+@media (min-width: 64rem) { .paper-facet { scroll-margin-top: 0; } }
 .paper-facet-head { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
 .paper-facet-head .facet-badge { margin: 0; }
 .paper-facet-head h3 { font-size: var(--t20); }
