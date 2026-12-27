@@ -440,6 +440,22 @@ async def no_width_scrolls_sideways(page):
             assert row < 56, (width, "the papers row wraps", row)
 
 
+@test("view=lab&item=L-C1")
+async def a_table_reference_shows_the_table_first(page):
+    first = page.locator("#panel figure.crop").first
+    await expect(first.locator("figcaption")).to_contain_text("Table 1, page 5")
+    await expect(first.locator(".page-mark").first).to_be_visible()  # the quote is a row of this table
+    await expect(page.locator(".page-view")).to_have_count(0)
+    missing = await page.evaluate("""async () => {
+      const { items } = await import('./js/store.js'), { showPanel } = await import('./js/panel.js');
+      return [...items].filter(([id, { item: { loc } }]) => {
+        showPanel(id);
+        const cap = document.querySelector('#panel figure.crop figcaption').textContent;
+        return (loc.table || loc.figure) ? !/^(Fig|Table)/.test(cap) : !cap.startsWith('The quote');
+      }).map(([id]) => id); }""")
+    assert missing == [], missing
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

@@ -78,10 +78,6 @@ if not errors:  # the checks below assume the shape the schema just confirmed
             errors.append(f"figure {i}: unknown paper {f['paper']}")
         if not (ROOT / f"assets/figures/{i}.png").exists():
             errors.append(f"figure {i}: assets/figures/{i}.png missing (run make figures)")
-    for item, fl in figs["items"].items():
-        if item not in item_ids:
-            errors.append(f"figures.json: unknown item {item}")
-        errors += [f"figures.json: {item} -> unknown figure {f}" for f in fl if f not in by_id]
 
 print(f"validate_data: {len(errors)} problem(s)")
 for e in errors:

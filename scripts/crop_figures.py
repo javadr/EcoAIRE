@@ -1,30 +1,26 @@
 """Render the figure/table crops listed in data/figures.json to assets/figures/<id>.png.
 
 Uses pdftoppm (poppler), like check_quotes.py uses pdftotext. Crop boxes are fractions of the page,
-so they don't depend on the render resolution. Self-check: every item id exists in studies.json,
-every referenced figure is defined, and every figure is used.
+so they don't depend on the render resolution. Self-check: every figure or table cited in
+studies.json has a crop, and every crop is cited.
 """
 import json
 import pathlib
 import re
 import subprocess
 
+from check_quotes import items
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 cfg = json.loads((ROOT / "data/figures.json").read_text())
 studies = json.loads((ROOT / "data/studies.json").read_text())
 
 
-def item_ids():
-    for st in studies["studies"]:
-        for it in st["H"] + [i for g in st["O"].values() for i in g] + st["C"] + st["E"]["items"]:
-            yield it["id"]
-
-
 figs = {f["id"]: f for f in cfg["figures"]}
-known = set(item_ids())
-used = {fid for ids in cfg["items"].values() for fid in ids}
-assert set(cfg["items"]) <= known, f"unknown items: {set(cfg['items']) - known}"
-assert used <= set(figs), f"undefined figures: {used - set(figs)}"
+# An item cites "Fig. 1D, 2B" or "Table 3"; the app shows the crops <paper>-fig<n> and <paper>-table<n> (js/panel.js).
+used = {f"{paper}-{kind}{n}" for _, paper, it in items(studies) for kind, field in (("fig", "figure"), ("table", "table"))
+        for n in re.findall(r"\d+", it["loc"].get(field) or "")}
+assert used <= set(figs), f"cited but not cropped: {used - set(figs)}"
 assert set(figs) <= used, f"unused figures: {set(figs) - used}"
 
 out = ROOT / "assets/figures"
@@ -43,4 +39,4 @@ for f in cfg["figures"]:
                     "-x", str(round(x0 * W)), "-y", str(round(y0 * H)),
                     "-W", str(round((x1 - x0) * W)), "-H", str(round((y1 - y0) * H)),
                     str(pdf), str(out / f["id"])], check=True)
-print(f"{len(figs)} crops -> assets/figures/ ({len(cfg['items'])} items)")
+print(f"{len(figs)} crops -> assets/figures/")

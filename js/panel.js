@@ -16,8 +16,7 @@ export function showPanel(id) {
     h("p.panel-study", {}, monogram(st), h("span", {}, `${st.short} · ${item.id}`)),
     h("h2", { id: "panel-title" }, item.text),
     h("blockquote.quote", {}, h("p", {}, item.quote)),
-    pageView(item, st),
-    ...figuresFor(item.id, st),
+    ...sourceViews(item, st),
     h("dl.where", {},
       h("div", {}, h("dt", {}, "Page"), h("dd", {}, String(loc.page))),
       loc.section && h("div", {}, h("dt", {}, "Section"), h("dd", {}, loc.section)),
@@ -37,7 +36,8 @@ export function showPanel(id) {
   panel.hidden = false;
   document.body.classList.add("sheet-open");
   if (wasHidden) panel.querySelector(".panel-close").focus();
-  centreQuote(panel.querySelector(".page-view"));
+  const view = panel.querySelector(".page-view");
+  if (view) centreQuote(view);
 }
 
 // Every passage of one paper in display order; the panel steps through them and wraps at the ends.
@@ -64,7 +64,7 @@ function pageView(item, st) {
       onkeydown: (e) => { if (e.key.startsWith("Arrow")) e.stopPropagation(); } },
       h("div.page-sheet", { style: `width:${zoom}%` },
         h("img", { src: `assets/pages/${st.id}-${page}.jpg`, alt: `Page ${page} of the PDF with the quote above highlighted`, onload: (e) => centreQuote(e.target.closest(".page-view")) }),
-        boxes.map(([x, y, w, ht]) => h("span.page-mark", { style: `left:${x}%;top:${y}%;width:${w}%;height:${ht}%` })))),
+        boxes.map((b) => mark(...b)))),
     h("figcaption", {}, `The quote on page ${page} · ${st.short}, ${st.license}`));
 }
 
@@ -74,17 +74,28 @@ function centreQuote(view) {
   view.scrollTo(mid("offsetLeft", "offsetWidth") - view.clientWidth / 2, mid("offsetTop", "offsetHeight") - view.clientHeight / 2);
 }
 
-// Crops of the cited figure or table (data/figures.json), each linking to its full PDF page.
-function figuresFor(id, st) {
-  const ids = D.figs.items[id] || [];
-  return ids.map((fid) => {
-    const f = D.figs.figures.find((x) => x.id === fid);
-    return h("figure.crop", {},
-      h("a", { href: pdfHref(f.paper, f.page), target: "_blank", rel: "noopener" },
-        h("img", { src: `assets/figures/${f.id}.png`, alt: `${f.label} of ${st.short}, with its caption, cropped from page ${f.page} of the PDF`, loading: "lazy" })),
-      h("figcaption", {}, `${f.label}, page ${f.page} · ${st.short}, ${st.license}`));
-  });
+// What the reader sees of the paper: the cited figures and tables first, then the page with the quote,
+// unless the quote is printed inside one of those crops, where it is marked instead.
+function sourceViews(item, st) {
+  const { page, figure, table } = item.loc;
+  const ids = [["fig", figure], ["table", table]].flatMap(([kind, label]) => (label?.match(/\d+/g) || []).map((n) => `${st.id}-${kind}${n}`));
+  const crops = ids.map((id) => D.figs.figures.find((f) => f.id === id));
+  const inside = (f) => f.page === page && D.boxes[item.id].every(([x, y, w, ht]) =>
+    x >= 100 * f.box[0] && y >= 100 * f.box[1] && x + w <= 100 * f.box[2] && y + ht <= 100 * f.box[3]);
+  return [...crops.map((f) => cropView(f, st, inside(f) ? D.boxes[item.id] : [])), crops.some(inside) ? null : pageView(item, st)].filter(Boolean);
 }
+
+// Crop of a figure or table (data/figures.json), linking to its full PDF page; boxes are in % of that page.
+function cropView(f, st, boxes) {
+  const [x0, y0, x1, y1] = f.box;
+  return h("figure.crop", {},
+    h("a.page-sheet", { href: pdfHref(f.paper, f.page), target: "_blank", rel: "noopener" },
+      h("img", { src: `assets/figures/${f.id}.png`, alt: `${f.label} of ${st.short}, with its caption, cropped from page ${f.page} of the PDF${boxes.length ? "; the quote is highlighted" : ""}` }),
+      boxes.map(([x, y, w, ht]) => mark((x - 100 * x0) / (x1 - x0), (y - 100 * y0) / (y1 - y0), w / (x1 - x0), ht / (y1 - y0)))),
+    h("figcaption", {}, `${f.label}, page ${f.page} · ${st.short}, ${st.license}`));
+}
+
+const mark = (x, y, w, ht) => h("span.page-mark", { style: `left:${x}%;top:${y}%;width:${w}%;height:${ht}%` });
 
 // The hash already holds the open item, so the current URL is a link to this exact quote.
 function copyLinkButton() {
