@@ -429,6 +429,17 @@ async def the_source_panel_marks_the_quote_on_its_page(page):
     await expect(page.locator("#panel .step-count")).to_have_text(step)
 
 
+@test("view=compare")
+async def no_width_scrolls_sideways(page):
+    for width in (320, 360, 600, 641, 700, 800, 905, 928, 940, 1100):
+        await page.set_viewport_size({"width": width, "height": 800})
+        assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        if width > 640:
+            assert await page.evaluate("[...document.querySelectorAll('#views-nav a')].every((a) => a.getBoundingClientRect().right <= innerWidth)"), (width, "a tab is cut off")
+            row = await page.evaluate("document.getElementById('papers-nav').offsetHeight")
+            assert row < 56, (width, "the papers row wraps", row)
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

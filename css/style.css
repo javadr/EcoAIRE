@@ -131,6 +131,12 @@ button { font: inherit; color: inherit; }
   color: var(--muted); text-decoration: none; font-size: var(--t15); font-weight: 500;
 }
 .tabs a:hover { color: var(--ink); }
+/* Tablets: eight tabs in a row need about 900px, so the icon goes above a smaller label. */
+@media (min-width: 40.01rem) and (max-width: 58rem) {
+  .topbar-inner .tabs { flex: 1 0 100%; }
+  .tabs ul { justify-content: space-between; gap: 0; }
+  .tabs a { flex-direction: column; justify-content: center; gap: 0.125rem; padding: 0.25rem 0.5rem; font-size: var(--t13); }
+}
 .tabs a[aria-current="page"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
 .tabs a[aria-current="page"] svg { stroke: var(--river); }
 
@@ -788,9 +794,12 @@ kbd { font: var(--t13) var(--mono); padding: 0 0.35rem; border-radius: 4px; back
 .search-loc { font-size: var(--t13); color: var(--river); font-weight: 600; max-width: 7rem; text-align: right; }
 .search mark { background: var(--active); color: inherit; box-shadow: 0 1px 0 var(--active-line); }
 @media (max-width: 40rem) {
+  .search { margin-top: 1rem; max-height: calc(100dvh - 2rem); }
+}
+@media (max-width: 58rem) {
+  .papers-label { display: none; }
   .search-label, .search-open kbd { display: none; }
   .search-open { width: 2.5rem; padding: 0; justify-content: center; }
-  .search { margin-top: 1rem; max-height: calc(100dvh - 2rem); }
 }
 @media print { .search-open, .explorer .segmented, .lab-controls, .whatif { display: none; } }
 @media (forced-colors: active) { button.dp-dot { forced-color-adjust: none; } .segmented button[aria-pressed="true"], .dp-row.linked { outline: 2px solid Highlight; } }
