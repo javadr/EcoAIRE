@@ -319,6 +319,51 @@ async def scenes_skip_the_autoplay_without_motion_and_fit_a_phone(page):
     assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
 
 
+@test("view=briefing")
+async def the_story_runs_by_keyboard_from_start_to_end(page):
+    await page.click("#story-start")
+    verdicts = page.locator(".story-board .verdict-mark")
+    for n, told in enumerate(([], ["Supports"], ["Neutral", "Supports"], ["Neutral", "Supports", "Contradicts"], [],
+                              ["Neutral", "Supports", "Contradicts"]), 1):
+        await expect(page.locator(".story-count")).to_have_text(f"{n} of 6")
+        await expect(verdicts).to_have_text(told)
+        await expect(page.locator(".story-picture .scene")).to_have_count(1 if n in (2, 3, 4) else 0)
+        if n > 1:
+            await focused(page, "story-next")
+        await page.locator("#story-next").press("Enter")
+    await expect(page.locator("#views-nav [aria-current=page]")).to_have_text("Compare")
+    await page.go_back()
+    await expect(page.locator(".story-count")).to_have_text("6 of 6")
+
+
+@test("view=story&step=5")
+async def the_reader_sets_the_rule_and_the_board_follows(page):
+    verdicts = page.locator(".story-board .verdict-mark")
+    await page.click("#story-one")
+    await expect(verdicts).to_have_text(["Mixed", "Supports", "Contradicts"])
+    await page.click("#story-mutual")
+    await focused(page, "story-mutual")
+    await expect(verdicts).to_have_text(["Contradicts", "Not tested", "Not tested"])
+
+
+@test("view=story&step=99")
+async def the_story_fits_every_screen_and_its_buttons_stay_put(page):
+    await expect(page.locator(".story-count")).to_have_text("1 of 6")  # an unknown step starts at the beginning
+    for width, height in ((1280, 700), (1000, 700), (360, 740)):
+        await page.set_viewport_size({"width": width, "height": height})
+        tops = set()
+        for n in range(1, 7):
+            await page.evaluate(f"location.hash = '#view=story&step={n}&direction=one'")
+            await expect(page.locator(".story-count")).to_have_text(f"{n} of 6")
+            box = await page.locator("#story-next").bounding_box()
+            tops.add(round(box["y"]))
+            assert box["y"] + box["height"] <= height, (width, n, "Next is off screen")
+            wide = await page.evaluate("document.querySelector('.story').scrollWidth - document.querySelector('.story').clientWidth")
+            assert wide <= (0 if width > 832 else 40), (width, n, wide)
+        assert max(tops) - min(tops) <= 1, (width, tops)
+    assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

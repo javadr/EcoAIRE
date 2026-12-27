@@ -849,6 +849,17 @@
     "def": "Comparing places at different stages, such as lakes dominated by different species, as a stand-in for following one place through time."
    }
   ],
+  "story": {
+   "columns": {"survival": "Another invader does better", "impact": "Natives are harmed more"},
+   "steps": [
+    {"kind": "definition", "title": "One sentence, two meanings", "text": "The hypothesis allows two outcomes. Invaders may help each other do better, or natives may be harmed more. Each study tests only one of them.", "next": "See the fish tank"},
+    {"kind": "scene", "study": "beggel2016", "title": "A: more natives eaten", "text": "With shelter, the invasive goby eats a larger share of the native amphipods when an invasive amphipod is there too. That supports the hypothesis, read as harm. Try No shelter.", "next": "See the two plants"},
+    {"kind": "scene", "study": "wundrow2012", "title": "B: help in one direction", "text": "Alligatorweed slows water hyacinth's arrival but boosts its growth, and is suppressed in return. The authors do not call this a meltdown.", "next": "See the mussels"},
+    {"kind": "scene", "study": "burlakova2014", "title": "C: less harm, not more", "text": "Native mussels carry about a tenth of the attached weight where quagga mussels dominate instead of zebra mussels. The authors read this as the opposite of a meltdown.", "next": "Decide what counts"},
+    {"kind": "choice", "title": "Now you decide", "text": "Is it a meltdown if one invader helps another, or must both help each other? Pick a rule and watch the verdicts on the board.", "next": "See the ending"},
+    {"kind": "ending", "title": "Three verdicts, three different tests", "text": "The verdicts cannot simply be added up. B tests a different meaning from A and C, and each study has its own measure, level and time span.", "next": "Compare all three"}
+   ]
+  },
   "briefing": {
    "lede": "Invasional meltdown asks a simple question with a slippery answer: when one non-native species is already present, do others find it easier to invade, or do they do more damage? Three freshwater studies take it on in three different ways, and they do not even agree on what would count as a meltdown.",
    "look_for": [
@@ -907,6 +918,7 @@
     }
    },
    "how_to": [
+    "New here? The story tells the whole argument in six steps.",
     "Each study card above has a small scene drawn from the paper's numbers. Use its switches to change the conditions.",
     "Compare puts the three studies in one table. Each phrase ends in a page chip that opens the verbatim quote, the figure or table crop, and the PDF at that page.",
     "Click a paper pill in the top bar for a full review of one study, including a critical appraisal of its design and statistics.",

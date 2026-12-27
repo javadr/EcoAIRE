@@ -39,7 +39,7 @@ function scene(st, order, { switches, start, end, svg, draw }) {
   update();
   if (!still) seen.observe(svg);
   onLeave(stop);
-  return h("div.scene", { "data-scene": st.label }, controls, svg, caption);
+  return h("div.scene", { "data-scene": st.label, "data-study": st.id }, controls, svg, caption);
 }
 
 // A: one mark per animal offered. Eaten natives become empty rings.

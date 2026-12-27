@@ -9,6 +9,7 @@ import { initPanel, showPanel } from "./panel.js";
 import { initSearch, searchButton } from "./search.js";
 import { renderHypothesis } from "./views/hero.js";
 import { renderBriefing } from "./views/briefing.js";
+import { renderStory } from "./views/story.js";
 import { renderCompare } from "./views/compare.js";
 import { renderDifferences } from "./views/differences.js";
 import { renderLab } from "./views/lab.js";
@@ -20,6 +21,7 @@ import { renderContext, renderNetwork } from "./charts.js";
 // One renderer per route: (root element, URL state) -> fills the root.
 const RENDER = {
   briefing: (root) => renderBriefing(root, D.data),
+  story: (root, st) => renderStory(root, D.data, st),
   compare: (root, st) => renderCompare(root, D.data, D.hik, st),
   differences: (root, st) => renderDifferences(root, D.data, st),
   lab: (root) => renderLab(root, D.data),
@@ -70,7 +72,7 @@ function route() {
     const focused = root.contains(document.activeElement) ? document.activeElement.id : "";
     RENDER[view](root, st);
     if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
-    root.setAttribute("aria-label", view === "paper" ? studyOf(st.get("paper")).short : VIEWS.find(([v]) => v === view)[1]);
+    root.setAttribute("aria-label", view === "paper" ? studyOf(st.get("paper")).short : VIEWS.find(([v]) => v === view)?.[1] ?? "Story");
     document.title = (view === "paper" ? `${studyOf(st.get("paper")).short} · ` : "") + TITLE;
     // Switching view from the tab bar: bring the view's heading to the top, keep focus sensible.
     const switchedPaper = view === "paper" && renderedKey !== null && !renderedKey.includes(`paper=${st.get("paper")}`);

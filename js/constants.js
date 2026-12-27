@@ -27,5 +27,5 @@ export const VIEWS = [
   ["network", "Network", "Neighbouring hypotheses", "network"],
   ["method", "Method", "How this was built", "book-open"],
 ];
-// Views reachable by URL but not in the tab bar: one page per study.
-export const ROUTES = [...VIEWS.map(([v]) => v), "paper"];
+// Views reachable by URL but not in the tab bar: one page per study, and the story.
+export const ROUTES = [...VIEWS.map(([v]) => v), "paper", "story"];

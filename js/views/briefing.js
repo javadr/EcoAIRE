@@ -3,6 +3,7 @@ import { h, icon } from "../dom.js";
 import { items } from "../store.js";
 import { chip, monogram, paperHref, verdictMark } from "../parts.js";
 import { studyScene } from "./scenes.js";
+import { storyHref } from "./story.js";
 
 export function renderBriefing(root, data) {
   const b = data.briefing;
@@ -20,7 +21,9 @@ export function renderBriefing(root, data) {
   root.replaceChildren(
     h("div.view-head", {},
       h("h2.section-title", {}, "The hypothesis in two minutes"),
-      h("p.intro", {}, b.lede)),
+      h("p.intro", {}, b.lede),
+      h("p.brief-try", {}, h("a.button", { id: "story-start", href: storyHref(0) }, "Play the story", icon("chevron-right")),
+        h("span", {}, `${data.story.steps.length} short steps, from the definition to why the studies disagree.`))),
     h("section", { "aria-labelledby": "three-t" },
       h("h3.sub-title", { id: "three-t" }, "Three studies, three questions"),
       h("ul.brief-cards", {}, data.studies.map(card)),

@@ -3,7 +3,7 @@ import { doiHref, h } from "../dom.js";
 // ---- Hero: the definition is the headline ------------------------------------------
 
 // The definition with each reading's phrase marked in place (the page's signature element).
-function markedDefinition(text, readings) {
+export function markedDefinition(text, readings) {
   const parts = [];
   let rest = text;
   for (const r of [...readings].sort((a, b) => text.indexOf(a.phrase) - text.indexOf(b.phrase))) {
