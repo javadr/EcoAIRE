@@ -35,7 +35,7 @@ const RENDER = {
 
 // ---- Top bar ------------------------------------------------------------------
 
-// The three papers sit in the top bar as tinted pills, apart from the view tabs, so they catch the eye.
+// The three papers sit in the top bar, apart from the view tabs.
 function renderPapersNav(currentPaper) {
   document.getElementById("papers-nav").replaceChildren(h("span.papers-label", {}, "Papers"), h("ul", {}, D.studies.map((st) =>
     h("li", {}, h("a.paper-pill", { href: paperHref(st), "data-study": st.id, title: st.title,

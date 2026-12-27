@@ -98,27 +98,27 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-transparency: reduce) { .topbar { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 .topbar-inner { width: var(--page); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 3.5rem; }
 .topbar-inner .tabs { margin-left: auto; }
+@media (min-width: 40.01rem) { .topbar-inner { padding-top: 0.5rem; } }
 
-/* The three papers: tinted pills in the top bar, so they draw the eye before the view tabs. */
+/* The three papers: quiet cards in the top bar; the letter carries the study's colour, the open study is tinted. */
 /* Wide screens: a row of its own under brand + tabs. Phones: beside the brand (tabs move to the bottom). */
-.papers-nav { order: 3; flex-basis: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.125rem 0 0.5rem; }
+.papers-nav { order: 3; flex-basis: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.25rem 0 0.625rem; }
 .papers-label { font-size: var(--t13); font-weight: 600; color: var(--muted); }
 .papers-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .paper-pill {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  min-height: 2.5rem; padding: 0 1rem 0 0.25rem; border-radius: 999px;
-  background: var(--s-bg); color: var(--s-fg); text-decoration: none;
-  font-size: var(--t15); font-weight: 600; white-space: nowrap;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s-fg) 25%, transparent);
+  min-height: 2.25rem; padding: 0 0.75rem 0 0.375rem;
+  border: 1px solid var(--rule); border-radius: 8px;
+  background: var(--card); color: var(--ink); text-decoration: none;
+  font-size: var(--t15); font-weight: 500; white-space: nowrap;
 }
-.paper-pill .monogram { width: 1.85rem; height: 1.85rem; background: var(--s-fg); color: var(--card); }
-.paper-pill:hover { box-shadow: inset 0 0 0 2px var(--s-fg); }
-.paper-pill[aria-current="page"] { background: var(--s-fg); color: var(--card); }
-.paper-pill[aria-current="page"] .monogram { background: var(--card); color: var(--s-fg); }
+.paper-pill .monogram { width: 1.5rem; height: 1.5rem; background: var(--s-fg); color: var(--card); }
+.paper-pill:hover { border-color: var(--s-fg); }
+.paper-pill[aria-current="page"] { background: var(--s-bg); border-color: var(--s-fg); color: var(--s-fg); }
 @media (max-width: 40rem) {
   .papers-nav { order: 0; flex-basis: auto; margin-left: auto; padding: 0; }
   .papers-label, .pill-name { display: none; }
-  .paper-pill { padding: 0 0.25rem; }
+  .paper-pill { min-height: 2.5rem; padding: 0 0.4375rem; }
 }
 .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: var(--t17); min-width: 0; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
 .brand-sub { color: var(--muted); font-weight: 400; }
@@ -779,7 +779,7 @@ button.dp-dot:hover, button.dp-dot:focus-visible { box-shadow: 0 0 0 3px var(--c
 .step-count { margin-left: 0.5rem; font-size: var(--t13); color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Search */
-.search-open { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; margin-left: auto; padding: 0 0.75rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--muted); font-size: var(--t15); cursor: pointer; }
+.search-open { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; margin-left: auto; padding: 0 0.75rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); color: var(--muted); font-size: var(--t15); cursor: pointer; }
 .search-open:hover { color: var(--ink); border-color: var(--dot); }
 kbd { font: var(--t13) var(--mono); padding: 0 0.35rem; border-radius: 4px; background: var(--fill); }
 .search { width: min(44rem, 100vw - 2rem); max-height: min(80vh, 44rem); margin: 10vh auto auto; padding: 0; border: 0; border-radius: var(--r); background: var(--card); color: var(--ink); box-shadow: var(--sheet-shadow); }
@@ -798,6 +798,7 @@ kbd { font: var(--t13) var(--mono); padding: 0 0.35rem; border-radius: 4px; back
 .search mark { background: var(--active); color: inherit; box-shadow: 0 1px 0 var(--active-line); }
 @media (max-width: 40rem) {
   .search { margin-top: 1rem; max-height: calc(100dvh - 2rem); }
+  .search-open { min-height: 2.5rem; }
 }
 @media (max-width: 58rem) {
   .papers-label { display: none; }
@@ -945,6 +946,7 @@ button.ia-sign:hover { background: var(--sign, var(--neutral)); color: var(--on-
 @media print { .story-nav { display: none; } }
 
 .guide-open + .search-open { margin-left: 0; }
+.guide-open:not(:hover) { background: none; border-color: transparent; }  /* search is the main tool, the tour a quiet second */
 
 /* Tour of the app: the page dims, one control stays lit, and a note sits beside it. */
 dialog.guide { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; color: var(--ink); }
