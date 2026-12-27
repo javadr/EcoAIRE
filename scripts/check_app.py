@@ -364,6 +364,51 @@ async def the_story_fits_every_screen_and_its_buttons_stay_put(page):
     assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
 
 
+@test("view=briefing")
+async def the_tour_points_at_every_control_without_covering_it(page):
+    for width, height in ((1280, 720), (360, 740)):
+        await page.set_viewport_size({"width": width, "height": height})
+        await page.click("#guide-start")
+        for n in range(1, 8):
+            await expect(page.locator(".guide-count")).to_have_text(f"{n} of 7")
+            await focused(page, "guide-next")
+            await page.wait_for_timeout(350)  # the ring has moved
+            ring, card = [await page.locator(s).bounding_box() for s in (".guide-ring", ".guide-card")]
+            assert 0 <= card["x"] and card["x"] + card["width"] <= width and 0 <= card["y"] and card["y"] + card["height"] <= height, (width, n, card)
+            assert ring["y"] + ring["height"] <= card["y"] or card["y"] + card["height"] <= ring["y"], (width, n, "the note covers its control")
+            assert ring["width"] > 20 and ring["x"] + ring["width"] / 2 < width and 0 <= ring["y"] + 7 < height, (width, n, ring)
+            await page.keyboard.press("Enter")
+        await expect(page.locator("dialog.guide")).to_have_count(0)
+        await focused(page, "guide-start")
+
+
+@test("view=lab")
+async def the_tour_starts_from_any_page(page):
+    await page.click("#guide-start")
+    await expect(page.locator(".guide-count")).to_have_text("1 of 7")
+    await expect(page.locator("#views-nav [aria-current=page]")).to_have_text("Briefing")
+    await page.keyboard.press("Escape")
+    await focused(page, "guide-start")
+    await page.set_viewport_size({"width": 360, "height": 740})
+    assert (await page.locator(".topbar").bounding_box())["height"] < 64, "the top bar wraps on a phone"
+    assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
+
+
+@test("view=briefing")
+async def the_tour_goes_back_and_closes_with_escape(page):
+    await page.click("#guide-start")
+    await expect(page.locator("#guide-back")).to_be_hidden()
+    await page.click("#guide-next")
+    await page.keyboard.press("/")
+    await expect(page.locator("dialog.search")).to_be_hidden()
+    await page.click("#guide-back")
+    await expect(page.locator(".guide-count")).to_have_text("1 of 7")
+    await focused(page, "guide-next")
+    await page.keyboard.press("Escape")
+    await expect(page.locator("dialog.guide")).to_have_count(0)
+    await focused(page, "guide-start")
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

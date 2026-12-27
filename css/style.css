@@ -502,6 +502,8 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
   background: var(--river); color: var(--on-strong);
   font-weight: 600; font-size: var(--t17); text-decoration: none;
 }
+button.button { border: 0; font-family: inherit; cursor: pointer; }
+.button[hidden] { display: none; }
 .button.secondary { background: var(--river-soft); color: var(--river); }
 .note { font-size: var(--t13); color: var(--muted); }
 
@@ -791,7 +793,7 @@ kbd { font: var(--t13) var(--mono); padding: 0 0.35rem; border-radius: 4px; back
 @media (forced-colors: active) { button.dp-dot { forced-color-adjust: none; } .segmented button[aria-pressed="true"], .dp-row.linked { outline: 2px solid Highlight; } }
 .filters label { max-width: 100%; }
 .filters select { max-width: 100%; }
-@media (max-width: 40rem) { .brand-mark { display: none; } .topbar-inner { column-gap: 0.5rem; } .papers-nav { gap: 0.25rem; } .papers-nav ul { gap: 0.25rem; } }
+@media (max-width: 40rem) { .brand-mark { display: none; } .brand { flex: 1 1 0; font-size: var(--t15); line-height: 1.15; } .topbar-inner { column-gap: 0.5rem; } .papers-nav { gap: 0.25rem; } .papers-nav ul { gap: 0.25rem; } }
 
 /* Differences: all definitions at once */
 .def-grid { margin-bottom: 2rem; }
@@ -926,3 +928,20 @@ button.ia-sign:hover { background: var(--sign, var(--neutral)); color: var(--on-
   .story-nav { position: sticky; bottom: var(--tabbar-h); z-index: 3; justify-content: space-between; margin: 0 calc(-1 * var(--gap)); padding: 0.5rem var(--gap); background: var(--paper); border-top: 1px solid var(--rule); }
 }
 @media print { .story-nav { display: none; } }
+
+.guide-open + .search-open { margin-left: 0; }
+
+/* Tour of the app: the page dims, one control stays lit, and a note sits beside it. */
+dialog.guide { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; color: var(--ink); }
+dialog.guide::backdrop { background: none; }
+.guide-ring { position: fixed; border-radius: 12px; box-shadow: 0 0 0 3px var(--card), 0 0 0 200vmax rgb(20 28 28 / .55); pointer-events: none; }
+.guide-card { position: fixed; width: min(21rem, calc(100vw - 24px)); padding: 1rem; border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
+.guide-card h2 { margin: 0.25rem 2rem 0.25rem 0; font-size: var(--t20); line-height: 1.25; }
+.guide-card p { margin: 0; font-size: var(--t15); line-height: 1.5; }
+.guide-card .guide-count { color: var(--muted); font-size: var(--t13); font-weight: 600; font-variant-numeric: tabular-nums; }
+.guide-nav { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+.guide-close { position: absolute; top: 0.375rem; right: 0.375rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.guide-close:hover { color: var(--ink); background: var(--fill); }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-ring { transition: left .25s, top .25s, width .25s, height .25s; transition-timing-function: cubic-bezier(.2, .8, .2, 1); }
+}

@@ -6,6 +6,7 @@ import { D, load, studyOf } from "./store.js";
 import { defaultTrigger, hasTrigger, notify, readState, runLeave, setState, subscribe } from "./router.js";
 import { initTerms, monogram, paperHref } from "./parts.js";
 import { initPanel, showPanel } from "./panel.js";
+import { guideButton } from "./guide.js";
 import { initSearch, searchButton } from "./search.js";
 import { renderHypothesis } from "./views/hero.js";
 import { renderBriefing } from "./views/briefing.js";
@@ -39,7 +40,7 @@ function renderPapersNav(currentPaper) {
   document.getElementById("papers-nav").replaceChildren(h("span.papers-label", {}, "Papers"), h("ul", {}, D.studies.map((st) =>
     h("li", {}, h("a.paper-pill", { href: paperHref(st), "data-study": st.id, title: st.title,
       "aria-current": st.id === currentPaper ? "page" : null },
-      monogram(st), h("span.pill-name", {}, st.short.replace(" et al.", "")))))), searchButton());
+      monogram(st), h("span.pill-name", {}, st.short.replace(" et al.", "")))))), guideButton(), searchButton());
 }
 
 // Tab icons (Lucide), always beside a text label.

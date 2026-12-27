@@ -7,7 +7,7 @@ import { monogram } from "./parts.js";
 let dialog;
 
 export function searchButton() {
-  return h("button.search-open", { type: "button", id: "search-open", "aria-haspopup": "dialog", "aria-keyshortcuts": "/", onclick: openSearch },
+  return h("button.search-open", { type: "button", id: "search-open", "aria-label": "Search quotes", "aria-haspopup": "dialog", "aria-keyshortcuts": "/", onclick: openSearch },
     icon("search"), h("span.search-label", {}, "Search quotes"), h("kbd", { "aria-hidden": "true" }, "/"));
 }
 
