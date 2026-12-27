@@ -10,7 +10,7 @@ const FILES = [
   ["data/hik_im.json", "The 208 rows of the Hi-K Invasional meltdown sheet"],
 ];
 
-// Closed by default: the step's text gives the reasons, this shows the papers not chosen.
+// Open by default: a reviewer sees the papers not chosen, and why, without a click.
 function selection(sel, studies) {
   const COLS = [["design", "Design"], ["measures", "What it measures"], ["harm", "Harm to natives?"], ["decision", "Decision"]];
   const verdicts = [...new Set(sel.papers.map((p) => p.verdict))];
@@ -20,7 +20,7 @@ function selection(sel, studies) {
       h("th", { scope: "row" }, st ? [monogram(st), h("a", { href: paperHref(st) }, p.name), h("span.chosen-tag", {}, "Chosen")] : p.name),
       COLS.map(([k, label]) => h("td", { "data-label": label }, p[k])));
   };
-  return h("details.selection", {},
+  return h("details.selection", { open: true },
     h("summary", {}, `Compare the ${sel.papers.length} finalists`),
     h("p", {}, sel.message),
     h("ol.funnel", {}, sel.funnel.map((f) => h("li", {}, h("b", {}, String(f.n)), h("span", {}, f.label), h("small", {}, f.why)))),

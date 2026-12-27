@@ -42,7 +42,7 @@ export function definitionGrid(data, state) {
         onclick: () => setState({ outcome: o.id, direction: d.id }) }, o.label, h("small", {}, d.label))),
       data.studies.map((st) => {
         const { result } = cells.find((c) => c.study === st.id && c.outcome === o.id && c.direction === d.id);
-        return h("td", { "data-result": result }, verdictMark(result));
+        return h("td", { "data-result": result }, verdictMark(result), result !== "untested" && h("small", {}, `${st.E.strength} evidence`));
       }));
   };
   return h("section.def-grid", { "aria-labelledby": "def-t" },

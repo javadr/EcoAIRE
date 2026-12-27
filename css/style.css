@@ -370,6 +370,7 @@ table.glance { table-layout: fixed; font-size: var(--t17); line-height: 1.5; }
 /* ---- Differences ---------------------------------------------------------------- */
 [data-kind="meaning"] { --k: var(--meaning); }
 [data-kind="measurement"] { --k: var(--measurement); }
+[data-kind="context"] { --k: var(--muted); }
 .kind-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
 .kind-key p { display: flex; flex-direction: column; gap: 0.125rem; padding: 1rem 1rem; background: var(--card); border-radius: 12px; font-size: var(--t15); color: var(--muted); }
 .kind-key b { color: var(--k); font-size: var(--t17); }
@@ -819,6 +820,7 @@ kbd { font: var(--t13) var(--mono); padding: 0 0.35rem; border-radius: 4px; back
 .def-grid .monogram { vertical-align: middle; }
 .def-grid .linklike { display: grid; text-align: left; padding: 0.25rem 0; }
 .def-grid small { color: var(--muted); }
+.def-grid td small { display: block; }
 .def-grid td:not([data-result="untested"]) { background: var(--fill); }
 .def-grid tr.on > * { background: var(--active); }
 

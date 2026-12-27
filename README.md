@@ -41,7 +41,7 @@ The app is static HTML, JS and CSS with no build step and no backend.
 - **Briefing**: the question in two minutes, four questions to ask of any study, one plain-language line per paper, and a glossary. Each study card has a small animated scene drawn from the paper's numbers: animals eaten in Beggel's tank, who helps whom among Wundrow's plants (direction only), and attached mussels to scale on Burlakova's native hosts. Switches change the conditions; with reduced motion, nothing plays by itself. Terms with a dotted underline anywhere in the app show their definition on hover, focus or tap.
 - **Compare**: H-O-C-E rows by study columns, then a cross-study synthesis. Each phrase has a chip that opens the verbatim quote, the page of the paper with the quote highlighted, its figure or table crop, and the PDF at that page. Hide a study or show one part of the framework at a time.
 - **Paper pages**: per study, the H-O-C-E items, an assessment (verdict and evidence strength), a critical appraisal (design, statistics, reporting checks, validity), the Hi-K expert coding and a rubric.
-- **Differences**: ten differences, each labelled *meaning* (the studies claim different things) or *measurement* (the same claim measured differently).
+- **Differences**: ten differences, each labelled *meaning* (the studies claim different things) *measurement* (the same claim measured differently) or *context* (neither: where it was tested).
 - **Set your own definition** (in Differences): choose what has to increase (harm to natives, or success of another invader) and whether one-way help is enough. The app shows which studies test that definition and what they find. The choice is kept in the URL, so it can be shared.
 - **All four definitions at once** (in Differences): a grid of definition by study; selecting a row sets the definition.
 - **Who affects whom** (in Differences): one diagram per study with the two invaders and the natives. Switch the condition (shelter, stage of invasion, dominant invader) to see which arrows change; arrows your definition looks at are heavy, untested ones dashed, and each sign opens its source.
@@ -86,17 +86,21 @@ The app is static HTML, JS and CSS with no build step and no backend.
 ## Methodology (one page)
 
 1. **Hypothesis.** Chose *Invasional meltdown* from the Hi-K network and read its expert sheet (`data/raw/hik-excel/`).
-2. **Studies.** Narrowed the sheet's 208 entries to 46 freshwater-only, 14 with two-way interaction and 8 confirmed free to read, then picked one per expert verdict, each with a different design (lab, field experiment, survey). Together they cover both meanings of "meltdown". The eight finalists are compared in [`docs/paper-selection.md`](docs/paper-selection.md).
+2. **Studies.** Narrowed the sheet's 208 entries to 46 freshwater-only, 14 coded by the experts as two-way interactions and 8 confirmed free to read, then picked one per expert verdict, each with a different design (lab, field experiment, survey). Together they cover both meanings of "meltdown". The eight finalists are compared in [`docs/paper-selection.md`](docs/paper-selection.md).
 3. **Extraction.** For each study, items were extracted under H, O, C and E. Each item has a paraphrase, a verbatim quote of at most 45 words, and a location (page, section, figure, table). `scripts/check_quotes.py` fails the build if any quote is absent from its cited PDF page.
 4. **Appraisal.** Per study, notes on design, replication, analysis and validity, each tied to a quote. Items marked **Ours** are our own reading or recomputation (for example p-values recomputed from reported F and df, approximate confidence intervals for Cohen's d). Verdict and evidence strength are also ours; the Hi-K verdict is shown beside them with a statement of agreement.
-5. **Differences.** Each difference is classified as *meaning* (the studies make different claims under one name) or *measurement* (one claim, measured differently), using the seven-question rubric.
+5. **Differences.** Each difference is classified as *meaning* (the studies make different claims under one name) or *measurement* (one claim, measured differently), or as *context* when it is neither, using the seven-question rubric.
 6. **Reproducibility.** `make reproduce` re-verifies source checksums, rebuilds `hik_im.json`, re-checks every quote and regenerates the exports, failing on any difference. `make serve` runs the app at http://localhost:8000.
 
-**Limits.** The rubric and verdicts are interpretive: they are our own reading, not the papers' or Hi-K's. Recomputed p-values assume the reported test statistics are correct. Burlakova et al. p-values were not recomputed. The PDF text layer renders some symbols wrongly ("=" as "5", "−" as "2"); quotes keep the PDF's own characters.
+**Limits.** We chose one paper per expert verdict, so the split between the three was built in: it shows how the studies differ, not how often the hypothesis holds. The two-way label is the experts' coding; by our reading only Wundrow et al. test both directions. The rubric and verdicts are interpretive: they are our own reading, not the papers' or Hi-K's. Recomputed p-values assume the reported test statistics are correct. Burlakova et al. p-values were not recomputed. The PDF text layer renders some symbols wrongly ("=" as "5", "−" as "2"); quotes keep the PDF's own characters.
 
 ## AI-assisted tools
 
 Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and this README. The author reviews and takes responsibility for the content; quotes are machine-checked against the PDFs. The verdicts, rubric and appraisal are interpretive judgements, which no script can check.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The three papers, their page images and figure crops keep their own licences (listed under References), the Hi-Knowledge sheets and network file belong to their authors, and the Lucide icons are under [ISC](assets/LICENSE-lucide).
 
 ## Run locally
 

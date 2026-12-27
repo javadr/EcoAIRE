@@ -281,7 +281,7 @@
       "@type": "im:Statement",
       "identifier": "A-E3",
       "im:facet": "evidence",
-      "description": "Without shelter the effect was not significant (37% of 40 vs 58.2% of 20, i.e. about 15 vs 12 animals by our arithmetic): the effect depends on habitat structure.",
+      "description": "Without shelter the effect was not significant (37% of 40 vs 58.2% of 20, i.e. about 15 vs 12 animals by our arithmetic). The authors conclude that the effect depends on habitat structure; see A-Q8 for how firm that is.",
       "im:quote": "without substratum, no statistically significant difference was evident between single and mixed trials",
       "im:page": 6,
       "im:section": "Results",
@@ -422,6 +422,20 @@
       "im:group": "validity"
      },
      {
+      "@id": "im:A-Q8",
+      "@type": "im:Statement",
+      "identifier": "A-Q8",
+      "im:facet": "appraisal",
+      "description": "How far the effect depends on shelter rests on the rank transformation. The raw rise in the share eaten is similar with shelter (+18.7 points) and without (+21.2). A plain one-way ANOVA on the reported means and SDs (n = 11 and 22) gives F(1,31) = 6.7, p ≈ 0.014 without shelter, where the paper reports no significant difference (our recomputation). The data are skewed, so this shows that the result is sensitive to the method, not that the paper is wrong.",
+      "im:quote": "Neogobius melanostomus consumed 37 ± 14.7 (mean ± SD) and 58.2 ± 24.9 % of G. pulex, respectively.",
+      "im:page": 6,
+      "im:section": "Results",
+      "im:figure": "Fig. 2a",
+      "im:pdf": "data/raw/papers/beggel2016.pdf#page=6",
+      "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2",
+      "im:group": "analysis"
+     },
+     {
       "@id": "im:L-A1",
       "@type": "im:Statement",
       "identifier": "L-A1",
@@ -456,7 +470,7 @@
      "im:outcome": "Impact",
      "im:evidenceWeight": 8.485,
      "im:agreement": "yes",
-     "im:agreementNote": "Supported fits the authors' framing. Caveats: the effect holds only with shelter and is confounded with halved native prey density; the facilitation of the goby's establishment and spread is inferred, not tested."
+     "im:agreementNote": "Supported fits the authors' framing. Caveats: the effect is significant only with shelter and is confounded with halved native prey density; the facilitation of the goby's establishment and spread is inferred, not tested."
     }
    }
   },
@@ -1555,8 +1569,8 @@
    "@id": "im:D10",
    "@type": "im:Difference",
    "name": "Results hinge on context",
-   "description": "A's effect appears only when shelter is available; B's result may depend on the plants' relative heights and is not replicated within functional groups; C's depends on which congener dominates a lake.",
-   "im:kind": "measurement",
+   "description": "A's effect is significant only when shelter is available; B's result may depend on the plants' relative heights and is not replicated within functional groups; C's depends on which congener dominates a lake.",
+   "im:kind": "context",
    "im:facet": "context",
    "im:evidence": [
     {

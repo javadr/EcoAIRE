@@ -6,16 +6,18 @@ import { chip, gloss, monogram } from "../parts.js";
 import { definitionExplorer, definitionGrid } from "./explorer.js";
 import { interactionMaps } from "./interactions.js";
 
+const KIND = { meaning: "Meaning", measurement: "Measurement", context: "Context" };
+
 // ---- View: Differences (measurement vs meaning) ------------------------------------
 
 export function renderDifferences(root, data, state) {
   const kind = state.get("kind") || "";
-  const counts = { meaning: 0, measurement: 0 };
+  const counts = { meaning: 0, measurement: 0, context: 0 };
   data.differences.forEach((d) => counts[d.kind]++);
   const shown = data.differences.filter((d) => !kind || d.kind === kind);
 
   const toggle = h("div.segmented", { role: "group", "aria-label": "Kind of difference" },
-    [["", "All", data.differences.length], ["meaning", "Meaning", counts.meaning], ["measurement", "Measurement", counts.measurement]]
+    [["", "All", data.differences.length], ["meaning", "Meaning", counts.meaning], ["measurement", "Measurement", counts.measurement], ["context", "Context", counts.context]]
       .map(([k, label, n]) => h("button", {
         type: "button", id: `kind-${k || "all"}`, "aria-pressed": String(k === kind), "data-kind": k || "all",
         onclick: () => setState({ kind: k }),
@@ -33,7 +35,9 @@ export function renderDifferences(root, data, state) {
       h("p", { "data-kind": "meaning" }, h("b", {}, "Meaning"),
         "Different claims under the same name. Matching the methods would not make them agree."),
       h("p", { "data-kind": "measurement" }, h("b", {}, "Measurement"),
-        "Possibly the same claim, measured differently: what is varied, what is recorded, at which scale.")),
+        "Possibly the same claim, measured differently: what is varied, what is recorded, at which scale."),
+      h("p", { "data-kind": "context" }, h("b", {}, "Context"),
+        "Neither: the result may depend on where it was tested.")),
     toggle,
     h("ol.diffs", {}, shown.map((d) => diffCard(d, data))),
   );
@@ -43,7 +47,7 @@ function diffCard(d, data) {
   const byStudy = data.studies.map((st) => [st, d.refs.filter((id) => items.get(id)?.paper === st.id)]);
   return h("li.diff", { "data-kind": d.kind, id: `diff-${d.id}` },
     h("p.diff-head", {},
-      h("span.kind-tag", { "data-kind": d.kind }, d.kind === "meaning" ? "Meaning" : "Measurement"),
+      h("span.kind-tag", { "data-kind": d.kind }, KIND[d.kind]),
       h("span", {}, `${FACET_NAME[d.facet]} · ${d.id}`)),
     h("h3", {}, d.title),
     h("p.diff-text", {}, gloss(d.text)),

@@ -11,7 +11,7 @@
   "strength_scale": {
    "note": "Our appraisal of how strongly each study's evidence bears on the hypothesis (not the authors' or Hi-K's).",
    "direct": "Tested as stated, with a design that can separate the effect from its alternatives.",
-   "conditional": "The effect appears only under some tested conditions, or a design confound is not ruled out.",
+   "conditional": "The effect is significant only under some tested conditions, or a design confound is not ruled out.",
    "limited": "A direct test, but small samples or a short duration make the estimate imprecise.",
    "indirect": "Inferred from comparisons or proxies not designed to test the hypothesis."
   },
@@ -205,7 +205,7 @@
      },
      {
       "id": "A-E3",
-      "text": "Without shelter the effect was not significant (37% of 40 vs 58.2% of 20, i.e. about 15 vs 12 animals by our arithmetic): the effect depends on habitat structure.",
+      "text": "Without shelter the effect was not significant (37% of 40 vs 58.2% of 20, i.e. about 15 vs 12 animals by our arithmetic). The authors conclude that the effect depends on habitat structure; see A-Q8 for how firm that is.",
       "quote": "without substratum, no statistically significant difference was evident between single and mixed trials",
       "loc": {"page": 6, "section": "Results", "figure": "Fig. 2a"},
       "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
@@ -294,6 +294,15 @@
      "text": "Internal validity: the main threat is the substitutive design (A-C6). External validity: starved fish, size classes picked for maximum effect (A-C5) and 3-h trials all give an upper-bound estimate of predation pressure, not a field rate.",
      "quote": "Gobies were not fed 24 h prior to the experiments.",
      "loc": {"page": 4, "section": "Methods: Predation experiments"}
+    },
+    {
+     "id": "A-Q8",
+     "aspect": "analysis",
+     "basis": "ours",
+     "text": "How far the effect depends on shelter rests on the rank transformation. The raw rise in the share eaten is similar with shelter (+18.7 points) and without (+21.2). A plain one-way ANOVA on the reported means and SDs (n = 11 and 22) gives F(1,31) = 6.7, p ≈ 0.014 without shelter, where the paper reports no significant difference (our recomputation). The data are skewed, so this shows that the result is sensitive to the method, not that the paper is wrong.",
+     "quote": "Neogobius melanostomus consumed 37 ± 14.7 (mean ± SD) and 58.2 ± 24.9 % of G. pulex, respectively.",
+     "loc": {"page": 6, "section": "Results", "figure": "Fig. 2a"},
+     "url": "https://bmcecol.biomedcentral.com/articles/10.1186/s12898-016-0088-6/figures/2"
     }
    ],
    "rubric": {
@@ -307,7 +316,7 @@
    },
    "hik_agreement": {
     "agree": "yes",
-    "note": "Supported fits the authors' framing. Caveats: the effect holds only with shelter and is confounded with halved native prey density; the facilitation of the goby's establishment and spread is inferred, not tested."
+    "note": "Supported fits the authors' framing. Caveats: the effect is significant only with shelter and is confounded with halved native prey density; the facilitation of the goby's establishment and spread is inferred, not tested."
    }
   },
   {
@@ -855,7 +864,7 @@
     {"kind": "definition", "title": "One sentence, two meanings", "text": "The hypothesis allows two outcomes. Invaders may help each other do better, or natives may be harmed more. Each study tests only one of them.", "next": "See the fish tank"},
     {"kind": "scene", "study": "beggel2016", "title": "A: more natives eaten", "text": "With shelter, the invasive goby eats a larger share of the native amphipods when an invasive amphipod is there too. That supports the hypothesis, read as harm. Try No shelter.", "next": "See the two plants"},
     {"kind": "scene", "study": "wundrow2012", "title": "B: help in one direction", "text": "Alligatorweed slows water hyacinth's arrival but boosts its growth, and is suppressed in return. The authors do not call this a meltdown.", "next": "See the mussels"},
-    {"kind": "scene", "study": "burlakova2014", "title": "C: less harm, not more", "text": "Native mussels carry about a tenth of the attached weight where quagga mussels dominate instead of zebra mussels. The authors read this as the opposite of a meltdown.", "next": "Decide what counts"},
+    {"kind": "scene", "study": "burlakova2014", "title": "C: less fouling, not more", "text": "Native mussels carry about a tenth of the attached weight where quagga mussels dominate instead of zebra mussels. Survival was not measured. The authors read this as the opposite of a meltdown.", "next": "Decide what counts"},
     {"kind": "choice", "title": "Now you decide", "text": "Is it a meltdown if one invader helps another, or must both help each other? Pick a rule and watch the verdicts on the board.", "next": "See the ending"},
     {"kind": "ending", "title": "Three verdicts, three different tests", "text": "The verdicts cannot simply be added up. B tests a different meaning from A and C, and each study has its own measure, level and time span.", "next": "Compare all three"}
    ]
@@ -898,8 +907,8 @@
      ]
     },
     "burlakova2014": {
-     "question": "After one invasive mussel replaced another, are native mussels better or worse off?",
-     "answer": "Better off: attached mussel mass is about ten times lower where quagga mussels dominate. The authors read this as the opposite of meltdown.",
+     "question": "After one invasive mussel replaced another, do native mussels carry more or less of them?",
+     "answer": "Less: attached mussel mass is about ten times lower where quagga mussels dominate. Whether the natives survive better was not measured. The authors read this as the opposite of meltdown.",
      "refs": [
       "C-E2",
       "C-E4"
@@ -1538,7 +1547,7 @@
       "Zebra-dominated, 2011–12 (wet weight)",
       "Quagga-dominated, 2011–12 (wet weight)"
      ],
-     "note": "In the quagga-dominated column all seven species stay at or below 0.126; in the zebra-dominated 2011–12 column they range from 0.003 to 0.915. The first column uses dry weight and the other two wet weight (C-Q7), so compare columns two and three directly and read column one as a rough guide.",
+     "note": "In the quagga-dominated column all seven species stay at or below 0.126; in the zebra-dominated 2011–12 column they range from 0.003 to 0.915. Two species go against the trend: Leptodea fragilis and Amblema plicata carry more in the quagga-dominated lakes. The first column uses dry weight and the other two wet weight (C-Q7), so compare columns two and three directly and read column one as a rough guide.",
      "rows": [
       {
        "label": "Elliptio",
@@ -1733,11 +1742,11 @@
   },
  "method": {
   "selection": {
-   "message": "Same kind of interaction, three different expert verdicts, three different designs, and both meanings of \"meltdown\".",
+   "message": "All coded as two-way interactions by the Hi-K experts, with three different expert verdicts, three different designs, and both meanings of \"meltdown\".",
    "funnel": [
     {"n": 208, "label": "expert entries", "why": "the whole Hi-K sheet"},
     {"n": 46, "label": "freshwater only", "why": "comparable ecosystems"},
-    {"n": 14, "label": "two-way interaction", "why": "two invaders, each affecting the other"},
+    {"n": 14, "label": "two-way interaction", "why": "as coded by the Hi-K experts"},
     {"n": 8, "label": "confirmed free to read", "why": "so you can check every quote"},
     {"n": 3, "label": "chosen", "why": "one per verdict and design"}
    ],
@@ -1761,7 +1770,7 @@
     },
     {
      "title": "Studies",
-     "text": "Of the sheet's 208 entries, 46 are freshwater only, 14 of those study two invaders affecting each other, and 8 of those were confirmed free to read. From these we picked one per expert verdict, each with a different design: Beggel (supported, lab experiment), Wundrow (undecided, field experiment) and Burlakova (questioned, field survey). Beggel and Burlakova both ask whether native species suffer more; Wundrow asks whether one invader helps the next."
+     "text": "Of the sheet's 208 entries, 46 are freshwater only, 14 of those are coded by the experts as two-way interactions, and 8 of those were confirmed free to read. From these we picked one per expert verdict, each with a different design: Beggel (supported, lab experiment), Wundrow (undecided, field experiment) and Burlakova (questioned, field survey). Beggel and Burlakova both ask whether native species suffer more; Wundrow asks whether one invader helps the next."
     },
     {
      "title": "Extraction",
@@ -1773,14 +1782,14 @@
     },
     {
      "title": "Differences",
-     "text": "Each difference is classed as meaning (different claims under one name) or measurement (one claim, measured differently), using the seven-question rubric."
+     "text": "Each difference is classed as meaning (different claims under one name) or measurement (one claim, measured differently), or as context when it is neither, using the seven-question rubric."
     },
     {
      "title": "Reproducibility",
      "text": "make reproduce re-verifies source checksums, rebuilds the expert-sheet extract, re-checks every quote and regenerates the exports."
     }
    ],
-   "limits": "The rubric and verdicts are interpretive: they are our own reading, not the papers' or Hi-K's. Recomputed p-values assume the reported test statistics are right, and Burlakova et al. p-values were not recomputed. The PDF text layer prints some symbols wrongly ('=' as '5', minus as '2'); quotes keep the PDF's own characters.",
+   "limits": "We chose one paper per expert verdict, so the split between the three was built in: it shows how the studies differ, not how often the hypothesis holds. The two-way label is the experts' coding; by our reading only Wundrow et al. test both directions. The rubric and verdicts are interpretive: they are our own reading, not the papers' or Hi-K's. Recomputed p-values assume the reported test statistics are right, and Burlakova et al. p-values were not recomputed. The PDF text layer prints some symbols wrongly ('=' as '5', minus as '2'); quotes keep the PDF's own characters.",
    "ai": "Claude Code (Anthropic) assisted with code, data extraction, the appraisal text and the README. The author reviews and takes responsibility for the content. Quotes are machine-checked against the PDFs. The verdicts, rubric and appraisal are interpretive judgements, which no script can check."
   },
  "synthesis": {
@@ -1795,7 +1804,7 @@
    {
     "id": "S2",
     "title": "The verdicts do not share a scale",
-    "text": "A's 'supports' rests on one significant interaction, present only with shelter. B's 'neutral' combines facilitation one way with competition the other. C's 'contradicts' is inferred from a trait difference between congeners. A and C use the same impact reading yet reach opposite verdicts, so the reading alone does not explain the split; design strength differs too.",
+    "text": "A's 'supports' rests on one contrast, significant only with shelter. B's 'neutral' combines facilitation one way with competition the other. C's 'contradicts' is inferred from a trait difference between congeners. A and C use the same impact reading yet reach opposite verdicts, so the reading alone does not explain the split; design strength differs too.",
     "refs": ["A-E3", "B-E1", "B-E2", "C-E2", "C-Q6"]
    },
    {
@@ -2142,10 +2151,10 @@
   },
   {
    "id": "D10",
-   "kind": "measurement",
+   "kind": "context",
    "facet": "C",
    "title": "Results hinge on context",
-   "text": "A's effect appears only when shelter is available; B's result may depend on the plants' relative heights and is not replicated within functional groups; C's depends on which congener dominates a lake.",
+   "text": "A's effect is significant only when shelter is available; B's result may depend on the plants' relative heights and is not replicated within functional groups; C's depends on which congener dominates a lake.",
    "studies": ["beggel2016", "wundrow2012", "burlakova2014"],
    "refs": ["A-E3", "B-C5", "B-C6", "C-E2"]
   }

@@ -28,7 +28,7 @@ Origin: Simberloff D, Von Holle B (1999) Positive interactions of nonindigenous 
 The definition already holds two readings: facilitation of **establishment / survival** of the next invader, or amplification of the **ecological impact** of invaders. The paper choice is built around that ambiguity.
 
 ## 3. The three papers
-The sheet annotates every paper with *type of interaction* (`A - B` one-way, `A = B` two-way, multi-species), *ecological level*, *outcome* and an *evidence weight*. All three papers are `A = B` (two invaders acting on each other), so the interaction type is held constant and the differences lie in what is measured and what "facilitation" means.
+The sheet annotates every paper with *type of interaction* (`A - B` one-way, `A = B` two-way, multi-species), *ecological level*, *outcome* and an *evidence weight*. All three papers are coded `A = B` (two invaders acting on each other), so the coded interaction type is held constant (by our reading only Wundrow et al. test both directions) and the differences lie in what is measured and what "facilitation" means.
 
 | | Paper | Hi-K verdict | Hi-K outcome / level | Design | Hi-K weight |
 |---|---|---|---|---|--:|
@@ -40,7 +40,7 @@ The sheet annotates every paper with *type of interaction* (`A - B` one-way, `A 
 
 The app shows this comparison under Method, step 2 ("Compare the 8 finalists").
 
-**In short:** same kind of interaction, three different expert verdicts, three different designs, and both meanings of "meltdown". A and C both ask whether natives suffer more, and get opposite answers; B asks whether one invader helps the next.
+**In short:** same coded interaction type, three different expert verdicts, three different designs, and both meanings of "meltdown". A and C both ask whether natives suffer more, and get opposite answers; B asks whether one invader helps the next.
 
 | Step | Papers left | Source |
 |---|--:|---|

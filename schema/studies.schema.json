@@ -334,7 +334,8 @@
           "kind": {
             "enum": [
               "measurement",
-              "meaning"
+              "meaning",
+              "context"
             ]
           },
           "facet": {

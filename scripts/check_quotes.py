@@ -88,7 +88,7 @@ def check():
     if len(item_ids) != len(set(item_ids)):
         errors.append("duplicate item ids")
     for d in data["differences"]:
-        if not set(d["studies"]) <= ids or d["kind"] not in ("measurement", "meaning"):
+        if not set(d["studies"]) <= ids or d["kind"] not in ("measurement", "meaning", "context"):
             errors.append(f"difference {d['id']}: unknown study or kind")
         if missing := set(d["refs"]) - set(item_ids):
             errors.append(f"difference {d['id']}: unknown refs {sorted(missing)}")
