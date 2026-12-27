@@ -23,7 +23,8 @@ HIK = ROOT / "data/hik_im.json"
 MAX_QUOTE_WORDS = 45
 
 PUNCT = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "„": '"', "–": "-",
-                       "—": "-", "−": "-", "\u00ad": None})
+                       "—": "-", "−": "-", "\u00ad": None,
+                       "¡": "±"})  # the PLOS PDFs' text layer has "¡" where the page prints "±"
 
 
 def norm(s):

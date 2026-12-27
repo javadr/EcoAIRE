@@ -829,3 +829,47 @@ button.ia-sign:hover { background: var(--sign, var(--neutral)); color: var(--on-
 .ia-list li.on { color: var(--ink); }
 .ia-grid + .note { margin: 1rem 0 2rem; }
 .filters .segmented { margin-bottom: 0; }
+
+/* Briefing: study scenes. In A and C the study colour marks natives and rust the invaders; in B both plants are invaders. */
+.brief-cards { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+.scene { margin: 0.75rem 0; }
+.scene .segmented { margin: 0 0.5rem 0.5rem 0; }
+.scene .segmented button { min-height: 2.25rem; padding: 0 0.625rem; font-size: var(--t13); }
+.scene svg { display: block; width: 100%; max-width: 26rem; margin: 0 auto; font-size: 12px; }
+.brief-card .scene-cap { min-height: 7.5rem; /* the longest caption, so switching never moves the page */ margin: 0.5rem 0 0; font-size: var(--t13); color: var(--muted); }
+.scene-cap b { color: var(--ink); }
+.sc-water { fill: var(--fill); }
+.sc-stones { fill: var(--rule); stroke: var(--dot); opacity: 0; transform: translateY(14px); }
+[data-bed="shelter"] .sc-stones { opacity: 1; transform: none; }
+.sc-prey { fill: var(--s-fg); stroke: var(--s-fg); stroke-width: 1.5; rx: 5px; transform: translate(var(--x), var(--y)); }
+.sc-prey[data-kind="invader"] { fill: var(--contradicts); stroke: var(--contradicts); rx: 1px; transform: translate(var(--x), var(--y)) rotate(45deg) scale(.85); }
+.sc-prey.eaten { fill: var(--card); stroke-dasharray: 2.5 2; transform: translate(var(--x), var(--y)) scale(.8); }
+.sc-fish { fill: var(--contradicts); transform: translate(50px, 38px); }
+.sc-fish circle { fill: var(--card); }
+[data-mix="mixed"] .sc-fish { transform: translate(250px, 38px) scaleX(-1); }
+.sc-plant { transform: translate(var(--x), var(--y)); }
+.sc-plant[data-size="up"] { transform: translate(var(--x), var(--y)) scale(1.3); }
+.sc-plant[data-size="down"] { transform: translate(var(--x), var(--y)) scale(.65); }
+.sc-stem { fill: none; stroke: var(--s-fg); stroke-width: 2; }
+.sc-leaf { fill: var(--supports); }
+.sc-flower { fill: #7a5ea8; }
+.sc-bank { fill: var(--B-bg); }
+.sc-arrow path { fill: none; stroke: var(--sign, var(--neutral)); stroke-width: 3; }
+.sc-arrow circle { fill: var(--card); stroke: var(--sign, var(--neutral)); stroke-width: 2; }
+.sc-arrow text { fill: var(--sign, var(--neutral)); text-anchor: middle; font-weight: 700; font-size: 15px; }
+.sc-shell { fill: var(--s-bg); stroke: var(--s-fg); stroke-width: 1.5; }
+.sc-ridge { fill: none; stroke: var(--s-fg); opacity: .5; }
+.sc-load { fill: var(--contradicts); }
+[data-scene="C"] text { text-anchor: middle; fill: var(--ink); }
+[data-scene="C"] .sc-num { fill: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-prey { transition: transform .25s cubic-bezier(.2, .8, .2, 1) var(--d), fill .25s var(--d); }
+  .sc-stones, .sc-plant { transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
+  .sc-fish { transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
+  .sc-arrow path:first-child { stroke-dasharray: 1; animation: sc-draw .5s cubic-bezier(.2, .8, .2, 1); }
+  .sc-load { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-grow .4s cubic-bezier(.2, .8, .2, 1) var(--d) backwards; }
+  @keyframes sc-draw { from { stroke-dashoffset: 1; } }
+  @keyframes sc-grow { from { transform: scale(0); } }
+}
+@media (max-width: 80rem) { .brief-card .scene-cap { min-height: 9rem; } }
+@media print { .scene .segmented { display: none; } }

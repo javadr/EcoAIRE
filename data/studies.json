@@ -892,10 +892,22 @@
      "refs": [
       "C-E2",
       "C-E4"
-     ]
+     ],
+     "scene": {
+      "src": "L-C11",
+      "lakes": [
+       {"label": "St. Clair", "by": "zebra", "value": 0.64},
+       {"label": "Burt", "by": "zebra", "value": 0.65},
+       {"label": "Douglas", "by": "zebra", "value": 1.09},
+       {"label": "Paradise", "by": "zebra", "value": 0.55},
+       {"label": "Erie", "by": "quagga", "value": 0.065},
+       {"label": "Ontario", "by": "quagga", "value": 0.061}
+      ]
+     }
     }
    },
    "how_to": [
+    "Each study card above has a small scene drawn from the paper's numbers. Use its switches to change the conditions.",
     "Compare puts the three studies in one table. Each phrase ends in a page chip that opens the verbatim quote, the figure or table crop, and the PDF at that page.",
     "Click a paper pill in the top bar for a full review of one study, including a critical appraisal of its design and statistics.",
     "Differences sorts the contrasts into meaning (different claims) and measurement (same claim, measured differently).",
@@ -1101,6 +1113,18 @@
       "page": 4,
       "section": "Methods: Study area and survey methods"
      }
+    },
+    {
+     "id": "L-C11",
+     "paper": "burlakova2014",
+     "text": "Mean dreissenid-to-unionid weight ratio (D/U) ± standard error, per waterbody (Table 1 row; not reported for the Detroit River).",
+     "quote": "mean ± standard error 0.065±0.01 0.061±0.007 0.64±0.05 0.65±0.08 1.09±0.18 0.55±0.08 n.r.",
+     "loc": {
+      "page": 5,
+      "section": "Results",
+      "table": "Table 1"
+     },
+     "url": "https://doi.org/10.1371/journal.pone.0114926.t001"
     }
    ],
    "charts": [

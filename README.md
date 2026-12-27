@@ -18,7 +18,7 @@ The app is static HTML, JS and CSS with no build step and no backend.
 
 ## What the app shows
 
-- **Briefing**: the question in two minutes, four questions to ask of any study, one plain-language line per paper, and a glossary. Terms with a dotted underline anywhere in the app show their definition on hover, focus or tap.
+- **Briefing**: the question in two minutes, four questions to ask of any study, one plain-language line per paper, and a glossary. Each study card has a small animated scene drawn from the paper's numbers: animals eaten in Beggel's tank, who helps whom among Wundrow's plants (direction only), and attached mussels to scale on Burlakova's native hosts. Switches change the conditions; with reduced motion, nothing plays by itself. Terms with a dotted underline anywhere in the app show their definition on hover, focus or tap.
 - **Compare**: H-O-C-E rows by study columns, then a cross-study synthesis. Each phrase has a chip that opens the verbatim quote, its figure or table crop, and the PDF at that page. Hide a study or show one part of the framework at a time.
 - **Paper pages**: per study, the H-O-C-E items, an assessment (verdict and evidence strength), a critical appraisal (design, statistics, reporting checks, validity), the Hi-K expert coding and a rubric.
 - **Differences**: ten differences, each labelled *meaning* (the studies claim different things) or *measurement* (the same claim measured differently).

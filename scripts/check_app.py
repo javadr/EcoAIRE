@@ -258,6 +258,67 @@ async def each_synthesis_passage_shows_its_study(page):
         assert stray == 0, (width, stray)
 
 
+@test("view=briefing")
+async def the_tank_draws_the_reported_shares(page):
+    tank = page.locator("[data-scene=A]")
+    want = {("shelter", "native"): ("8.6% of 40", 3, 0), ("shelter", "mixed"): ("27.3% of 20", 5, 20),
+            ("bare", "native"): ("37% of 40", 15, 0), ("bare", "mixed"): ("58.2% of 20", 12, 20)}
+    for (bed, mix), (share, eaten, invaders) in want.items():
+        await page.click(f"#scene-A-{bed}")
+        await page.click(f"#scene-A-{mix}")
+        await expect(tank.locator(".scene-cap")).to_contain_text(share)
+        await expect(tank.locator(".sc-prey.eaten")).to_have_count(eaten)
+        await expect(tank.locator(".sc-prey[data-kind=invader]")).to_have_count(invaders)
+    await expect(tank.locator(".scene-cap")).to_contain_text("no significant difference")
+
+
+@test("view=briefing")
+async def the_plant_and_mussel_scenes_follow_their_switch(page):
+    signs = page.locator("[data-scene=B] .sc-arrow text")
+    await page.click("#scene-B-arrival")
+    await expect(signs).to_have_text(["−", "0"])
+    await page.click("#scene-B-growth")
+    await expect(signs).to_have_text(["+", "−"])
+    mussels = page.locator("[data-scene=C]")
+    # Area to scale: attached circle / shell ellipse = the reported ratio.
+    ratios = """(els) => els.map((c) => { const e = c.parentNode.querySelector('.sc-shell');
+      return +(c.getAttribute('r') ** 2 / (e.getAttribute('rx') * e.getAttribute('ry'))).toFixed(3); })"""
+    for by, want in (("zebra", [0.64, 0.65, 1.09, 0.55]), ("quagga", [0.065, 0.061])):
+        await page.click(f"#scene-C-{by}")
+        assert await mussels.locator(".sc-load").evaluate_all(ratios) == want
+    await mussels.locator(".scene-cap .chip").click()
+    await expect(page.locator("#panel")).to_contain_text("0.065")
+
+
+@test("view=briefing")
+async def scenes_play_once_unless_the_reader_acts_first(page):
+    pressed = lambda id_: expect(page.locator(id_))
+    await pressed("#scene-C-zebra").to_have_attribute("aria-pressed", "true")
+    await page.click("#scene-C-zebra")  # the reader's choice stops the autoplay of C only
+    await page.locator("[data-scene=A] svg").scroll_into_view_if_needed()
+    await pressed("#scene-A-mixed").to_have_attribute("aria-pressed", "true")
+    await page.wait_for_timeout(1800)
+    await pressed("#scene-C-zebra").to_have_attribute("aria-pressed", "true")
+
+
+@test("view=briefing")
+async def scenes_skip_the_autoplay_without_motion_and_fit_a_phone(page):
+    await page.emulate_media(reduced_motion="reduce")
+    await page.reload()
+    for id_ in ("#scene-A-mixed", "#scene-B-growth", "#scene-C-quagga"):
+        await expect(page.locator(id_)).to_have_attribute("aria-pressed", "true")
+    # Switching must not move the page: every caption fits the space kept for it.
+    for width in (1400, 1281, 1100, 800, 360):
+        await page.set_viewport_size({"width": width, "height": 700})
+        for ids in (("A-shelter", "A-native", "A-mixed", "A-bare", "A-native"), ("B-arrival", "B-growth"), ("C-zebra", "C-quagga")):
+            heights = set()
+            for id_ in ids:
+                await page.click(f"#scene-{id_}")
+                heights.add(round((await page.locator(f"[data-scene={id_[0]}]").bounding_box())["height"]))
+            assert len(heights) == 1, (width, ids, heights)
+    assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "the page scrolls sideways"
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

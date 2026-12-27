@@ -1341,6 +1341,19 @@
       "im:page": 4,
       "im:section": "Methods: Study area and survey methods",
       "im:pdf": "data/raw/papers/burlakova2014.pdf#page=4"
+     },
+     {
+      "@id": "im:L-C11",
+      "@type": "im:Statement",
+      "identifier": "L-C11",
+      "im:facet": "lab",
+      "description": "Mean dreissenid-to-unionid weight ratio (D/U) ± standard error, per waterbody (Table 1 row; not reported for the Detroit River).",
+      "im:quote": "mean ± standard error 0.065±0.01 0.061±0.007 0.64±0.05 0.65±0.08 1.09±0.18 0.55±0.08 n.r.",
+      "im:page": 5,
+      "im:section": "Results",
+      "im:table": "Table 1",
+      "im:pdf": "data/raw/papers/burlakova2014.pdf#page=5",
+      "url": "https://doi.org/10.1371/journal.pone.0114926.t001"
      }
     ],
     "im:hikAnnotation": {
