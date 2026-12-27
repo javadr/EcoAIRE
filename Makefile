@@ -88,8 +88,9 @@ quotes: ## check each quote in data/studies.json is on its cited PDF page
 export: ## write data/export/studies.jsonld (ORKG-style) and studies.csv from studies.json
 	$(PY) scripts/export.py
 
-figures: ## crop the figures/tables listed in data/figures.json from the PDFs into assets/figures/ (needs pdftoppm)
+figures: ## crop the figures/tables listed in data/figures.json from the PDFs into assets/figures/, and mark each quote on its page (needs poppler)
 	$(PY) scripts/crop_figures.py
+	$(PY) scripts/locate_quotes.py
 
 reproduce: verify ## rebuild derived data from scratch and fail if it differs from the committed copy
 	$(PY) scripts/hik_extract.py
@@ -98,7 +99,8 @@ reproduce: verify ## rebuild derived data from scratch and fail if it differs fr
 	$(PY) scripts/check_quotes.py
 	$(PY) scripts/export.py
 	$(PY) scripts/crop_figures.py
-	@# PNG bytes can differ between poppler versions, so the crops are rebuilt and self-checked but not diffed.
+	$(PY) scripts/locate_quotes.py
+	@# Images and word positions can differ between poppler versions, so the crops and pages are rebuilt and self-checked but not diffed.
 	git diff --exit-code -- data/hik_im.json data/export && echo "reproduced: derived data unchanged"
 
 test: ## check the app's interactions in headless Chrome (needs uv and Google Chrome)

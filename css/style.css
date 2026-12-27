@@ -489,6 +489,9 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .crop { margin: 0 0 1rem; }
 .crop a { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); background: #fff; }
 .crop img { display: block; width: 100%; height: auto; }
+.page-view { height: 17rem; overflow: auto; overscroll-behavior: contain; border-radius: 10px; box-shadow: 0 0 0 1px var(--rule); background: #fff; }
+.page-sheet { position: relative; }
+.page-mark { position: absolute; background: #ffe27a; border-bottom: 2px solid #8a6100; mix-blend-mode: multiply; }
 .crop figcaption { font-size: var(--t13); color: var(--muted); margin-top: 0.25rem; }
 .where { display: grid; gap: 0.25rem; font-size: var(--t15); margin: 0; }
 .where div { display: grid; grid-template-columns: 5rem 1fr; }

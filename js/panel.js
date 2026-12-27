@@ -16,6 +16,7 @@ export function showPanel(id) {
     h("p.panel-study", {}, monogram(st), h("span", {}, `${st.short} · ${item.id}`)),
     h("h2", { id: "panel-title" }, item.text),
     h("blockquote.quote", {}, h("p", {}, item.quote)),
+    pageView(item, st),
     ...figuresFor(item.id, st),
     h("dl.where", {},
       h("div", {}, h("dt", {}, "Page"), h("dd", {}, String(loc.page))),
@@ -36,6 +37,7 @@ export function showPanel(id) {
   panel.hidden = false;
   document.body.classList.add("sheet-open");
   if (wasHidden) panel.querySelector(".panel-close").focus();
+  centreQuote(panel.querySelector(".page-view"));
 }
 
 // Every passage of one paper in display order; the panel steps through them and wraps at the ends.
@@ -47,6 +49,29 @@ function step(by) {
   const next = list[(list.indexOf(id) + by + list.length) % list.length];
   setState({ item: next });
   document.getElementById(`item-${next}`)?.scrollIntoView({ block: "center" });
+}
+
+// The cited page with the quote marked, in a window that scrolls both ways (boxes: scripts/locate_quotes.py).
+function pageView(item, st) {
+  const page = item.loc.page;
+  const boxes = D.boxes[item.id];
+  // Zoom in for legible type, but never so far that the quote's lines are cut off at the sides.
+  const span = Math.max(...boxes.map(([x, , w]) => x + w)) - Math.min(...boxes.map(([x]) => x));
+  const zoom = Math.min(170, 9500 / span);
+  return h("figure.crop", {},
+    h("div.page-view", { tabindex: "0", role: "group", "aria-label": `Page ${page} of ${st.short}, scrollable`,
+      // Here the arrow keys scroll the page; elsewhere in the panel they step through the passages.
+      onkeydown: (e) => { if (e.key.startsWith("Arrow")) e.stopPropagation(); } },
+      h("div.page-sheet", { style: `width:${zoom}%` },
+        h("img", { src: `assets/pages/${st.id}-${page}.jpg`, alt: `Page ${page} of the PDF with the quote above highlighted`, onload: (e) => centreQuote(e.target.closest(".page-view")) }),
+        boxes.map(([x, y, w, ht]) => h("span.page-mark", { style: `left:${x}%;top:${y}%;width:${w}%;height:${ht}%` })))),
+    h("figcaption", {}, `The quote on page ${page} · ${st.short}, ${st.license}`));
+}
+
+function centreQuote(view) {
+  const marks = [...view.querySelectorAll(".page-mark")];
+  const mid = (start, size) => (Math.min(...marks.map((m) => m[start])) + Math.max(...marks.map((m) => m[start] + m[size]))) / 2;
+  view.scrollTo(mid("offsetLeft", "offsetWidth") - view.clientWidth / 2, mid("offsetTop", "offsetHeight") - view.clientHeight / 2);
 }
 
 // Crops of the cited figure or table (data/figures.json), each linking to its full PDF page.

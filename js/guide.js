@@ -9,7 +9,7 @@ const STEPS = [
   ['#views-nav a[href="#view=differences"]', "Differences", "Why the studies disagree: do they mean something else, or only measure it differently? You can also set your own definition."],
   ['#views-nav a[href="#view=lab"]', "Lab and the other tabs", "Lab re-plots the key numbers. After it come the rubric, the expert sheet, the hypothesis network and the method."],
   ["#search-open", "Search", "Find any quote from the three papers. The / key opens it on every page."],
-  [".brief-refs .chip", "Every claim has its source", "Tags like this one open the exact quote, with a link to the PDF at that page."],
+  [".brief-refs .chip", "Every claim has its source", "Tags like this one open the exact quote, highlighted on the page of the paper."],
   ["#story-start", "A good place to start", "The story walks through the whole argument in six short steps."],
 ];
 

@@ -409,6 +409,26 @@ async def the_tour_goes_back_and_closes_with_escape(page):
     await focused(page, "guide-start")
 
 
+@test("view=compare&item=A-E2")
+async def the_source_panel_marks_the_quote_on_its_page(page):
+    seen = """() => { const v = document.querySelector('.page-view').getBoundingClientRect();
+      const m = [...document.querySelectorAll('.page-mark')].map((e) => e.getBoundingClientRect());
+      return m.length > 0 && m.some((r) => r.top >= v.top - 1 && r.bottom <= v.bottom + 1 && r.left < v.right && r.right > v.left)
+        && m.every((r) => r.left >= v.left - 1 && r.right <= v.right + 1); }"""
+    loaded = "() => { const i = document.querySelector('.page-view img'); return i.complete && i.naturalWidth > 0; }"
+    for width in (1280, 360):
+        await page.set_viewport_size({"width": width, "height": 740})
+        for _ in range(3):
+            await page.locator("#panel .panel-close").focus()
+            await page.keyboard.press("ArrowRight")
+            await page.wait_for_function(loaded)
+            await page.wait_for_function(seen)
+    step = await page.locator("#panel .step-count").text_content()
+    await page.locator(".page-view").focus()
+    await page.keyboard.press("ArrowRight")
+    await expect(page.locator("#panel .step-count")).to_have_text(step)
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
